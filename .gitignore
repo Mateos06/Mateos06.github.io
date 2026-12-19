@@ -1,0 +1,5 @@
+.private/
+CONTENT_VERIFICATION.md
+MISSING_INFORMATION.md
+__pycache__/
+*.pyc

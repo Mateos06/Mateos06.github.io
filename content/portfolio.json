@@ -1,0 +1,2465 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-19",
+  "profile": {
+    "name": "Mateos Sharka",
+    "headline": "AI & Machine Learning Engineer",
+    "location": "Tirana, Albania",
+    "language": "English",
+    "summary": "AI undergraduate, AADF National Scholarship recipient, research contributor, technology entrepreneur and robotics mentor working across machine learning, applied research and software engineering.",
+    "availability": "Open to AI/ML internships, graduate positions and relevant full-time opportunities, alongside ongoing university studies and machine learning specialization.",
+    "targetRoles": [
+      "AI Engineer",
+      "Machine Learning Engineer",
+      "Applied AI Engineer",
+      "Junior ML Engineer",
+      "AI Research Engineer",
+      "Data Scientist",
+      "AI Automation Engineer",
+      "AI Application Developer"
+    ],
+    "pillars": [
+      "Artificial Intelligence & Machine Learning",
+      "Research & Data Science",
+      "Engineering & Problem-Solving",
+      "Entrepreneurship & Innovation",
+      "Leadership & Community"
+    ],
+    "publicationApproval": "approved",
+    "sources": [
+      "mateos-brief"
+    ]
+  },
+  "biography": {
+    "short": "I’m Mateos Sharka, an AI undergraduate, AADF scholar and emerging AI and Machine Learning Engineer based in Albania. I combine applied research, software development and technical mentorship to turn data into practical systems.",
+    "medium": "I’m Mateos Sharka, an Artificial Intelligence undergraduate at Metropolitan University of Tirana and an AADF scholarship recipient completing a Machine Learning specialization at Holberton School Albania. My work combines machine learning, reproducible data analysis and software engineering. Through research projects, startup development and robotics mentorship, I connect technical methods to practical questions and communicate both results and limitations. I’m seeking AI/ML opportunities where I can contribute to experiments, engineering and evidence-based product development.",
+    "extended": "I’m Mateos Sharka, an emerging AI and Machine Learning Engineer based in Tirana, Albania. I study Artificial Intelligence at Metropolitan University of Tirana and am completing a nine-month Machine Learning specialization at Holberton School Albania through an AADF National Scholarship. My work spans applied machine learning, statistical research, AI application development and technical mentoring. In White Lies, I contributed statistical analysis, validation, an executable research pipeline and publication tooling to a team investigation of chess outcomes. In Graft, my role focused on the AI experience interface and API integration within a wider team platform. My independent and academic work also explores migration analytics, classification, NLP and software architecture. Alongside engineering, I contribute to AgroSmart Albania as a co-founder and AI developer and to Kantora as an AI engineer. At RoboTech, I progressed from mentoring student projects to coordinating mentors, workshops and technical milestones. I aim to make systems and research understandable, reproducible and useful, while stating clearly what the evidence establishes. I’m interested in AI/ML internships, graduate positions and relevant full-time roles, as well as research and technical collaboration."
+  },
+  "home": {
+    "introduction": "I’m Mateos Sharka, an AI undergraduate, AADF scholar and emerging AI and Machine Learning Engineer based in Albania. I combine applied research, software development and technical mentorship to turn data into practical systems.",
+    "featuredProjectIds": [
+      "energyshield",
+      "graft",
+      "white-lies"
+    ],
+    "researchIds": [
+      "research-white-lies",
+      "research-brain-drain"
+    ],
+    "callsToAction": [
+      "Explore projects",
+      "Read the research",
+      "Discuss an AI/ML opportunity"
+    ]
+  },
+  "contact": {
+    "website": "https://mateossharka.me",
+    "github": "https://github.com/Mateos06",
+    "linkedin": "https://linkedin.com/in/mateos-sharka-31143a336",
+    "email": "mateossharka9@gmail.com",
+    "location": "Tirana, Albania"
+  },
+  "education": [
+    {
+      "id": "education-umt",
+      "title": "BSc in Artificial Intelligence — Metropolitan University of Tirana",
+      "summary": "Faculty of Information Technology; October 2024–June 2027, expected. Third-year undergraduate; GPA 8.9/10, supplied by Mateos.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "startDate": "2024-10",
+      "endDate": "2027-06",
+      "status": "In progress",
+      "details": [
+        "The supplied curriculum spans AI, data science, probability/statistics, statistical modelling, linear algebra, calculus, OOP, algorithms, databases, computer architecture, numerical methods and web programming.",
+        "Machine learning, deep learning, NLP, computer vision and AI ethics are relevant curriculum areas; completed/current/upcoming status is not individually verified."
+      ]
+    },
+    {
+      "id": "education-holberton",
+      "title": "Machine Learning Specialization — Holberton School Albania",
+      "summary": "October 2026–June 2027, expected. Nine-month project-based specialization; AADF National Scholarship recipient.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "startDate": "2026-10",
+      "endDate": "2027-06",
+      "status": "In progress",
+      "details": [
+        "Study areas include supervised/unsupervised learning, neural networks, preprocessing, evaluation, RAG, agentic AI, LLM applications and data pipelines.",
+        "This specialization is ongoing; course coverage does not imply completed credentials or production expertise."
+      ]
+    },
+    {
+      "id": "education-school",
+      "title": "Zyber Sharka High School",
+      "summary": "Lushnje, Albania; September 2021–June 2024. Graduated top of class, GPA 10/10, supplied by Mateos.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "startDate": "2021-09",
+      "endDate": "2024-06",
+      "status": "Completed"
+    }
+  ],
+  "experience": [
+    {
+      "id": "experience-robotech-lead",
+      "title": "Robotics Team Leader & Mentor — RoboTech, Metropolitan University of Tirana",
+      "summary": "October 2025–present. Coordinate technical mentors and student robotics/AI projects, with weekly planning and prototype development support.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "startDate": "2025-10",
+      "endDate": null,
+      "details": [
+        "Allocate tasks and technical milestones; deliver programming, electronics and robotics workshops.",
+        "Support microcontroller/sensor integration, debugging, technical presentations and judging preparation.",
+        "Certificate of Appreciation: Team Leader & Winner Group Leader."
+      ]
+    },
+    {
+      "id": "experience-robotech-mentor",
+      "title": "Robotics Mentor — RoboTech, Metropolitan University of Tirana",
+      "summary": "January–September 2025. Supported student engineering teams with robotics/AI prototypes and software/hardware debugging.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "startDate": "2025-01",
+      "endDate": "2025-09"
+    }
+  ],
+  "projects": [
+    {
+      "id": "white-lies",
+      "title": "White Lies — Is the First-Move Advantage Real?",
+      "summary": "A reproducible statistical investigation of White’s expected score and Black’s immediate opening replies, using 836,070 sampled games from a scan of 97.5 million Lichess records.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Verified individual GitHub contribution and implementation; results checked against report and exported summaries",
+      "sources": [
+        "wl-readme",
+        "wl-report",
+        "wl-h1",
+        "wl-h2",
+        "wl-notebook",
+        "wl-requirements",
+        "wl-docs-requirements",
+        "wl-research-contribution",
+        "wl-publication-contribution",
+        "wl-site-checks-contribution",
+        "wl-structure-contribution",
+        "wl-collector-team",
+        "wl-dataset-team",
+        "wl-site-revision-team",
+        "wl-about",
+        "wl-live"
+      ],
+      "slug": "white-lies",
+      "categories": [
+        "Data Science",
+        "Research",
+        "Statistical Research",
+        "Probability",
+        "Big Data Analytics"
+      ],
+      "individualRole": "Research engineering contributor — statistical analysis, reproducibility and research publication tooling",
+      "individualContributions": [
+        "Organized the project structure and contributed project documentation in commit 52551cd.",
+        "Added March-specific H1/H2 orchestration, sampling-aware statistical extensions, fail-closed provenance and record validation, and analysis/report generation in commit 1fcd3bc.",
+        "Reworked the executable analysis notebook to run the shared offline pipeline and explain provenance, EDA, weighted score estimation, tests and robustness checks.",
+        "Added automated statistical, artifact and provenance tests, exported results, the scientific report and eleven final scientific figures in the same research implementation commit.",
+        "Added the MkDocs research publication, aggregate-only export, explorer interface, synchronized report assets and publication validation tooling in commit bd849da.",
+        "Extended site validation and browser smoke scripts and documented publication implementation in commit f4d483f."
+      ],
+      "technologies": [
+        "Python",
+        "NumPy",
+        "pandas",
+        "SciPy",
+        "Patsy",
+        "Matplotlib",
+        "Seaborn",
+        "PyArrow",
+        "Parquet",
+        "Jupyter Notebook",
+        "Requests",
+        "Zstandard",
+        "lxml",
+        "python-dotenv",
+        "pytest",
+        "nbclient",
+        "tabulate",
+        "MkDocs",
+        "Material for MkDocs",
+        "Markdown",
+        "pymdown-extensions",
+        "GitHub Pages",
+        "JavaScript"
+      ],
+      "repositoryUrl": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real",
+      "status": "Completed scoped March 2025 analysis; public research website",
+      "featured": true,
+      "problem": "Does White receive more than half the available points in recorded chess games, and do outcomes differ across Black’s immediate replies? The study measures effect size and uncertainty while accounting for unequal sampling and measured rating differences.",
+      "description": "The pipeline validates a deterministic stratified sample, estimates weighted expected score, tests color symmetry, examines immediate replies to 1.e4 and 1.d4, and publishes reproducible tables, figures and a static aggregate-data explorer. The website displays saved results rather than running fresh statistical tests.",
+      "dataset": "Rated standard Lichess games played March 1–31, 2025, restricted to blitz, rapid and classical under documented eligibility rules. Collection took place in November 2026. A scan of 97,512,351 source games yielded 836,070 analyzed games; these are distinct counts. Baseline inclusion is 1%, with 10% overrides for classical and rating bands 2200/2500. The full monthly archive is not the analysis sample.",
+      "teamContributions": [
+        "Blevis contributed the original skeleton, game collector and Explorer/H2 groundwork; Mateos’s later orchestration reuses and extends this work.",
+        "Shpëtim Shabanaj contributed the March Parquet dataset update and later research-site revisions.",
+        "Sarita Koci contributed a separate interactive project website commit. The archived Streamlit interface is distinct from the primary MkDocs publication.",
+        "Reported outcomes describe the shared project. Commit authorship supports the stated implementation scope and does not establish sole ownership of the research or data collection."
+      ],
+      "architecture": [
+        "Lichess monthly PGN/Zstandard stream → deterministic game-ID sampling → Parquet and manifest.",
+        "src/validation.py → eligibility checks, checksum/provenance checks and sequential cleaning ledger.",
+        "src/run_analysis.py → EDA, H1/H2 modules, statistical helpers, reporting and PNG/PDF exports; analysis.ipynb invokes the shared offline implementation.",
+        "scripts/build_docs_assets.py → source-hashed aggregate JSON and synchronized reports → Material for MkDocs → GitHub Pages. Documentation builds do not rerun the scientific analysis."
+      ],
+      "methodology": [
+        "Validate source period, completion flag, checksum, sample probabilities, row counts, per-cell accounting, IDs and outcomes before inference. The report records zero additional cleaning exclusions.",
+        "Define White score as 1 for a win, 0.5 for a draw and 0 for a loss. Estimate the weighted mean with inverse inclusion probabilities; distinguish expected score, outright win share and decisive-game win rate.",
+        "Use seed 202503 and 10,000-replicate Poisson multiplier ratio bootstrap intervals with Bernoulli finite-population correction, allowing both numerator and denominator to vary.",
+        "Test H1 with draw-preserving multinomial null simulations. The one-sided Monte Carlo p-value is approximately 9.999e-05, the 1/10001 simulation floor, not zero. Exact decisive-game binomial checks apply to the unweighted estimate.",
+        "Apply Benjamini–Hochberg correction to 38 eligible secondary H1 subgroup tests, excluding the prespecified primary test.",
+        "For H2, compare immediate replies within first-move/speed/rating-band cells, requiring a band lower bound of at least 1200, 200 observed games per reply and two eligible replies. Correct score-spread and full W/D/B-distribution tests in separate BH families.",
+        "Evaluate rating restrictions, a natural cubic rating-difference spline with speed-band intercepts, equal-rating standardization, shared-player dyadic covariance sensitivity, reply thresholds, game length and time forfeits.",
+        "Export eleven scientific figures plus machine-readable results, record the environment and keep routine reproduction offline with the validated Parquet file and adjacent manifest."
+      ],
+      "challenges": [
+        "Unequal inclusion probabilities require weighting without treating estimated population totals as an independent sample size.",
+        "Draws produce a three-valued outcome; a score above 50% can coexist with an outright White win share below 50%.",
+        "Repeated players, sparse reply cells, overlapping comparisons and nonrandom opening choices constrain inference.",
+        "The publication must keep reports, figures and aggregate explorer data synchronized without exposing game-level identifiers."
+      ],
+      "metrics": [
+        {
+          "id": "source-games",
+          "label": "Source games scanned",
+          "value": 97512351,
+          "unit": "games",
+          "display": "97,512,351",
+          "context": "Source stream before eligibility and sampling; not the analyzed N.",
+          "sources": [
+            "wl-report",
+            "wl-h1",
+            "wl-h2"
+          ]
+        },
+        {
+          "id": "analyzed-games",
+          "label": "Sampled games analyzed",
+          "value": 836070,
+          "unit": "games",
+          "display": "836,070",
+          "context": "Eligible March 2025 rated standard Lichess games.",
+          "sources": [
+            "wl-report",
+            "wl-h1",
+            "wl-h2"
+          ]
+        },
+        {
+          "id": "white-score",
+          "label": "Weighted expected score for White",
+          "value": 51.776,
+          "unit": "percent expected score",
+          "display": "51.776%",
+          "context": "Win=1, draw=0.5, loss=0; inverse-probability weighted. 95% CI: 51.653–51.899%.",
+          "sources": [
+            "wl-report",
+            "wl-h1",
+            "wl-h2"
+          ],
+          "confidenceLevel": 0.95,
+          "confidenceInterval": [
+            51.653,
+            51.899
+          ]
+        },
+        {
+          "id": "score-advantage",
+          "label": "Excess score over neutral 50%",
+          "value": 1.776,
+          "unit": "percentage points",
+          "display": "1.776 percentage points",
+          "context": "Absolute difference in expected score, not relative improvement or a causal effect.",
+          "sources": [
+            "wl-report",
+            "wl-h1",
+            "wl-h2"
+          ]
+        },
+        {
+          "id": "white-win-share",
+          "label": "Weighted White outright-win share",
+          "value": 49.533,
+          "unit": "percent wins",
+          "display": "49.533%",
+          "context": "Excludes draw half-points from the numerator; distinct from expected score.",
+          "sources": [
+            "wl-report",
+            "wl-h1",
+            "wl-h2"
+          ]
+        },
+        {
+          "id": "simulations",
+          "label": "Replicates per final simulation procedure",
+          "value": 10000,
+          "unit": "replicates",
+          "display": "10,000",
+          "context": "Recorded random seed 202503; Monte Carlo floor 1/10001.",
+          "sources": [
+            "wl-report",
+            "wl-h1",
+            "wl-h2"
+          ]
+        },
+        {
+          "id": "figures",
+          "label": "Final scientific figures",
+          "value": 11,
+          "unit": "figures",
+          "display": "11",
+          "context": "Final analysis set, exported in PNG/PDF; legacy figures are separate.",
+          "sources": [
+            "wl-report",
+            "wl-h1",
+            "wl-h2"
+          ]
+        },
+        {
+          "id": "h2-score",
+          "label": "H2 score-spread rejections",
+          "value": 14,
+          "unit": "cells",
+          "display": "14 of 35 eligible cells",
+          "context": "Separate BH correction; observational reply associations.",
+          "sources": [
+            "wl-report",
+            "wl-h1",
+            "wl-h2"
+          ]
+        },
+        {
+          "id": "h2-distribution",
+          "label": "H2 W/D/B distribution rejections",
+          "value": 15,
+          "unit": "cells",
+          "display": "15 of 35 eligible cells",
+          "context": "Separate BH family from score-spread tests.",
+          "sources": [
+            "wl-report",
+            "wl-h1",
+            "wl-h2"
+          ]
+        }
+      ],
+      "limitations": [
+        "Observational findings describe one platform, one month and selected rated time controls; they do not identify causal effects of moving first or selecting a defense.",
+        "H2 score-spread evidence falls from 14/35 cells to 1/28 under the near-equal-rating restriction. Reduced power and confounding can both contribute; no stable objective defense ranking follows.",
+        "Repeated-player dependence remains a concern. Dyadic checks cover the primary score, adjusted contrast and two representative H2 cells; most H2 simulations assume independent games. BH guarantees rely on standard dependence assumptions.",
+        "Marginal confidence intervals are not simultaneous or selection-adjusted. Sparse groups are inconclusive rather than evidence of equality.",
+        "Restricting games to at least 40 plies reduces the score to 50.769% and changes the target population. The analysis does not establish a universal 1.776-point effect.",
+        "Archived Explorer aggregates lack authenticated historical dates and rating alignment; full-year, Masters and validated full ECO mapping are not completed claims.",
+        "This is a public reproducible research report and website, not a peer-reviewed publication. This portfolio review inspected code and recorded results; it did not rescan the source archive or rerun the research."
+      ],
+      "futureWork": [
+        "Extend to additional months with separate validated manifests and month-aware sensitivity checks.",
+        "Authenticate Explorer query/response sidecars and resolve filter/rating equivalence before making numeric source comparisons."
+      ],
+      "lessons": [
+        "Validate the sampling design and estimand before interpreting statistical significance.",
+        "Report effect sizes, uncertainty, robustness and dependence assumptions together.",
+        "Use a shared computational pipeline and aggregate exports to keep notebooks, reports and publication content consistent."
+      ],
+      "demoUrl": "https://blevis.github.io/White_Lies-Is_the_First-Move_Advantage_Real/",
+      "publicationStatus": "Public reproducible research report; not peer reviewed",
+      "activityPeriod": {
+        "start": "2026-11-07",
+        "end": "2026-11-15",
+        "meaning": "Reviewed Mateos-authored contribution dates, not the games’ dates"
+      },
+      "mediaReferences": [
+        "white-lies-confidence",
+        "white-lies-publication"
+      ],
+      "relatedAchievements": []
+    },
+    {
+      "id": "graft",
+      "title": "Graft",
+      "summary": "Evidence-driven onboarding and operational readiness software that connects cited AI findings to accountable follow-up and human approval.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Mateos-supplied role and reviewed repository evidence; individual scope stated in contributions",
+      "sources": [
+        "mateos-brief",
+        "graft-readme"
+      ],
+      "slug": "graft",
+      "categories": [
+        "Applied AI",
+        "Enterprise AI",
+        "Human-in-the-Loop Systems"
+      ],
+      "individualRole": "AI Experience UI Developer / AI Developer, Team K",
+      "individualContributions": [
+        "Built the case-level AI agent panel and Ask Graft conversational interface.",
+        "Integrated agent/ask APIs, execution traces and proposal accept/dismiss workflows with role-aware interaction."
+      ],
+      "technologies": [
+        "React",
+        "TypeScript",
+        "FastAPI",
+        "PostgreSQL",
+        "Ollama"
+      ],
+      "repositoryUrl": "https://github.com/Blevis/Graft",
+      "status": "Portfolio prototype / research implementation",
+      "featured": true,
+      "problem": "Make onboarding readiness decisions traceable to evidence and accountable owners.",
+      "description": "The team platform extracts cited claims, detects conflicts, routes follow-ups and records human readiness decisions. The README task split specifically assigns Mateos the AI interface, hooks and types.",
+      "teamContributions": [
+        "Blevis: platform and delivery; Vigen: AI agents and evaluation; Klea: product UI. Mateos’s scope is AI experience integration."
+      ],
+      "limitations": [
+        "Team architecture and model-evaluation results are not individually attributed to Mateos.",
+        "Public demonstration software; no customer deployment or independent productivity improvement is claimed."
+      ],
+      "demoUrl": "https://graft-560i.onrender.com/",
+      "relatedAchievements": [
+        "award-graft"
+      ]
+    },
+    {
+      "id": "energyshield",
+      "title": "EnergyShield AI",
+      "summary": "Weather-aware smart-meter analysis and inspection-priority prototype for investigating non-technical electricity losses.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Mateos-supplied role and reviewed repository evidence; individual scope stated in contributions",
+      "sources": [
+        "mateos-brief",
+        "energyshield-readme"
+      ],
+      "slug": "energyshield",
+      "categories": [
+        "Applied AI",
+        "Machine Learning",
+        "Energy Analytics",
+        "Anomaly Detection"
+      ],
+      "individualRole": "Solo Developer, confirmed by Mateos",
+      "individualContributions": [
+        "Developed the smart-meter analysis, feature engineering, model and risk-prioritization prototype.",
+        "Built role-based Streamlit dashboards and an optional Gemini operations assistant prototype."
+      ],
+      "technologies": [
+        "Python",
+        "pandas",
+        "NumPy",
+        "scikit-learn",
+        "Streamlit",
+        "Plotly",
+        "Folium",
+        "Joblib",
+        "Gemini API"
+      ],
+      "repositoryUrl": "https://github.com/Mateos06/energyshield-ai",
+      "status": "Portfolio prototype / research implementation",
+      "featured": true,
+      "problem": "Prioritize suspicious consumption patterns for review when inspection capacity is limited.",
+      "description": "The repository documents data ingestion and cleaning, weather context, expected-consumption prediction, Isolation Forest and supervised Random Forest where labels exist, with customer/area risk views.",
+      "methodology": [
+        "Adapt SGCC/STEG-style input to a canonical analytical format.",
+        "Engineer consumption, peer and weather features; separate unsupervised anomaly signals from supervised probabilities.",
+        "Use task-appropriate classification/regression evaluation; no unverified score is promoted."
+      ],
+      "limitations": [
+        "Prototype risk scores support investigation and do not establish electricity theft.",
+        "No commercial adoption or OSHEE deployment is claimed.",
+        "Repository documentation supports the feature description; this review did not execute the platform."
+      ],
+      "relatedAchievements": [
+        "award-energyshield"
+      ]
+    },
+    {
+      "id": "kantora",
+      "title": "Kantora",
+      "summary": "Construction workflow and visualization prototype for evidence review, project progress and client reporting.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Mateos-supplied role and reviewed repository evidence; individual scope stated in contributions",
+      "sources": [
+        "mateos-brief",
+        "kantora-readme",
+        "kantora-contribution"
+      ],
+      "slug": "kantora",
+      "categories": [
+        "Applied AI",
+        "Construction Technology",
+        "Enterprise Engineering"
+      ],
+      "individualRole": "AI Engineer, Team Vanguard",
+      "individualContributions": [
+        "Contributed AI-assisted visualization concepts, construction workflows, dashboard development and technical presentations.",
+        "Committed the interactive Next.js demo update; the demonstration implements synthetic evidence review and publication flows."
+      ],
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Zustand",
+        "3D GLB assets"
+      ],
+      "repositoryUrl": "https://github.com/Mateos06/kantora-next-demo",
+      "status": "Portfolio prototype / research implementation",
+      "featured": false,
+      "problem": "Connect internal construction evidence and approvals to understandable client updates.",
+      "description": "The current demo separates proposed internal progress, reviewed evidence and published customer updates. Role-specific views and conceptual 3D assets illustrate workflow rather than measured reconstruction.",
+      "teamContributions": [
+        "Vanguard’s startup and competition work is a team outcome; later demo revisions also have other authors."
+      ],
+      "limitations": [
+        "The demonstration uses synthetic figures, prebuilt conceptual geometry and simulated reconstruction.",
+        "No external AI service or COLMAP execution is present in the reviewed demo.",
+        "Client-side role guards and localStorage demonstrate workflows; they are not production authorization.",
+        "No founder title is assigned."
+      ],
+      "relatedAchievements": [
+        "award-kantora-bootcamp",
+        "award-kantora-startup"
+      ]
+    },
+    {
+      "id": "brain-drain",
+      "title": "Albania’s Brain Drain",
+      "summary": "Independent portfolio analysis of migration, employment, economic development and demographic change in Albania.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Mateos-supplied role and reviewed repository evidence; individual scope stated in contributions",
+      "sources": [
+        "mateos-brief",
+        "brain-drain-readme",
+        "brain-drain-contribution"
+      ],
+      "slug": "brain-drain",
+      "categories": [
+        "Data Science",
+        "Research",
+        "Econometrics"
+      ],
+      "individualRole": "Independent Researcher",
+      "individualContributions": [
+        "Contributed the analytical project and research write-up, including public-data preparation and interpretation.",
+        "The repository documents ETL, PostgreSQL organization, exploratory/statistical analysis, forecasting and Power BI reporting."
+      ],
+      "technologies": [
+        "Python",
+        "pandas",
+        "NumPy",
+        "SciPy",
+        "Statsmodels",
+        "scikit-learn",
+        "PostgreSQL",
+        "SQL",
+        "Power BI",
+        "Jupyter Notebook"
+      ],
+      "repositoryUrl": "https://github.com/Mateos06/albania-brain-drain-analysis",
+      "status": "Portfolio prototype / research implementation",
+      "featured": false,
+      "problem": "Investigate how recorded mobility and economic/demographic indicators relate to Albania’s brain drain.",
+      "description": "A documented workflow connects public data, cleaning, database organization, correlation/regression analysis, forecasting to 2035 and reporting.",
+      "dataset": "World Bank, Eurostat, INSTAT and migration survey/report material; coverage varies by indicator.",
+      "methodology": [
+        "Python ETL and data quality auditing.",
+        "Pearson/Spearman association, regression and ARIMA forecasting where documented.",
+        "Separate residence-permit categories and avoid double-counting totals and subcategories."
+      ],
+      "limitations": [
+        "Eurostat arrivals are a mobility proxy, not an exact count of everyone emigrating from Albania.",
+        "Correlation does not establish migration causes; forecasts are conditional scenarios.",
+        "The supplied approximately 23% decline figure is excluded until its source, calculation and reference period are verified.",
+        "Independent portfolio research, not a peer-reviewed publication."
+      ]
+    },
+    {
+      "id": "oncologic",
+      "title": "OncoLogic — Beat the Baseline",
+      "summary": "Team C / Group 3 educational comparison of multivariate breast-cancer classification against a perimeter-only baseline.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Mateos-supplied role and reviewed repository evidence; individual scope stated in contributions",
+      "sources": [
+        "mateos-brief",
+        "oncologic-readme",
+        "oncologic-contribution"
+      ],
+      "slug": "oncologic",
+      "categories": [
+        "Machine Learning",
+        "Data Science",
+        "Academic Research"
+      ],
+      "individualRole": "Repository contributor; reviewed contribution includes notebook, poster generation and data artifacts",
+      "individualContributions": [
+        "Uploaded the reviewed notebook, reproducible poster script, raw data and dependency files in commit 79de768.",
+        "Contribution evidence supports the submitted implementation; model results are reported as team experiment outcomes."
+      ],
+      "technologies": [
+        "Python",
+        "scikit-learn",
+        "Jupyter Notebook"
+      ],
+      "repositoryUrl": "https://github.com/Mateos06/OncoLogic",
+      "status": "Portfolio prototype / research implementation",
+      "featured": false,
+      "problem": "Compare malignant-case detection and additional false alarms across a baseline rule and multivariate models.",
+      "description": "The experiment uses a stratified 80/20 split, five-fold training comparisons, scaling, training-based configuration and threshold selection, followed by a frozen-test comparison.",
+      "dataset": "Wisconsin Diagnostic Breast Cancer dataset: 569 observations, 30 numerical features. Malignant is the positive class.",
+      "metrics": [
+        {
+          "id": "oncologic-recall",
+          "label": "Logistic regression recall",
+          "display": "97.6% (41/42 malignant test cases)",
+          "context": "Repository-reported frozen test; baseline recall 71.4%, gain 26.2 percentage points; precision 89.1%, F1 0.932."
+        }
+      ],
+      "limitations": [
+        "Original full-dataset exploration and test visibility preceded revision; the comparison is not an untouched prospective evaluation.",
+        "No independent clinical validation; educational results cannot establish diagnostic suitability.",
+        "Do not attribute all Team C work to Mateos."
+      ]
+    },
+    {
+      "id": "tipping-point",
+      "title": "The Tipping Point — NYC Taxi Tip Lab",
+      "summary": "Team D study predicting whether an eligible card-paid taxi trip has a recorded tip of at least 25% of meter fare.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Mateos-supplied role and reviewed repository evidence; individual scope stated in contributions",
+      "sources": [
+        "mateos-brief",
+        "tipping-point-readme",
+        "tipping-point-contribution"
+      ],
+      "slug": "tipping-point",
+      "categories": [
+        "Machine Learning",
+        "Data Science",
+        "Research"
+      ],
+      "individualRole": "Repository contributor — research communication and reproducibility artifacts",
+      "individualContributions": [
+        "Added original instructor data and source checksums.",
+        "Contributed the research paper, its build script and figures; these are directly supported by reviewed commits.",
+        "Team model outcomes are presented at project level; sole model-development ownership is not asserted."
+      ],
+      "technologies": [
+        "Python",
+        "pandas",
+        "scikit-learn",
+        "MkDocs Material",
+        "JavaScript",
+        "Apache ECharts"
+      ],
+      "repositoryUrl": "https://github.com/Mateos06/my-ml-project",
+      "status": "Portfolio prototype / research implementation",
+      "featured": false,
+      "problem": "Evaluate recorded card-tip prediction at payment time using trip information available before tip entry.",
+      "description": "Train on May, select features/model/threshold on June, and evaluate the frozen choice on July. Tip amount and total charge must not enter predictors.",
+      "dataset": "600,000 instructor-supplied raw NYC taxi records for May–July 2026; final July evaluation includes 119,811 eligible card-paid trips.",
+      "metrics": [
+        {
+          "id": "tipping-ap",
+          "label": "July average precision",
+          "display": "0.747 versus 0.585 constant-score baseline",
+          "context": "AP is a ranking measure, not accuracy. Selected depth-eight tree, threshold 0.32; precision 71.4%, recall 95.0%."
+        }
+      ],
+      "limitations": [
+        "Cash tips are unobserved rather than zero generosity.",
+        "Educational recorded-tip analysis does not establish passenger generosity or justify service allocation.",
+        "Reported results belong to the shared study."
+      ],
+      "demoUrl": "https://nyc-taxi-tip-lab-mateo.violetnashi2.chatgpt.site/"
+    },
+    {
+      "id": "uniassist",
+      "title": "UniAssist",
+      "summary": "Source-attributed English university-information corpus and Week 1–3 NLP experiments for a proposed information retrieval service.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Mateos-supplied role and reviewed repository evidence; individual scope stated in contributions",
+      "sources": [
+        "mateos-brief",
+        "uniassist-readme",
+        "uniassist-contribution"
+      ],
+      "slug": "uniassist",
+      "categories": [
+        "Natural Language Processing",
+        "Academic Project"
+      ],
+      "individualRole": "Repository implementation contributor",
+      "individualContributions": [
+        "Authored the initial corpus and Week 1–3 NLP analysis commit.",
+        "The reviewed documentation covers corpus validation, tokenization comparisons, stemming, lemmatization and WordNet experiments."
+      ],
+      "technologies": [
+        "Python",
+        "NLTK",
+        "spaCy",
+        "Jupyter Notebook"
+      ],
+      "repositoryUrl": "https://github.com/Mateos06/UniAssist-Intelligent-University-Information-Chatbot-and-Search-Engine",
+      "status": "Portfolio prototype / research implementation",
+      "featured": false,
+      "problem": "Prepare attributable educational text and investigate preprocessing behavior before building search or a chatbot.",
+      "description": "Twenty English documents preserve source metadata and time-sensitivity notes; three notebooks compare NLP methods and explain errors.",
+      "limitations": [
+        "The project is not an official university information service.",
+        "TF-IDF/BM25 search, autocomplete and a grounded chatbot are future work in the reviewed README.",
+        "Do not quote time-sensitive corpus summaries as current university rules."
+      ]
+    },
+    {
+      "id": "paradigmcart",
+      "title": "ParadigmCart",
+      "summary": "Four independent JavaScript shopping-cart engines with a shared contract for comparing programming paradigms and output consistency.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Mateos-supplied role and reviewed repository evidence; individual scope stated in contributions",
+      "sources": [
+        "mateos-brief",
+        "paradigmcart-readme",
+        "paradigmcart-contribution"
+      ],
+      "slug": "paradigmcart",
+      "categories": [
+        "Software Engineering",
+        "Programming Paradigms"
+      ],
+      "individualRole": "Implementation contributor",
+      "individualContributions": [
+        "Authored the initial imperative, procedural, functional and object-oriented engines, shared application integration and tests.",
+        "Built the comparison workflow and standalone demonstration."
+      ],
+      "technologies": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Node.js"
+      ],
+      "repositoryUrl": "https://github.com/Mateos06/ParadigmCart",
+      "status": "Portfolio prototype / research implementation",
+      "featured": false,
+      "problem": "Solve one cart/discount specification with four programming styles and compare their behavior.",
+      "description": "A selected engine updates state; all four engines summarize the same cart so shared requirements and consistency can be inspected.",
+      "limitations": [
+        "A supporting engineering project, rather than an AI/ML project."
+      ],
+      "demoUrl": "https://paradigmcart.netlify.app/"
+    }
+  ],
+  "research": [
+    {
+      "id": "research-white-lies",
+      "title": "White Lies — Is the First-Move Advantage Real?",
+      "summary": "Reproducible observational investigation of chess scoring and immediate opening responses. The case study preserves expected score, uncertainty, sampling scope and shared contribution attribution.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "wl-readme",
+        "wl-report",
+        "wl-h1",
+        "wl-h2",
+        "wl-notebook",
+        "wl-requirements",
+        "wl-docs-requirements",
+        "wl-research-contribution",
+        "wl-publication-contribution",
+        "wl-site-checks-contribution",
+        "wl-structure-contribution",
+        "wl-collector-team",
+        "wl-dataset-team",
+        "wl-site-revision-team",
+        "wl-about",
+        "wl-live"
+      ],
+      "projectId": "white-lies",
+      "type": "Collaborative statistical research",
+      "publicationStatus": "Public report and interactive research website; not peer reviewed",
+      "questions": [
+        "Does White’s weighted expected score exceed 50% in the eligible March 2025 population?",
+        "Do immediate Black replies differ in W/D/B outcomes or score spread within eligible cells?"
+      ],
+      "url": "https://blevis.github.io/White_Lies-Is_the_First-Move_Advantage_Real/",
+      "doi": null,
+      "journal": null,
+      "authorList": null
+    },
+    {
+      "id": "research-brain-drain",
+      "title": "Albania’s Brain Drain",
+      "summary": "Independent analytical investigation of migration-related economic and demographic indicators.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief",
+        "brain-drain-readme",
+        "brain-drain-contribution"
+      ],
+      "projectId": "brain-drain",
+      "type": "Independent portfolio research",
+      "publicationStatus": "Repository analysis; not peer reviewed",
+      "questions": [
+        "How do recorded mobility, economic and demographic indicators relate?",
+        "What conditional demographic scenarios can be explored through 2035?"
+      ],
+      "url": "https://github.com/Mateos06/albania-brain-drain-analysis",
+      "doi": null,
+      "journal": null,
+      "authorList": null
+    },
+    {
+      "id": "research-tipping",
+      "title": "The Tipping Point",
+      "summary": "Temporally separated predictive modelling of recorded card-paid taxi tips.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief",
+        "tipping-point-readme",
+        "tipping-point-contribution"
+      ],
+      "projectId": "tipping-point",
+      "type": "Team educational ML study",
+      "publicationStatus": "Public repository and research communication; no peer-review claim",
+      "questions": [
+        "Can pre-tip trip information rank eligible high-tip outcomes better than a constant baseline?"
+      ],
+      "url": "https://github.com/Mateos06/my-ml-project",
+      "doi": null,
+      "journal": null,
+      "authorList": null
+    },
+    {
+      "id": "research-oncologic",
+      "title": "OncoLogic — Beat the Baseline",
+      "summary": "Baseline comparison with recall, precision, uncertainty and explicit clinical limitations.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief",
+        "oncologic-readme",
+        "oncologic-contribution"
+      ],
+      "projectId": "oncologic",
+      "type": "Team academic experiment",
+      "publicationStatus": "Educational study; not clinical validation or peer-reviewed publication",
+      "questions": [
+        "How does multivariate malignant-case detection compare with a perimeter-only rule?"
+      ],
+      "url": "https://github.com/Mateos06/OncoLogic",
+      "doi": null,
+      "journal": null,
+      "authorList": null
+    }
+  ],
+  "publications": [],
+  "entrepreneurship": [
+    {
+      "id": "venture-agrosmart",
+      "title": "AgroSmart Albania",
+      "summary": "Co-founder & AI Developer. An agricultural technology initiative exploring AI-assisted decision-making and connections between farmers and agricultural services.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "details": [
+        "Product direction includes image-based crop diagnostics, contextual AI assistance, supplier discovery and agricultural administration.",
+        "Target users include farmers and agricultural service providers. Feature-level implementation and external research publication claims require separate verification before a technical case study is published.",
+        "Supplied recognition: Student StartUp Competition 2026 First Place / Best Idea & Implementation, and Startup City 8 Highest Growth Potential Award."
+      ],
+      "websiteUrl": "https://agrosmartalbania.com",
+      "prototypeUrl": "https://agrosmart-market.lovable.app/"
+    },
+    {
+      "id": "venture-kantora",
+      "title": "Kantora",
+      "summary": "AI Engineer on Team Vanguard, connecting construction workflow design, evidence review and conceptual visualization.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "projectIds": [
+        "kantora"
+      ],
+      "details": [
+        "Problem: transparency in progress monitoring, approvals and client reporting.",
+        "Current reviewed demonstration: synthetic workflows and prebuilt conceptual models; automatic reconstruction remains a research direction.",
+        "Recognition: Innovation Bootcamp Albania 2026 First Place, Gener 2 challenge, and Startup City 8 Third Place."
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "id": "award-graft",
+      "title": "Engineering Albania Student Hackathon — First Place",
+      "summary": "Graft, Team K; Tirana, November 26–27, 2026.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "projectIds": [
+        "graft"
+      ],
+      "date": "2026-11-26/2026-11-27"
+    },
+    {
+      "id": "award-kantora-bootcamp",
+      "title": "Innovation Bootcamp Albania — First Place",
+      "summary": "Kantora, Team Vanguard; Gener 2 challenge, October 2026.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "projectIds": [
+        "kantora"
+      ],
+      "date": "2026-10"
+    },
+    {
+      "id": "award-kantora-startup",
+      "title": "Startup City 8 — Third Place",
+      "summary": "Kantora; Metropolitan University of Tirana; exact date not supplied.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "projectIds": [
+        "kantora"
+      ],
+      "date": null
+    },
+    {
+      "id": "award-energyshield",
+      "title": "JunctionX Tirana — Finalist",
+      "summary": "EnergyShield AI; solo developer. Unverified participant/team counts omitted.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "projectIds": [
+        "energyshield"
+      ],
+      "date": "2026"
+    },
+    {
+      "id": "award-agrosmart-startup",
+      "title": "Student StartUp Competition — First Place",
+      "summary": "AgroSmart; Best Idea & Implementation, Aleksandër Moisiu University, Durrës; April 2026.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "projectIds": [],
+      "date": "2026-04"
+    },
+    {
+      "id": "award-agrosmart-growth",
+      "title": "Startup City 8 — Highest Growth Potential Award",
+      "summary": "AgroSmart Albania; distinct from Kantora’s Third Place.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "projectIds": [],
+      "date": null
+    },
+    {
+      "id": "award-aadf",
+      "title": "AADF National Scholarship",
+      "summary": "Scholarship for Holberton School Albania’s Machine Learning specialization.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "projectIds": [],
+      "date": null
+    },
+    {
+      "id": "award-robotech",
+      "title": "RoboTech Certificate of Appreciation",
+      "summary": "Team Leader & Winner Group Leader recognition.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "projectIds": [],
+      "date": null
+    },
+    {
+      "id": "award-match4research",
+      "title": "Match4Research internship opportunity",
+      "summary": "Awarded during Startup City 8; an opportunity, not verified employment or a completed internship.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "projectIds": [],
+      "date": null
+    }
+  ],
+  "skills": [
+    {
+      "id": "skills-data",
+      "title": "Data Science & Statistical Research",
+      "summary": "Evidence-linked capabilities; no percentages or years of proficiency.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "items": [
+        {
+          "name": "Python",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "NumPy",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "pandas",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "SciPy",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "Patsy",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "Parquet / PyArrow",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "Deterministic stratified sampling",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "Data validation and preprocessing",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "Exploratory data analysis",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "Inverse-probability weighting",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "Hypothesis testing",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "Monte Carlo simulation",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "Bootstrap confidence intervals",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "Benjamini–Hochberg correction",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "Regression and sensitivity analysis",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "Scientific visualization",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        },
+        {
+          "name": "Reproducible research pipelines",
+          "projectIds": [
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated research implementation"
+        }
+      ]
+    },
+    {
+      "id": "skills-ml",
+      "title": "Artificial Intelligence & Machine Learning",
+      "summary": "Evidence-linked capabilities; no percentages or years of proficiency.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "items": [
+        {
+          "name": "Classification",
+          "projectIds": [
+            "energyshield",
+            "oncologic",
+            "tipping-point"
+          ],
+          "evidenceLevel": "Practical project experience; team model results are project-level"
+        },
+        {
+          "name": "Regression",
+          "projectIds": [
+            "energyshield",
+            "oncologic",
+            "tipping-point"
+          ],
+          "evidenceLevel": "Practical project experience; team model results are project-level"
+        },
+        {
+          "name": "Feature engineering",
+          "projectIds": [
+            "energyshield",
+            "oncologic",
+            "tipping-point"
+          ],
+          "evidenceLevel": "Practical project experience; team model results are project-level"
+        },
+        {
+          "name": "Isolation Forest",
+          "projectIds": [
+            "energyshield",
+            "oncologic",
+            "tipping-point"
+          ],
+          "evidenceLevel": "Practical project experience; team model results are project-level"
+        },
+        {
+          "name": "Random Forest",
+          "projectIds": [
+            "energyshield",
+            "oncologic",
+            "tipping-point"
+          ],
+          "evidenceLevel": "Practical project experience; team model results are project-level"
+        },
+        {
+          "name": "Logistic regression",
+          "projectIds": [
+            "energyshield",
+            "oncologic",
+            "tipping-point"
+          ],
+          "evidenceLevel": "Practical project experience; team model results are project-level"
+        },
+        {
+          "name": "Decision trees",
+          "projectIds": [
+            "energyshield",
+            "oncologic",
+            "tipping-point"
+          ],
+          "evidenceLevel": "Practical project experience; team model results are project-level"
+        },
+        {
+          "name": "Baseline comparison",
+          "projectIds": [
+            "energyshield",
+            "oncologic",
+            "tipping-point"
+          ],
+          "evidenceLevel": "Practical project experience; team model results are project-level"
+        },
+        {
+          "name": "Model evaluation",
+          "projectIds": [
+            "energyshield",
+            "oncologic",
+            "tipping-point"
+          ],
+          "evidenceLevel": "Practical project experience; team model results are project-level"
+        }
+      ]
+    },
+    {
+      "id": "skills-genai",
+      "title": "Generative AI & Intelligent Systems",
+      "summary": "Evidence-linked capabilities; no percentages or years of proficiency.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "items": [
+        {
+          "name": "Conversational AI interfaces",
+          "projectIds": [
+            "graft"
+          ],
+          "evidenceLevel": "Named individual UI/integration role"
+        },
+        {
+          "name": "AI API integration",
+          "projectIds": [
+            "graft"
+          ],
+          "evidenceLevel": "Named individual UI/integration role"
+        },
+        {
+          "name": "Human-in-the-loop workflows",
+          "projectIds": [
+            "graft"
+          ],
+          "evidenceLevel": "Named individual UI/integration role"
+        },
+        {
+          "name": "Agent execution traces",
+          "projectIds": [
+            "graft"
+          ],
+          "evidenceLevel": "Named individual UI/integration role"
+        },
+        {
+          "name": "Role-aware AI interaction",
+          "projectIds": [
+            "graft"
+          ],
+          "evidenceLevel": "Named individual UI/integration role"
+        }
+      ]
+    },
+    {
+      "id": "skills-engineering",
+      "title": "Programming & Software Engineering",
+      "summary": "Evidence-linked capabilities; no percentages or years of proficiency.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "items": [
+        {
+          "name": "JavaScript",
+          "projectIds": [
+            "graft",
+            "paradigmcart",
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated project implementation"
+        },
+        {
+          "name": "TypeScript",
+          "projectIds": [
+            "graft",
+            "paradigmcart",
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated project implementation"
+        },
+        {
+          "name": "React",
+          "projectIds": [
+            "graft",
+            "paradigmcart",
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated project implementation"
+        },
+        {
+          "name": "Object-oriented programming",
+          "projectIds": [
+            "graft",
+            "paradigmcart",
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated project implementation"
+        },
+        {
+          "name": "Functional programming",
+          "projectIds": [
+            "graft",
+            "paradigmcart",
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated project implementation"
+        },
+        {
+          "name": "API integration",
+          "projectIds": [
+            "graft",
+            "paradigmcart",
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated project implementation"
+        },
+        {
+          "name": "Git",
+          "projectIds": [
+            "graft",
+            "paradigmcart",
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated project implementation"
+        },
+        {
+          "name": "GitHub",
+          "projectIds": [
+            "graft",
+            "paradigmcart",
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated project implementation"
+        },
+        {
+          "name": "Automated validation",
+          "projectIds": [
+            "graft",
+            "paradigmcart",
+            "white-lies"
+          ],
+          "evidenceLevel": "Demonstrated project implementation"
+        }
+      ]
+    },
+    {
+      "id": "skills-infrastructure",
+      "title": "Data & Reproducibility Infrastructure",
+      "summary": "Evidence-linked capabilities; no percentages or years of proficiency.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "items": [
+        {
+          "name": "SQL",
+          "projectIds": [
+            "brain-drain",
+            "white-lies"
+          ],
+          "evidenceLevel": "Repository-supported analytical/research experience"
+        },
+        {
+          "name": "PostgreSQL analytical organization",
+          "projectIds": [
+            "brain-drain",
+            "white-lies"
+          ],
+          "evidenceLevel": "Repository-supported analytical/research experience"
+        },
+        {
+          "name": "Power BI reporting",
+          "projectIds": [
+            "brain-drain",
+            "white-lies"
+          ],
+          "evidenceLevel": "Repository-supported analytical/research experience"
+        },
+        {
+          "name": "Jupyter Notebook",
+          "projectIds": [
+            "brain-drain",
+            "white-lies"
+          ],
+          "evidenceLevel": "Repository-supported analytical/research experience"
+        },
+        {
+          "name": "Matplotlib",
+          "projectIds": [
+            "brain-drain",
+            "white-lies"
+          ],
+          "evidenceLevel": "Repository-supported analytical/research experience"
+        },
+        {
+          "name": "Seaborn",
+          "projectIds": [
+            "brain-drain",
+            "white-lies"
+          ],
+          "evidenceLevel": "Repository-supported analytical/research experience"
+        },
+        {
+          "name": "pytest",
+          "projectIds": [
+            "brain-drain",
+            "white-lies"
+          ],
+          "evidenceLevel": "Repository-supported analytical/research experience"
+        },
+        {
+          "name": "MkDocs",
+          "projectIds": [
+            "brain-drain",
+            "white-lies"
+          ],
+          "evidenceLevel": "Repository-supported analytical/research experience"
+        },
+        {
+          "name": "Material for MkDocs",
+          "projectIds": [
+            "brain-drain",
+            "white-lies"
+          ],
+          "evidenceLevel": "Repository-supported analytical/research experience"
+        },
+        {
+          "name": "GitHub Pages",
+          "projectIds": [
+            "brain-drain",
+            "white-lies"
+          ],
+          "evidenceLevel": "Repository-supported analytical/research experience"
+        },
+        {
+          "name": "Static aggregate exports",
+          "projectIds": [
+            "brain-drain",
+            "white-lies"
+          ],
+          "evidenceLevel": "Repository-supported analytical/research experience"
+        }
+      ]
+    },
+    {
+      "id": "skills-robotics",
+      "title": "Robotics & Leadership",
+      "summary": "Evidence-linked capabilities; no percentages or years of proficiency.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "items": [
+        {
+          "name": "Arduino / microcontrollers",
+          "projectIds": [],
+          "evidenceLevel": "Experience supplied directly by Mateos"
+        },
+        {
+          "name": "Sensor integration",
+          "projectIds": [],
+          "evidenceLevel": "Experience supplied directly by Mateos"
+        },
+        {
+          "name": "Electronics and debugging",
+          "projectIds": [],
+          "evidenceLevel": "Experience supplied directly by Mateos"
+        },
+        {
+          "name": "Technical mentoring",
+          "projectIds": [],
+          "evidenceLevel": "Experience supplied directly by Mateos"
+        },
+        {
+          "name": "Team coordination",
+          "projectIds": [],
+          "evidenceLevel": "Experience supplied directly by Mateos"
+        },
+        {
+          "name": "Technical workshops",
+          "projectIds": [],
+          "evidenceLevel": "Experience supplied directly by Mateos"
+        },
+        {
+          "name": "Technical presentations",
+          "projectIds": [],
+          "evidenceLevel": "Experience supplied directly by Mateos"
+        }
+      ]
+    },
+    {
+      "id": "skills-learning",
+      "title": "Current Learning & Foundations",
+      "summary": "Evidence-linked capabilities; no percentages or years of proficiency.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "items": [
+        {
+          "name": "Supervised and unsupervised learning",
+          "projectIds": [],
+          "evidenceLevel": "Current specialization; not a completed qualification"
+        },
+        {
+          "name": "Deep learning and neural networks",
+          "projectIds": [],
+          "evidenceLevel": "Current specialization; not a completed qualification"
+        },
+        {
+          "name": "Retrieval-Augmented Generation",
+          "projectIds": [],
+          "evidenceLevel": "Current specialization; not a completed qualification"
+        },
+        {
+          "name": "Agentic AI",
+          "projectIds": [],
+          "evidenceLevel": "Current specialization; not a completed qualification"
+        },
+        {
+          "name": "LLM applications",
+          "projectIds": [],
+          "evidenceLevel": "Current specialization; not a completed qualification"
+        }
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cert-linkedin-1",
+      "title": "DevOps Foundations: DevSecOps",
+      "summary": "LinkedIn Learning, 2026-06; completion supplied by Mateos.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "issuer": "LinkedIn Learning",
+      "date": "2026-06",
+      "credentialUrl": null
+    },
+    {
+      "id": "cert-linkedin-2",
+      "title": "OpenAI API and MCP Development",
+      "summary": "LinkedIn Learning, 2026-06; completion supplied by Mateos.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "issuer": "LinkedIn Learning",
+      "date": "2026-06",
+      "credentialUrl": null
+    },
+    {
+      "id": "cert-linkedin-3",
+      "title": "Power BI for Finance",
+      "summary": "LinkedIn Learning, 2026-06; completion supplied by Mateos.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "issuer": "LinkedIn Learning",
+      "date": "2026-06",
+      "credentialUrl": null
+    },
+    {
+      "id": "cert-linkedin-4",
+      "title": "SQL for Data Analysis",
+      "summary": "LinkedIn Learning, 2026-06; completion supplied by Mateos.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "issuer": "LinkedIn Learning",
+      "date": "2026-06",
+      "credentialUrl": null
+    },
+    {
+      "id": "cert-linkedin-5",
+      "title": "Learning Data Analytics: 1 Foundations",
+      "summary": "LinkedIn Learning, 2026-06; completion supplied by Mateos.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "issuer": "LinkedIn Learning",
+      "date": "2026-06",
+      "credentialUrl": null
+    },
+    {
+      "id": "cert-linkedin-6",
+      "title": "Git Essential Training",
+      "summary": "LinkedIn Learning, 2026-06; completion supplied by Mateos.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "issuer": "LinkedIn Learning",
+      "date": "2026-06",
+      "credentialUrl": null
+    },
+    {
+      "id": "cert-linkedin-7",
+      "title": "Artificial Intelligence Foundations: Neural Networks",
+      "summary": "LinkedIn Learning, 2026-05; completion supplied by Mateos.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "issuer": "LinkedIn Learning",
+      "date": "2026-05",
+      "credentialUrl": null
+    },
+    {
+      "id": "cert-linkedin-8",
+      "title": "Artificial Intelligence Foundations: Machine Learning",
+      "summary": "LinkedIn Learning, 2026-05; completion supplied by Mateos.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "issuer": "LinkedIn Learning",
+      "date": "2026-05",
+      "credentialUrl": null
+    },
+    {
+      "id": "cert-fce",
+      "title": "Cambridge English: First — FCE",
+      "summary": "Cambridge Assessment English, 2022; Level B2. Language profile: English B2, reading C1, supplied by Mateos.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "issuer": "Cambridge Assessment English",
+      "date": "2022",
+      "credentialUrl": null
+    }
+  ],
+  "community": [
+    {
+      "id": "community-power",
+      "title": "The Power 2025 — Data Science, AI & Technology Summit",
+      "summary": "Organizing and IT Logistics Team; May 22–23, 2025.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "details": [
+        "Technical event support, online/on-site coordination, IT logistics and technical execution."
+      ]
+    },
+    {
+      "id": "community-icittbt",
+      "title": "6th International Conference ICITTBT",
+      "summary": "Research presenter, Tirana, 2026; presented AgroSmart research, as supplied by Mateos. Conference participation does not verify a publisher article.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ]
+    },
+    {
+      "id": "community-marketing",
+      "title": "AI in Digital Marketing",
+      "summary": "Attended at the Prime Minister’s Office, Tirana; October 31, 2024.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ]
+    },
+    {
+      "id": "community-softskills",
+      "title": "Soft Skills Development Conference",
+      "summary": "IJR Students; November 16, 2024.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ]
+    },
+    {
+      "id": "community-redcross",
+      "title": "Albanian Red Cross — First Aid Volunteer",
+      "summary": "Lushnje; June 2024–present. First-aid training, emergency-response preparation, road-accident response training and community volunteering. No professional medical qualification is implied.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "id": "timeline-1",
+      "title": "High school studies",
+      "summary": "Began at Zyber Sharka High School.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "date": "2021-09",
+      "projectIds": []
+    },
+    {
+      "id": "timeline-2",
+      "title": "English qualification",
+      "summary": "Cambridge English First, B2, supplied by Mateos.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "date": "2022",
+      "projectIds": []
+    },
+    {
+      "id": "timeline-3",
+      "title": "School completion and volunteering",
+      "summary": "Graduated high school; began Albanian Red Cross volunteering.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "date": "2024-06",
+      "projectIds": []
+    },
+    {
+      "id": "timeline-4",
+      "title": "AI undergraduate studies",
+      "summary": "Began BSc in Artificial Intelligence at Metropolitan University of Tirana.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "date": "2024-10",
+      "projectIds": []
+    },
+    {
+      "id": "timeline-5",
+      "title": "Robotics mentorship",
+      "summary": "Began mentoring RoboTech student engineering teams.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "date": "2025-01",
+      "projectIds": []
+    },
+    {
+      "id": "timeline-6",
+      "title": "Technical event support",
+      "summary": "Organizing and IT logistics for The Power 2025.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "date": "2025-05-22/2025-05-23",
+      "projectIds": []
+    },
+    {
+      "id": "timeline-7",
+      "title": "Robotics leadership",
+      "summary": "Progressed to Team Leader & Mentor.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "date": "2025-10",
+      "projectIds": []
+    },
+    {
+      "id": "timeline-8",
+      "title": "AgroSmart recognition",
+      "summary": "Student StartUp Competition First Place / Best Idea & Implementation.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "date": "2026-04",
+      "projectIds": []
+    },
+    {
+      "id": "timeline-9",
+      "title": "Professional learning",
+      "summary": "Completed the supplied LinkedIn Learning certification series.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "date": "2026-05/2026-06",
+      "projectIds": []
+    },
+    {
+      "id": "timeline-10",
+      "title": "Migration analysis",
+      "summary": "Repository contribution to Albania’s Brain Drain research write-up.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "date": "2026-06",
+      "projectIds": [
+        "brain-drain"
+      ]
+    },
+    {
+      "id": "timeline-11",
+      "title": "Machine Learning specialization",
+      "summary": "Began Holberton specialization with AADF National Scholarship.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "date": "2026-10",
+      "projectIds": []
+    },
+    {
+      "id": "timeline-12",
+      "title": "Construction technology recognition",
+      "summary": "Kantora won Innovation Bootcamp Albania, Gener 2 challenge.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "date": "2026-10",
+      "projectIds": [
+        "kantora"
+      ]
+    },
+    {
+      "id": "timeline-13",
+      "title": "White Lies contributions",
+      "summary": "Project organization, statistical implementation, notebook, reporting and publication tooling; games studied date to March 2025.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "date": "2026-11-07/2026-11-15",
+      "projectIds": [
+        "white-lies"
+      ]
+    },
+    {
+      "id": "timeline-14",
+      "title": "Enterprise AI collaboration",
+      "summary": "Graft, Team K, First Place at Engineering Albania Student Hackathon.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "date": "2026-11-26/2026-11-27",
+      "projectIds": [
+        "graft"
+      ]
+    },
+    {
+      "id": "timeline-15",
+      "title": "Programming paradigms",
+      "summary": "ParadigmCart initial implementation and comparison interface.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "date": "2026-12-08",
+      "projectIds": [
+        "paradigmcart"
+      ]
+    }
+  ],
+  "currentWork": [
+    {
+      "id": "current-specialization",
+      "title": "Machine Learning specialization",
+      "summary": "Completing Holberton School Albania’s specialization alongside the AI undergraduate degree.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ]
+    },
+    {
+      "id": "current-leadership",
+      "title": "Robotics mentorship and coordination",
+      "summary": "Continuing the RoboTech leadership and mentoring role supplied by Mateos.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ]
+    },
+    {
+      "id": "current-interests",
+      "title": "AI/ML engineering and applied research",
+      "summary": "Interested in reproducible experiments, intelligent applications, data pipelines and research/technical collaboration.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ]
+    }
+  ],
+  "articles": [],
+  "articlePolicy": {
+    "status": "Future collection; do not display empty",
+    "suggestedTopics": [
+      "Reproducible data science",
+      "Statistical reasoning in observational research",
+      "AI engineering",
+      "Agentic systems",
+      "Model evaluation",
+      "Neuromorphic computing",
+      "Startup engineering"
+    ],
+    "requiredFields": [
+      "id",
+      "slug",
+      "title",
+      "summary",
+      "status",
+      "publishedDate",
+      "body",
+      "sources",
+      "publicationApproval"
+    ]
+  },
+  "resume": {
+    "summary": "AI undergraduate, AADF National Scholarship recipient, research contributor, technology entrepreneur and robotics mentor working across machine learning, applied research and software engineering.",
+    "collectionRefs": [
+      "skills",
+      "education",
+      "experience",
+      "projects",
+      "research",
+      "achievements",
+      "certifications"
+    ],
+    "selectedProjectIds": [
+      "energyshield",
+      "graft",
+      "white-lies"
+    ],
+    "languages": [
+      {
+        "name": "Albanian",
+        "level": "Native"
+      },
+      {
+        "name": "English",
+        "level": "B2; reading C1"
+      }
+    ],
+    "downloadUrl": null,
+    "status": "Content prepared; sanitized downloadable document not supplied"
+  },
+  "assets": [
+    {
+      "id": "portrait",
+      "title": "Professional portrait supplied by Mateos",
+      "summary": "Professional portrait supplied by Mateos",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "relatedIds": [
+        "profile"
+      ],
+      "type": "Photograph",
+      "availability": "Not supplied",
+      "usageApproval": "Required",
+      "caption": "Mateos Sharka",
+      "alt": "Professional portrait of Mateos Sharka",
+      "source": "Owner-supplied original required",
+      "path": null
+    },
+    {
+      "id": "white-lies-confidence",
+      "title": "Existing confidence-interval figure; link to upstream before copying",
+      "summary": "Existing confidence-interval figure; link to upstream before copying",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "relatedIds": [
+        "white-lies"
+      ],
+      "type": "Scientific figure",
+      "availability": "Available upstream; not copied",
+      "usageApproval": "Reuse permission/license review required",
+      "caption": "White expected score with uncertainty; March 2025 Lichess study",
+      "alt": "White expected score 51.776%, 95% confidence interval 51.653–51.899% across the primary study and sensitivity estimates",
+      "source": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/blob/5c19792d9b172fe1cedb626f19a369fb8066237a/figures/h1_score_confidence_intervals.png",
+      "path": null
+    },
+    {
+      "id": "white-lies-publication",
+      "title": "Capture authentic overview/explorer after reviewing display state",
+      "summary": "Capture authentic overview/explorer after reviewing display state",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "relatedIds": [
+        "white-lies"
+      ],
+      "type": "Website screenshot",
+      "availability": "Capture required",
+      "usageApproval": "Required",
+      "caption": "White Lies aggregate research explorer; saved results, not live tests",
+      "alt": "White Lies research publication with filters for precomputed chess outcome summaries",
+      "source": "https://blevis.github.io/White_Lies-Is_the_First-Move_Advantage_Real/",
+      "path": null
+    },
+    {
+      "id": "project-screenshots",
+      "title": "Authentic Graft, EnergyShield and Kantora demonstrations",
+      "summary": "Authentic Graft, EnergyShield and Kantora demonstrations",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "relatedIds": [
+        "graft",
+        "energyshield",
+        "kantora"
+      ],
+      "type": "Application screenshots",
+      "availability": "Capture/review required",
+      "usageApproval": "Required",
+      "caption": "Actual prototype state with synthetic data labeled",
+      "alt": "Project interface showing the documented workflow",
+      "source": "Linked repositories; capture original interfaces",
+      "path": null
+    },
+    {
+      "id": "research-media",
+      "title": "Original plots/posters and explanatory diagrams",
+      "summary": "Original plots/posters and explanatory diagrams",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "relatedIds": [
+        "brain-drain",
+        "oncologic",
+        "tipping-point"
+      ],
+      "type": "Research figures and posters",
+      "availability": "Repository review required",
+      "usageApproval": "Required",
+      "caption": "Project-specific results with population and evaluation context",
+      "alt": "Research results figure; retain its statistical labels",
+      "source": "Linked research repositories",
+      "path": null
+    },
+    {
+      "id": "achievement-media",
+      "title": "Redacted awards, scholarship and certification evidence",
+      "summary": "Redacted awards, scholarship and certification evidence",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "relatedIds": [
+        "award-graft",
+        "award-aadf",
+        "award-robotech"
+      ],
+      "type": "Certificates / official event materials",
+      "availability": "Not supplied",
+      "usageApproval": "Owner approval required",
+      "caption": "Recognition linked to the correct project and event",
+      "alt": "Redacted certificate or authentic award photograph",
+      "source": "Owner-provided evidence required",
+      "path": null
+    },
+    {
+      "id": "venture-media",
+      "title": "Approved public logos, team/product photographs and presentation media",
+      "summary": "Approved public logos, team/product photographs and presentation media",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "relatedIds": [
+        "venture-agrosmart",
+        "venture-kantora"
+      ],
+      "type": "Startup media",
+      "availability": "Not supplied",
+      "usageApproval": "Required",
+      "caption": "Authentic venture/team material with team credit",
+      "alt": "Approved product or team photograph",
+      "source": "Owner-approved originals required",
+      "path": null
+    },
+    {
+      "id": "resume-pdf",
+      "title": "Sanitized public resume PDF",
+      "summary": "Sanitized public resume PDF",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos",
+      "sources": [
+        "mateos-brief"
+      ],
+      "relatedIds": [
+        "profile"
+      ],
+      "type": "PDF",
+      "availability": "Not supplied",
+      "usageApproval": "Owner review required",
+      "caption": "Mateos Sharka — professional resume",
+      "alt": "Download professional resume",
+      "source": "Build from approved resume content; omit personal phone and private identifiers",
+      "path": null
+    }
+  ],
+  "sources": {
+    "mateos-brief": {
+      "title": "Professional portfolio V3 and White Lies update supplied by Mateos",
+      "type": "Confirmed directly by Mateos",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-readme": {
+      "title": "Blevis/White_Lies-Is_the_First-Move_Advantage_Real: README.md",
+      "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/blob/5c19792d9b172fe1cedb626f19a369fb8066237a/README.md",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-report": {
+      "title": "Blevis/White_Lies-Is_the_First-Move_Advantage_Real: reports/FINAL_RESEARCH_REPORT.md",
+      "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/blob/5c19792d9b172fe1cedb626f19a369fb8066237a/reports/FINAL_RESEARCH_REPORT.md",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-h1": {
+      "title": "Blevis/White_Lies-Is_the_First-Move_Advantage_Real: results/h1_summary.json",
+      "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/blob/5c19792d9b172fe1cedb626f19a369fb8066237a/results/h1_summary.json",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-h2": {
+      "title": "Blevis/White_Lies-Is_the_First-Move_Advantage_Real: results/h2_summary.json",
+      "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/blob/5c19792d9b172fe1cedb626f19a369fb8066237a/results/h2_summary.json",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-notebook": {
+      "title": "Blevis/White_Lies-Is_the_First-Move_Advantage_Real: analysis.ipynb",
+      "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/blob/5c19792d9b172fe1cedb626f19a369fb8066237a/analysis.ipynb",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-requirements": {
+      "title": "Blevis/White_Lies-Is_the_First-Move_Advantage_Real: requirements.txt",
+      "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/blob/5c19792d9b172fe1cedb626f19a369fb8066237a/requirements.txt",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-docs-requirements": {
+      "title": "Blevis/White_Lies-Is_the_First-Move_Advantage_Real: requirements-docs.txt",
+      "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/blob/5c19792d9b172fe1cedb626f19a369fb8066237a/requirements-docs.txt",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-about": {
+      "title": "Blevis/White_Lies-Is_the_First-Move_Advantage_Real: docs/project/about.md",
+      "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/blob/5c19792d9b172fe1cedb626f19a369fb8066237a/docs/project/about.md",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-research-contribution": {
+      "title": "Blevis/White_Lies-Is_the_First-Move_Advantage_Real: contribution 1fcd3bc",
+      "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/commit/1fcd3bc10a9431b1564834530faca32d3187cab4",
+      "type": "Verified individual GitHub contribution",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-publication-contribution": {
+      "title": "Blevis/White_Lies-Is_the_First-Move_Advantage_Real: contribution bd849da",
+      "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/commit/bd849dad85444c716309d8254705c20d4ad64c15",
+      "type": "Verified individual GitHub contribution",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-site-checks-contribution": {
+      "title": "Blevis/White_Lies-Is_the_First-Move_Advantage_Real: contribution f4d483f",
+      "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/commit/f4d483f8ee2308620765d847f0de46fbbcc079ba",
+      "type": "Verified individual GitHub contribution",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-structure-contribution": {
+      "title": "Blevis/White_Lies-Is_the_First-Move_Advantage_Real: contribution 52551cd",
+      "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/commit/52551cd8bffdca8dbf3d979ce9361f801c498be0",
+      "type": "Verified individual GitHub contribution",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-collector-team": {
+      "title": "Blevis/White_Lies-Is_the_First-Move_Advantage_Real: contribution b3c6196",
+      "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/commit/b3c61967826cd40facb7a814ec4a7d9248022628",
+      "type": "Verified individual GitHub contribution",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-dataset-team": {
+      "title": "Blevis/White_Lies-Is_the_First-Move_Advantage_Real: contribution ffb988c",
+      "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/commit/ffb988cdcd644bdd4d9d180da1d0273441d250d0",
+      "type": "Verified individual GitHub contribution",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-site-revision-team": {
+      "title": "Blevis/White_Lies-Is_the_First-Move_Advantage_Real: contribution 5c19792",
+      "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/commit/5c19792d9b172fe1cedb626f19a369fb8066237a",
+      "type": "Verified individual GitHub contribution",
+      "reviewedAt": "2026-12-19"
+    },
+    "wl-live": {
+      "title": "White Lies research website",
+      "url": "https://blevis.github.io/White_Lies-Is_the_First-Move_Advantage_Real/",
+      "type": "Live website, HTTP 200 verified",
+      "reviewedAt": "2026-12-19"
+    },
+    "graft-readme": {
+      "title": "Blevis/Graft: README.md",
+      "url": "https://github.com/Blevis/Graft/blob/main/README.md",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "energyshield-readme": {
+      "title": "Mateos06/energyshield-ai: README.md",
+      "url": "https://github.com/Mateos06/energyshield-ai/blob/main/README.md",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "kantora-readme": {
+      "title": "Mateos06/kantora-next-demo: README.md",
+      "url": "https://github.com/Mateos06/kantora-next-demo/blob/main/README.md",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "kantora-contribution": {
+      "title": "Mateos06/kantora-next-demo: contribution 1a198a8",
+      "url": "https://github.com/Mateos06/kantora-next-demo/commit/1a198a8cc1917265119b31cc63711a675f9f11b2",
+      "type": "Verified individual GitHub contribution",
+      "reviewedAt": "2026-12-19"
+    },
+    "brain-drain-readme": {
+      "title": "Mateos06/albania-brain-drain-analysis: README.md",
+      "url": "https://github.com/Mateos06/albania-brain-drain-analysis/blob/main/README.md",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "brain-drain-contribution": {
+      "title": "Mateos06/albania-brain-drain-analysis: contribution 75aab9c",
+      "url": "https://github.com/Mateos06/albania-brain-drain-analysis/commit/75aab9cd225baaf9d4c3b4a73291b19041aab3c3",
+      "type": "Verified individual GitHub contribution",
+      "reviewedAt": "2026-12-19"
+    },
+    "oncologic-readme": {
+      "title": "Mateos06/OncoLogic: README.md",
+      "url": "https://github.com/Mateos06/OncoLogic/blob/main/README.md",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "oncologic-contribution": {
+      "title": "Mateos06/OncoLogic: contribution 79de768",
+      "url": "https://github.com/Mateos06/OncoLogic/commit/79de768dc413d7f056b55dc362932116b4cc52ed",
+      "type": "Verified individual GitHub contribution",
+      "reviewedAt": "2026-12-19"
+    },
+    "tipping-point-readme": {
+      "title": "Mateos06/my-ml-project: README.md",
+      "url": "https://github.com/Mateos06/my-ml-project/blob/main/README.md",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "tipping-point-contribution": {
+      "title": "Mateos06/my-ml-project: contribution 9ff6b27",
+      "url": "https://github.com/Mateos06/my-ml-project/commit/9ff6b2772fe3e873d5dde4bcf208954927050537",
+      "type": "Verified individual GitHub contribution",
+      "reviewedAt": "2026-12-19"
+    },
+    "uniassist-readme": {
+      "title": "Mateos06/UniAssist-Intelligent-University-Information-Chatbot-and-Search-Engine: README.md",
+      "url": "https://github.com/Mateos06/UniAssist-Intelligent-University-Information-Chatbot-and-Search-Engine/blob/main/README.md",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "uniassist-contribution": {
+      "title": "Mateos06/UniAssist-Intelligent-University-Information-Chatbot-and-Search-Engine: contribution 4ec8cb7",
+      "url": "https://github.com/Mateos06/UniAssist-Intelligent-University-Information-Chatbot-and-Search-Engine/commit/4ec8cb7006f5d992b6092559142273285a3d0725",
+      "type": "Verified individual GitHub contribution",
+      "reviewedAt": "2026-12-19"
+    },
+    "paradigmcart-readme": {
+      "title": "Mateos06/ParadigmCart: README.md",
+      "url": "https://github.com/Mateos06/ParadigmCart/blob/main/README.md",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-19"
+    },
+    "paradigmcart-contribution": {
+      "title": "Mateos06/ParadigmCart: contribution 5a792a2",
+      "url": "https://github.com/Mateos06/ParadigmCart/commit/5a792a247d6175e7a696dc00c452e8d988bf06cc",
+      "type": "Verified individual GitHub contribution",
+      "reviewedAt": "2026-12-19"
+    }
+  },
+  "seo": {
+    "siteTitle": "Mateos Sharka | AI & Machine Learning Engineer",
+    "description": "Mateos Sharka is an AI undergraduate and emerging AI and Machine Learning Engineer in Albania, working across applied research, data science and intelligent systems.",
+    "canonicalBase": "https://mateossharka.me",
+    "keywords": [
+      "Mateos Sharka",
+      "AI Engineer Albania",
+      "Machine Learning Engineer Albania",
+      "Applied AI",
+      "Data Science",
+      "Reproducible Research"
+    ],
+    "routes": [
+      {
+        "path": "/",
+        "title": "Mateos Sharka | AI & Machine Learning Engineer",
+        "description": "AI undergraduate, AADF National Scholarship recipient, research contributor, technology entrepreneur and robotics mentor working across machine learning, applied research and software engineering."
+      },
+      {
+        "path": "/projects/white-lies/",
+        "title": "White Lies — Statistical Chess Research | Mateos Sharka",
+        "description": "Reproducible chess research: 836,070 sampled games, 51.776% weighted White expected score, observational findings and shared contribution attribution.",
+        "contentId": "white-lies"
+      },
+      {
+        "path": "/research/",
+        "title": "Research & Data Science | Mateos Sharka",
+        "description": "Reproducible statistical and analytical studies with methods, results, uncertainty and individual contribution scope."
+      }
+    ],
+    "routeStatus": "Proposed content URLs; frontend routing is not implemented",
+    "structuredData": {
+      "person": {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://mateossharka.me/#person",
+        "name": "Mateos Sharka",
+        "url": "https://mateossharka.me",
+        "description": "AI undergraduate, AADF National Scholarship recipient, research contributor, technology entrepreneur and robotics mentor working across machine learning, applied research and software engineering.",
+        "sameAs": [
+          "https://github.com/Mateos06",
+          "https://linkedin.com/in/mateos-sharka-31143a336"
+        ]
+      },
+      "whiteLies": {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "White Lies — Is the First-Move Advantage Real?",
+        "url": "https://blevis.github.io/White_Lies-Is_the_First-Move_Advantage_Real/",
+        "contributor": {
+          "@id": "https://mateossharka.me/#person"
+        },
+        "description": "A reproducible statistical investigation of White’s expected score and Black’s immediate opening replies, using 836,070 sampled games from a scan of 97.5 million Lichess records.",
+        "isBasedOn": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real/blob/5c19792d9b172fe1cedb626f19a369fb8066237a/reports/FINAL_RESEARCH_REPORT.md"
+      },
+      "whiteLiesCode": {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "White Lies research pipeline",
+        "codeRepository": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real",
+        "programmingLanguage": [
+          "Python",
+          "JavaScript"
+        ],
+        "contributor": {
+          "@id": "https://mateossharka.me/#person"
+        }
+      }
+    },
+    "openGraph": {
+      "title": "Mateos Sharka | AI & Machine Learning Engineer",
+      "description": "AI undergraduate, AADF National Scholarship recipient, research contributor, technology entrepreneur and robotics mentor working across machine learning, applied research and software engineering.",
+      "type": "website",
+      "url": "https://mateossharka.me",
+      "image": null
+    }
+  }
+}
