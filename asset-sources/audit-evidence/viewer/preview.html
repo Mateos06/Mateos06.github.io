@@ -1,0 +1,190 @@
+<!doctype html><meta charset="utf-8"><title>Portfolio asset audit viewer</title>
+<style>
+body{background:#211d1b;color:#e7ddcc;margin:0;font:14px system-ui;display:grid;justify-items:center}
+header{width:100%;display:flex;gap:12px;align-items:center;justify-content:center;background:#302722;padding:14px 0}
+select{max-width:66vw;color:inherit;background:#211d1b;font:inherit;padding:4px 8px;border:1px solid #8d7663}canvas{display:block}footer{color:#b4a18f;margin:6px}
+</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<header><label>Asset <select id="assets"></select></label><label>Clip <select id="clips"></select></label></header><main></main><footer>Local audit viewer · neutral reflections · drag to orbit, click to pick</footer>
+<script type="module">
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const draco=new DRACOLoader().setDecoderPath('/three/examples/jsm/libs/draco/gltf/');
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setDRACOLoader(draco);
+const catalog=await fetch('/catalog.json').then(r=>r.json());
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.toneMapping=T.ACESFilmicToneMapping;
+document.querySelector('main').appendChild(renderer.domElement);
+const gl=renderer.getContext();
+const ext=gl.getExtension('WEBGL_debug_renderer_info');
+const device=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);
+const scene=new T.Scene();scene.background=new T.Color('#26211e');
+const pmrem=new T.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+scene.environmentIntensity=.64;
+const key=new T.DirectionalLight('#ffe3c8',2);key.position.set(-3,5,7);scene.add(key);
+const fill=new T.HemisphereLight('#d9e1f2','#8a7464',.45);scene.add(fill);
+const camera=new T.PerspectiveCamera(37,1,.008,560);
+const stage=new T.Group();scene.add(stage);
+const control=new OrbitControls(camera,renderer.domElement);control.enableDamping=false;
+const ray=new T.Raycaster();
+let current,mixer,selected,autoplay=true;
+const choices=document.querySelector('#assets'), clipsSelect=document.querySelector('#clips');
+for(const e of catalog){const option=new Option(e.path.split('/').slice(-2).join('/'),e.path);choices.add(option);}
+const draw=()=>{renderer.render(scene,camera);gl.finish();};
+function frameViewport(root){
+ const width=Math.max(180,Math.min(1200,window.innerWidth-24));
+ const height=Math.max(220,window.innerHeight-115);
+ return frame(root,width,height);
+}
+const purge=o=>{
+ const ds=new Set();
+ o.traverse(x=>{
+   if(x.geometry&&!ds.has(x.geometry)){ds.add(x.geometry);x.geometry.dispose();}
+   for(const m of (Array.isArray(x.material)?x.material:[x.material]).filter(Boolean)){
+    for(const v of Object.values(m))if(v?.isTexture&&!ds.has(v)){ds.add(v);v.dispose();}
+    if(!ds.has(m)){ds.add(m);m.dispose();}
+   }
+ });
+};
+function frame(root,w,h){
+ renderer.setSize(w,h);
+ const box=new T.Box3().setFromObject(root), center=box.getCenter(new T.Vector3()), size=box.getSize(new T.Vector3()), radius=Math.max(...size.toArray(),.001)*.5;
+ camera.aspect=w/h;
+ const fov=camera.fov*Math.PI/180;
+ const distance=radius/Math.tan(fov/2)*1.48*Math.max(1,1/camera.aspect);
+ camera.position.copy(center).add(new T.Vector3(.67,.46,1).normalize().multiplyScalar(distance));
+ camera.near=Math.max(.0001,distance/1000);camera.far=Math.max(4,distance+radius*12);
+ camera.updateProjectionMatrix();
+ control.target.copy(center);control.update();camera.updateMatrixWorld(true);
+ return { width:w,height:h,bounds:size.toArray(),radius };
+}
+function selectMesh(root){
+ ray.setFromCamera(new T.Vector2(0,0),camera);
+ let hit=ray.intersectObject(root,true)[0];
+ if(hit)return hit.object.name||'mesh';
+ // Thin rings or a sparse section may have empty space at the center.
+ for(const y of [-.45,-.25,0,.25,.45]) for(const x of [-.58,-.29,.29,.58]){
+  ray.setFromCamera(new T.Vector2(x,y),camera);
+  hit=ray.intersectObject(root,true)[0];
+  if(hit)return hit.object.name||'mesh';
+ }
+ // Look up an actual front-facing triangle on a sparse support or collider.
+ const meshes=[];root.traverse(x=>{if(x.isMesh)meshes.push(x);});
+ for(const m of meshes.slice(0,30)){
+  const g=m.geometry,p=g.attributes.position,n=g.index?.count??p.count;
+  for(let i=0;i+2<n;i+=Math.max(3,Math.floor(n/30/3)*3)){
+   const v=new T.Vector3();
+   for(let j=0;j<3;j++)v.add(new T.Vector3().fromBufferAttribute(p,g.index?g.index.getX(i+j):i+j));
+   v.multiplyScalar(1/3).applyMatrix4(m.matrixWorld).project(camera);
+   if(Math.abs(v.x)>.98||Math.abs(v.y)>.98||Math.abs(v.z)>1)continue;
+   ray.setFromCamera(new T.Vector2(v.x,v.y),camera);
+   hit=ray.intersectObject(root,true)[0];
+   if(hit)return hit.object.name||'mesh';
+  }
+ }
+ return null;
+}
+function orbitCheck(){
+ const p=camera.position.clone(), canvas=renderer.domElement;
+ const event=(type,x,y)=>new PointerEvent(type,{bubbles:true,cancelable:true,pointerId:1,pointerType:'mouse',button:0,buttons:type==='pointerup'?0:1,clientX:x,clientY:y});
+ // Synthetic events cannot capture a native pointer; the control will still receive drag input.
+ canvas.setPointerCapture=()=>{};canvas.releasePointerCapture=()=>{};
+ const b=canvas.getBoundingClientRect();
+ canvas.dispatchEvent(event('pointerdown',b.x+90,b.y+80));
+ canvas.dispatchEvent(event('pointermove',b.x+127,b.y+91));
+ canvas.dispatchEvent(event('pointerup',b.x+127,b.y+91));
+ control.update();
+ return p.distanceTo(camera.position)>1e-5;
+}
+function snapshot(root){
+ const t=[];root.traverse(x=>t.push([...x.position,...x.quaternion,...x.scale,...(x.morphTargetInfluences??[])]));
+ return t;
+}
+function clipCheck(c){
+ mixer.stopAllAction();const a=mixer.clipAction(c).setLoop(T.LoopOnce,1).play();
+ a.paused=true;a.time=0;mixer.update(0);
+ const b=snapshot(current);let peak=0;
+ for(const f of [.21,.46,.72,.95]){
+  a.time=c.duration*f;mixer.update(0);
+  const q=snapshot(current);
+  for(let j=0;j<b.length;j++)for(let k=0;k<b[j].length;k++)peak=Math.max(peak,Math.abs(b[j][k]-q[j][k]));
+ }
+ a.stop();
+ return {name:c.name,moved:peak>.00001,peak:+peak.toFixed(6),tracks:c.tracks.length};
+}
+function perf(clip,root,w,h){
+ const resize=frame(root,w,h);
+ const action=clip?mixer.clipAction(clip).setLoop(T.LoopRepeat,Infinity).play():null;
+ for(let i=0;i<3;i++){mixer.update(1/30);draw();}
+ const values=[];
+ for(let i=0;i<13;i++){
+  const t=performance.now();mixer.update(1/30);draw();values.push(performance.now()-t);
+ }
+ action?.stop();
+ values.sort((a,b)=>a-b);
+ return {...resize,p50:+values[6].toFixed(2),p95:+values[12].toFixed(2)};
+}
+window.loadAsset=async(file,audit=false)=>{
+ autoplay=!audit;
+ if(current){mixer.stopAllAction();mixer.uncacheRoot(current);stage.remove(current);purge(current);}
+ const start=performance.now(), response=await fetch('/data/'+file);
+ if(!response.ok)throw Error('Missing asset '+file);
+ const data=await response.arrayBuffer(); const fet=performance.now();
+ const j=new DataView(data),len=j.getUint32(12,true);
+ const source=JSON.parse(new TextDecoder().decode(data.slice(20,20+len)));
+ const m=await loader.parseAsync(data,'');const decode=performance.now();
+ current=m.scene;stage.add(current);stage.updateMatrixWorld(true);
+ mixer=new T.AnimationMixer(current);
+ frame(current,760,490);
+ const first=performance.now();draw();const firstCost=performance.now()-first;
+ const check=audit?m.animations.map(clipCheck):[];
+ stage.updateMatrixWorld(true);
+ const pick=audit?selectMesh(current):null;
+ const orbit=audit?orbitCheck():null;
+ let wide,narrow;
+ if(audit){wide=perf(m.animations[0],current,760,490);narrow=perf(m.animations[0],current,360,460);}
+ if(audit)frame(current,760,490);else frameViewport(current);
+ draw();
+ const tex=new Set();let meshes=0;current.traverse(o=>{if(o.isMesh){meshes++;for(const el of Array.isArray(o.material)?o.material:[o.material])for(const v of Object.values(el??{}))if(v?.isTexture)tex.add(v);}});
+ const row={path:file,bytes:data.byteLength,fetchMs:+(fet-start).toFixed(2),decodeMs:+(decode-fet).toFixed(2),
+  firstDrawMs:+firstCost.toFixed(2),wide,narrow,calls:renderer.info.render.calls,renderTriangles:renderer.info.render.triangles,
+  loadedTextures:tex.size,meshes,extensions:source.extensionsUsed??[],pick,orbit,clips:check,device};
+ choices.value=file;clipsSelect.replaceChildren(new Option('Rest',''));
+ for(const a of m.animations)clipsSelect.add(new Option(a.name,a.name));
+ clipsSelect.onchange=()=>{mixer.stopAllAction();const a=m.animations.find(a=>a.name===clipsSelect.value);if(a)mixer.clipAction(a).play();};
+ return row;
+};
+choices.onchange=async()=>{
+ choices.disabled=true;
+ try {
+  await window.loadAsset(choices.value);
+  document.querySelector('footer').textContent='Drag to orbit, click to pick.';
+ }catch(error){
+  document.querySelector('footer').textContent=error.message;
+ }finally{
+  choices.disabled=false;
+ }
+};
+window.addEventListener('resize',()=>{if(autoplay&&current)frameViewport(current);});
+if(new URLSearchParams(location.search).has('interactive')&&catalog.length){
+ choices.value=(catalog.find(entry=>entry.path.endsWith('intelligence-engine-mobile.glb'))??catalog[0]).path;
+ choices.onchange();
+}
+renderer.domElement.addEventListener('click',e=>{
+ if(!current)return;const r=renderer.domElement.getBoundingClientRect();
+ ray.setFromCamera(new T.Vector2((e.clientX-r.x)/r.width*2-1,1-(e.clientY-r.y)/r.height*2),camera);
+ selected=ray.intersectObject(current,true)[0]?.object.name;
+ document.querySelector('footer').textContent=selected?'Selected '+selected:'No mesh selected';
+});
+let last=performance.now();
+function tick(t){
+ const dt=Math.min(.05,(t-last)/1000);last=t;
+ if(autoplay&&mixer){mixer.update(dt);renderer.render(scene,camera);}
+ requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>

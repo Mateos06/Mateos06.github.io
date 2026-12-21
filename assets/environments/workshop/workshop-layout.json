@@ -1,0 +1,410 @@
+{
+  "project": "PRIVATE WORKSHOP / 04",
+  "coordinates": "glTF Y-up, metres, shared world origin",
+  "modules": [
+    {
+      "id": "architecture",
+      "label": "Architecture and envelope",
+      "description": "Structural shell, slab, roof and north glazing",
+      "file": "modules/architecture.glb",
+      "load": "essential"
+    },
+    {
+      "id": "entrance",
+      "label": "Entry threshold",
+      "description": "Steel portal, inspection gate and entry fixtures",
+      "file": "modules/entrance.glb",
+      "load": "essential"
+    },
+    {
+      "id": "engineering",
+      "label": "Engineering and assembly",
+      "description": "Central bench, drawing surfaces, tools and prototype island",
+      "file": "modules/engineering.glb",
+      "load": "progressive"
+    },
+    {
+      "id": "robotics",
+      "label": "Robotics",
+      "description": "Anchored robot cell, fencing, wall extraction, support bench",
+      "file": "modules/robotics.glb",
+      "load": "progressive"
+    },
+    {
+      "id": "research",
+      "label": "Research lab",
+      "description": "Precision benches, lab equipment and controlled alcove",
+      "file": "modules/research.glb",
+      "load": "progressive"
+    },
+    {
+      "id": "gallery",
+      "label": "Invention gallery",
+      "description": "Display bays and intelligence engine plinth",
+      "file": "modules/gallery.glb",
+      "load": "progressive"
+    },
+    {
+      "id": "exterior",
+      "label": "Exterior context",
+      "description": "Terrace, mountain silhouettes and planting beds",
+      "file": "modules/exterior.glb",
+      "load": "progressive"
+    }
+  ],
+  "modelBase": "../../models/",
+  "exhibits": [
+    {
+      "module": "robotics",
+      "anchor": "Anchor_KESTREL",
+      "position": [
+        -6.35,
+        0.222,
+        -3.47
+      ],
+      "scale": 1.03,
+      "rotationYawRadians": 0.15,
+      "rotationXRadians": 0,
+      "desktop": "robotic-arm/robotic-arm.glb",
+      "mobile": "robotic-arm/robotic-arm-mobile.glb"
+    },
+    {
+      "module": "gallery",
+      "anchor": "Anchor_ATRIUM_South",
+      "position": [
+        7.1,
+        0.228,
+        4.22
+      ],
+      "scale": 0.67,
+      "rotationYawRadians": -1.5707963267948966,
+      "rotationXRadians": 0,
+      "desktop": "project-display/project-display.glb",
+      "mobile": "project-display/project-display-mobile.glb"
+    },
+    {
+      "module": "gallery",
+      "anchor": "Anchor_ATRIUM_North",
+      "position": [
+        7.1,
+        0.228,
+        0.68
+      ],
+      "scale": 0.67,
+      "rotationYawRadians": -1.5707963267948966,
+      "rotationXRadians": 0,
+      "desktop": "project-display/project-display.glb",
+      "mobile": "project-display/project-display-mobile.glb"
+    },
+    {
+      "module": "gallery",
+      "anchor": "Anchor_AUREL",
+      "position": [
+        0.51,
+        1.31,
+        -5.63
+      ],
+      "scale": 0.485,
+      "rotationYawRadians": 0,
+      "rotationXRadians": 0.3490658503988659,
+      "desktop": "intelligence-engine/intelligence-engine.glb",
+      "mobile": "intelligence-engine/intelligence-engine-mobile.glb"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "entrance-reveal",
+      "label": "Entrance reveal",
+      "seconds": 4.5,
+      "focalLengthMm": 22,
+      "sensorWidthMm": 36,
+      "positionCurve": [
+        [
+          -0.23,
+          2.62,
+          12.15
+        ],
+        [
+          0.25,
+          2.23,
+          8.04
+        ],
+        [
+          0.94,
+          2.02,
+          5.95
+        ]
+      ],
+      "targetCurve": [
+        [
+          0.04,
+          2.07,
+          -1.4
+        ],
+        [
+          0.25,
+          1.66,
+          -3.55
+        ],
+        [
+          0.45,
+          1.64,
+          -4.2
+        ]
+      ],
+      "timing": "Apply smootherstep to normalized time, then evaluate quadratic Bezier position and target.",
+      "video": "videos/entrance-reveal.mp4"
+    },
+    {
+      "id": "workshop-flythrough",
+      "label": "Workshop flythrough",
+      "seconds": 5.1,
+      "focalLengthMm": 24,
+      "sensorWidthMm": 36,
+      "positionCurve": [
+        [
+          1.54,
+          2.38,
+          5.19
+        ],
+        [
+          1.62,
+          2.21,
+          2.31
+        ],
+        [
+          1.57,
+          2.11,
+          -0.93
+        ]
+      ],
+      "targetCurve": [
+        [
+          -0.6,
+          1.47,
+          -0.95
+        ],
+        [
+          -0.3,
+          1.51,
+          -3.36
+        ],
+        [
+          0.03,
+          1.54,
+          -5.05
+        ]
+      ],
+      "timing": "Apply smootherstep to normalized time, then evaluate quadratic Bezier position and target.",
+      "video": "videos/workshop-flythrough.mp4"
+    },
+    {
+      "id": "engineering-approach",
+      "label": "Engineering workstation approach",
+      "seconds": 3.8,
+      "focalLengthMm": 27,
+      "sensorWidthMm": 36,
+      "positionCurve": [
+        [
+          1.35,
+          2.19,
+          3.67
+        ],
+        [
+          0.93,
+          1.97,
+          3.06
+        ],
+        [
+          0.12,
+          1.72,
+          2.63
+        ]
+      ],
+      "targetCurve": [
+        [
+          -2.53,
+          1.16,
+          1.46
+        ],
+        [
+          -2.43,
+          1.14,
+          1.41
+        ],
+        [
+          -2.18,
+          1.1,
+          1.41
+        ]
+      ],
+      "timing": "Apply smootherstep to normalized time, then evaluate quadratic Bezier position and target.",
+      "video": "videos/engineering-approach.mp4"
+    },
+    {
+      "id": "engine-reveal",
+      "label": "Intelligence engine reveal",
+      "seconds": 4.2,
+      "focalLengthMm": 29,
+      "sensorWidthMm": 36,
+      "positionCurve": [
+        [
+          1.91,
+          2.59,
+          -1.62
+        ],
+        [
+          1.71,
+          2.37,
+          -2.72
+        ],
+        [
+          1.42,
+          2.0,
+          -3.86
+        ]
+      ],
+      "targetCurve": [
+        [
+          0.51,
+          1.33,
+          -5.63
+        ],
+        [
+          0.51,
+          1.31,
+          -5.63
+        ],
+        [
+          0.51,
+          1.36,
+          -5.63
+        ]
+      ],
+      "timing": "Apply smootherstep to normalized time, then evaluate quadratic Bezier position and target.",
+      "video": "videos/engine-reveal.mp4"
+    },
+    {
+      "id": "invention-displays",
+      "label": "Invention displays approach",
+      "seconds": 3.9,
+      "focalLengthMm": 26,
+      "sensorWidthMm": 36,
+      "positionCurve": [
+        [
+          2.02,
+          2.49,
+          5.15
+        ],
+        [
+          3.15,
+          2.31,
+          4.73
+        ],
+        [
+          4.23,
+          2.09,
+          4.31
+        ]
+      ],
+      "targetCurve": [
+        [
+          7.2,
+          1.4,
+          2.6
+        ],
+        [
+          7.16,
+          1.45,
+          2.94
+        ],
+        [
+          7.12,
+          1.49,
+          3.38
+        ]
+      ],
+      "timing": "Apply smootherstep to normalized time, then evaluate quadratic Bezier position and target.",
+      "video": "videos/invention-displays.mp4"
+    },
+    {
+      "id": "architectural-pullback",
+      "label": "Final architectural pullback",
+      "seconds": 5.3,
+      "focalLengthMm": 22,
+      "sensorWidthMm": 36,
+      "positionCurve": [
+        [
+          1.26,
+          2.88,
+          -2.48
+        ],
+        [
+          1.15,
+          3.05,
+          0.54
+        ],
+        [
+          0.92,
+          3.36,
+          4.76
+        ]
+      ],
+      "targetCurve": [
+        [
+          0.35,
+          1.5,
+          -5.58
+        ],
+        [
+          0.43,
+          1.53,
+          -5.21
+        ],
+        [
+          0.21,
+          1.47,
+          -4.21
+        ]
+      ],
+      "timing": "Apply smootherstep to normalized time, then evaluate quadratic Bezier position and target.",
+      "video": "videos/architectural-pullback.mp4"
+    }
+  ],
+  "lighting": {
+    "DAYLIGHT": {
+      "environmentTint": "#d5e2ed",
+      "environmentIntensity": 0.62,
+      "keyColor": "#fff0d6",
+      "keyPosition": [
+        -6,
+        13,
+        -10
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "keyIntensity": 2.0,
+      "exposure": 1.02
+    },
+    "CINEMATIC": {
+      "environmentTint": "#9e9eaf",
+      "environmentIntensity": 0.18,
+      "keyColor": "#ffd29a",
+      "keyPosition": [
+        -3,
+        6,
+        -4
+      ],
+      "target": [
+        0.4,
+        0,
+        -1
+      ],
+      "keyIntensity": 1.0,
+      "exposure": 0.93
+    }
+  }
+}

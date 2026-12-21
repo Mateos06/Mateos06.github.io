@@ -1,0 +1,222 @@
+[
+  {
+    "path": "asset-sources/restricted/models/mechanical-helmet/mechanical-helmet-mobile.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "asset-sources/restricted/models/mechanical-helmet/mechanical-helmet.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/environments/workshop/modules/architecture.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/environments/workshop/modules/engineering.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/environments/workshop/modules/entrance.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/environments/workshop/modules/exterior.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/environments/workshop/modules/gallery.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/environments/workshop/modules/research.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/environments/workshop/modules/robotics.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/intelligence-assistant/intelligence-assistant-widget.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/intelligence-assistant/intelligence-assistant.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/intelligence-engine/intelligence-engine-mobile.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/intelligence-engine/intelligence-engine.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/mechanical-colliders.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/mechanical-library-mobile.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/mechanical-library.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects/alumina-terminal-block.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects/angular-contact-bearing.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects/axial-turbine-impeller.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects/ceramic-vacuum-feedthrough.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects/chevron-reduction-gear.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects/indexed-bayonet-ring.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects/offset-clevis-coupler.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects/photonic-logic-cartridge.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects/sealed-servo-housing.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects/stator-vane-sector.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects/triad-frame-node.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects/vernier-spur-gear.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects-mobile/alumina-terminal-block.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects-mobile/angular-contact-bearing.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects-mobile/axial-turbine-impeller.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects-mobile/ceramic-vacuum-feedthrough.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects-mobile/chevron-reduction-gear.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects-mobile/indexed-bayonet-ring.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects-mobile/offset-clevis-coupler.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects-mobile/photonic-logic-cartridge.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects-mobile/sealed-servo-housing.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects-mobile/stator-vane-sector.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects-mobile/triad-frame-node.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/mechanical-library/objects-mobile/vernier-spur-gear.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/project-display/project-display-mobile.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/project-display/project-display.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/robotic-arm/robotic-arm-mobile.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  },
+  {
+    "path": "assets/models/robotic-arm/robotic-arm.glb",
+    "duplicateShading": [],
+    "unusedMaterials": []
+  }
+]

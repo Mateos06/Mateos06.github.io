@@ -1,0 +1,107 @@
+[
+  {
+    "path": "asset-sources/environments/workshop/private-workshop.blend",
+    "bytes": 5718712,
+    "scenes": [
+      "CINEMATIC",
+      "DAYLIGHT"
+    ],
+    "objects": 811,
+    "actions": 6,
+    "packedImages": 7,
+    "externalImages": []
+  },
+  {
+    "path": "asset-sources/lighting/portfolio-lighting-studios.blend",
+    "bytes": 13499174,
+    "scenes": [
+      "DARK_CINEMATIC",
+      "NEUTRAL_TECHNICAL",
+      "WARM_WORKSHOP",
+      "WHITE_EDITORIAL"
+    ],
+    "objects": 34,
+    "actions": 0,
+    "packedImages": 39,
+    "externalImages": []
+  },
+  {
+    "path": "asset-sources/materials/portfolio-material-library.blend",
+    "bytes": 13252524,
+    "scenes": [
+      "Material reference / neutral studio"
+    ],
+    "objects": 8,
+    "actions": 0,
+    "packedImages": 39,
+    "externalImages": []
+  },
+  {
+    "path": "asset-sources/models/intelligence-assistant/intelligence-assistant.blend",
+    "bytes": 515816,
+    "scenes": [
+      "LUMEN A-03 / Studio"
+    ],
+    "objects": 42,
+    "actions": 108,
+    "packedImages": 0,
+    "externalImages": []
+  },
+  {
+    "path": "asset-sources/models/intelligence-engine/intelligence-engine.blend",
+    "bytes": 754860,
+    "scenes": [
+      "AUREL / Product Stage"
+    ],
+    "objects": 229,
+    "actions": 71,
+    "packedImages": 1,
+    "externalImages": []
+  },
+  {
+    "path": "asset-sources/models/mechanical-library/mechanical-library.blend",
+    "bytes": 1860886,
+    "scenes": [
+      "COLLISION / Proxies",
+      "INSPECTION / Individual product rig",
+      "MECHANICAL LIBRARY / Presentation"
+    ],
+    "objects": 200,
+    "actions": 0,
+    "packedImages": 21,
+    "externalImages": []
+  },
+  {
+    "path": "asset-sources/models/project-display/project-display.blend",
+    "bytes": 481640,
+    "scenes": [
+      "ATRIUM D-06 / Studio"
+    ],
+    "objects": 55,
+    "actions": 14,
+    "packedImages": 0,
+    "externalImages": []
+  },
+  {
+    "path": "asset-sources/models/robotic-arm/robotic-arm.blend",
+    "bytes": 1045281,
+    "scenes": [
+      "KESTREL P-04 / Studio"
+    ],
+    "objects": 58,
+    "actions": 70,
+    "packedImages": 1,
+    "externalImages": []
+  },
+  {
+    "path": "asset-sources/restricted/models/mechanical-helmet/mechanical-helmet.blend",
+    "bytes": 1829762,
+    "scenes": [
+      "Helmet / supplied model rebuild"
+    ],
+    "objects": 42,
+    "actions": 20,
+    "packedImages": 3,
+    "externalImages": []
+  }
+]

@@ -1,0 +1,2344 @@
+{
+  "browser": "159.0.8154.59",
+  "date": "2026-12-21T08:28:47.976Z",
+  "rows": [
+    {
+      "path": "asset-sources/restricted/models/mechanical-helmet/mechanical-helmet-mobile.glb",
+      "bytes": 297808,
+      "fetchMs": 4.4,
+      "decodeMs": 18,
+      "firstDrawMs": 41.2,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          2.6564102172851562,
+          5.273687839508057,
+          4.1755170822143555
+        ],
+        "radius": 2.6368439197540283,
+        "p50": 0.4,
+        "p95": 0.6
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          2.6564102172851562,
+          5.273687839508057,
+          4.1755170822143555
+        ],
+        "radius": 2.6368439197540283,
+        "p50": 0.3,
+        "p95": 0.6
+      },
+      "calls": 21,
+      "renderTriangles": 4332,
+      "loadedTextures": 2,
+      "meshes": 21,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "pick": "Faceplate_OriginalSurface",
+      "orbit": true,
+      "clips": [
+        {
+          "name": "FULL_DISASSEMBLY",
+          "moved": true,
+          "peak": 0.942871,
+          "tracks": 6
+        },
+        {
+          "name": "FULL_ASSEMBLY",
+          "moved": true,
+          "peak": 0.943278,
+          "tracks": 6
+        },
+        {
+          "name": "FACEPLATE_OPEN",
+          "moved": true,
+          "peak": 0.769531,
+          "tracks": 2
+        },
+        {
+          "name": "FACEPLATE_CLOSE",
+          "moved": true,
+          "peak": 0.741978,
+          "tracks": 2
+        },
+        {
+          "name": "SYSTEM_ACTIVATION",
+          "moved": true,
+          "peak": 0.999,
+          "tracks": 2
+        },
+        {
+          "name": "SENSOR_SCAN",
+          "moved": true,
+          "peak": 0.642177,
+          "tracks": 2
+        },
+        {
+          "name": "IDLE",
+          "moved": true,
+          "peak": 0.025391,
+          "tracks": 2
+        }
+      ],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "asset-sources/restricted/models/mechanical-helmet/mechanical-helmet.glb",
+      "bytes": 1747016,
+      "fetchMs": 8.8,
+      "decodeMs": 21.9,
+      "firstDrawMs": 38.8,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          2.6564102172851562,
+          5.273687839508057,
+          4.1755170822143555
+        ],
+        "radius": 2.6368439197540283,
+        "p50": 0.2,
+        "p95": 0.3
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          2.6564102172851562,
+          5.273687839508057,
+          4.1755170822143555
+        ],
+        "radius": 2.6368439197540283,
+        "p50": 0.1,
+        "p95": 0.3
+      },
+      "calls": 21,
+      "renderTriangles": 6796,
+      "loadedTextures": 3,
+      "meshes": 21,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "pick": "Faceplate_OriginalSurface",
+      "orbit": true,
+      "clips": [
+        {
+          "name": "FULL_DISASSEMBLY",
+          "moved": true,
+          "peak": 0.942871,
+          "tracks": 6
+        },
+        {
+          "name": "FULL_ASSEMBLY",
+          "moved": true,
+          "peak": 0.943278,
+          "tracks": 6
+        },
+        {
+          "name": "FACEPLATE_OPEN",
+          "moved": true,
+          "peak": 0.769531,
+          "tracks": 2
+        },
+        {
+          "name": "FACEPLATE_CLOSE",
+          "moved": true,
+          "peak": 0.741978,
+          "tracks": 2
+        },
+        {
+          "name": "SYSTEM_ACTIVATION",
+          "moved": true,
+          "peak": 0.999,
+          "tracks": 2
+        },
+        {
+          "name": "SENSOR_SCAN",
+          "moved": true,
+          "peak": 0.642177,
+          "tracks": 2
+        },
+        {
+          "name": "IDLE",
+          "moved": true,
+          "peak": 0.025391,
+          "tracks": 2
+        }
+      ],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/environments/workshop/modules/architecture.glb",
+      "bytes": 231016,
+      "fetchMs": 3.8,
+      "decodeMs": 7.6,
+      "firstDrawMs": 76.5,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          18.649999618530273,
+          5.310000091791153,
+          15.795000076293945
+        ],
+        "radius": 9.324999809265137,
+        "p50": 0.1,
+        "p95": 0.3
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          18.649999618530273,
+          5.310000091791153,
+          15.795000076293945
+        ],
+        "radius": 9.324999809265137,
+        "p50": 0.2,
+        "p95": 0.2
+      },
+      "calls": 7,
+      "renderTriangles": 3804,
+      "loadedTextures": 3,
+      "meshes": 6,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "pick": "Architecture_and_envelope__Concrete__charcoal_formwork",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/environments/workshop/modules/engineering.glb",
+      "bytes": 220068,
+      "fetchMs": 5.8,
+      "decodeMs": 6.2,
+      "firstDrawMs": 28.4,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          8.769999846816063,
+          4.400000095367432,
+          7.3349997997283936
+        ],
+        "radius": 4.3849999234080315,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          8.769999846816063,
+          4.400000095367432,
+          7.3349997997283936
+        ],
+        "radius": 4.3849999234080315,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 10,
+      "renderTriangles": 6740,
+      "loadedTextures": 1,
+      "meshes": 10,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_emissive_strength"
+      ],
+      "pick": "Engineering_and_assembly__Metal__black_graphite",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/environments/workshop/modules/entrance.glb",
+      "bytes": 148616,
+      "fetchMs": 4.6,
+      "decodeMs": 7,
+      "firstDrawMs": 25.4,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          17.65999984741211,
+          5.119000047445297,
+          6.580000400543213
+        ],
+        "radius": 8.829999923706055,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          17.65999984741211,
+          5.119000047445297,
+          6.580000400543213
+        ],
+        "radius": 8.829999923706055,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 9,
+      "renderTriangles": 2725,
+      "loadedTextures": 2,
+      "meshes": 9,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_emissive_strength"
+      ],
+      "pick": "Entry_threshold__Metal__black_graphite",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/environments/workshop/modules/exterior.glb",
+      "bytes": 77680,
+      "fetchMs": 3.8,
+      "decodeMs": 5,
+      "firstDrawMs": 50.4,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          220,
+          20.5645694732666,
+          102.67999982833862
+        ],
+        "radius": 110,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          220,
+          20.5645694732666,
+          102.67999982833862
+        ],
+        "radius": 110,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 10,
+      "renderTriangles": 692,
+      "loadedTextures": 1,
+      "meshes": 10,
+      "extensions": [
+        "EXT_meshopt_compression"
+      ],
+      "pick": "Exterior_context__Landscape__basalt_gravel",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/environments/workshop/modules/gallery.glb",
+      "bytes": 161996,
+      "fetchMs": 3,
+      "decodeMs": 6,
+      "firstDrawMs": 19.1,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          10.03599989414215,
+          3.7029999447986484,
+          12.930000305175781
+        ],
+        "radius": 6.465000152587891,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          10.03599989414215,
+          3.7029999447986484,
+          12.930000305175781
+        ],
+        "radius": 6.465000152587891,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 9,
+      "renderTriangles": 4557,
+      "loadedTextures": 2,
+      "meshes": 9,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_emissive_strength"
+      ],
+      "pick": "Invention_gallery__Concrete__charcoal_formwork",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/environments/workshop/modules/research.glb",
+      "bytes": 165980,
+      "fetchMs": 5.5,
+      "decodeMs": 7.3,
+      "firstDrawMs": 72.4,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          5.3949995040893555,
+          4.144999980926514,
+          4.829999804496765
+        ],
+        "radius": 2.6974997520446777,
+        "p50": 0.1,
+        "p95": 0.3
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          5.3949995040893555,
+          4.144999980926514,
+          4.829999804496765
+        ],
+        "radius": 2.6974997520446777,
+        "p50": 0.2,
+        "p95": 0.3
+      },
+      "calls": 10,
+      "renderTriangles": 5004,
+      "loadedTextures": 1,
+      "meshes": 9,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "pick": "Research_lab__Glass__neutral_low-iron",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/environments/workshop/modules/robotics.glb",
+      "bytes": 94636,
+      "fetchMs": 3.5,
+      "decodeMs": 5.6,
+      "firstDrawMs": 86.6,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          5.429999589920044,
+          2.3289999236585572,
+          4.259999990463257
+        ],
+        "radius": 2.714999794960022,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          5.429999589920044,
+          2.3289999236585572,
+          4.259999990463257
+        ],
+        "radius": 2.714999794960022,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 9,
+      "renderTriangles": 2071,
+      "loadedTextures": 1,
+      "meshes": 8,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "pick": "Robot_bay__raised_graphite_slab",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/intelligence-assistant/intelligence-assistant-widget.glb",
+      "bytes": 473240,
+      "fetchMs": 5.4,
+      "decodeMs": 6.9,
+      "firstDrawMs": 40.9,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          4.318157571276668,
+          3.315972231666848,
+          2.879625873970959
+        ],
+        "radius": 2.159078785638334,
+        "p50": 0.3,
+        "p95": 0.4
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          4.318157571276668,
+          3.315972231666848,
+          2.879625873970959
+        ],
+        "radius": 2.159078785638334,
+        "p50": 0.3,
+        "p95": 1.9
+      },
+      "calls": 31,
+      "renderTriangles": 15842,
+      "loadedTextures": 0,
+      "meshes": 31,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "pick": "Nucleus_PhotonicKernel",
+      "orbit": true,
+      "clips": [
+        {
+          "name": "DORMANT",
+          "moved": true,
+          "peak": 0.016694,
+          "tracks": 18
+        },
+        {
+          "name": "INITIALIZING",
+          "moved": true,
+          "peak": 1.445448,
+          "tracks": 18
+        },
+        {
+          "name": "IDLE",
+          "moved": true,
+          "peak": 1.640212,
+          "tracks": 12
+        },
+        {
+          "name": "LISTENING",
+          "moved": true,
+          "peak": 1.664177,
+          "tracks": 18
+        },
+        {
+          "name": "THINKING",
+          "moved": true,
+          "peak": 1.65293,
+          "tracks": 18
+        },
+        {
+          "name": "SPEAKING",
+          "moved": true,
+          "peak": 1.631321,
+          "tracks": 18
+        },
+        {
+          "name": "SUCCESS",
+          "moved": true,
+          "peak": 0.339567,
+          "tracks": 18
+        },
+        {
+          "name": "ERROR",
+          "moved": true,
+          "peak": 0.716906,
+          "tracks": 18
+        },
+        {
+          "name": "SHUTDOWN",
+          "moved": true,
+          "peak": 1.717874,
+          "tracks": 18
+        }
+      ],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/intelligence-assistant/intelligence-assistant.glb",
+      "bytes": 822680,
+      "fetchMs": 11.6,
+      "decodeMs": 9.6,
+      "firstDrawMs": 120.9,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          4.42166566853307,
+          3.426815224121014,
+          2.9735197119112615
+        ],
+        "radius": 2.210832834266535,
+        "p50": 0.5,
+        "p95": 0.8
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          4.42166566853307,
+          3.426815224121014,
+          2.9735197119112615
+        ],
+        "radius": 2.210832834266535,
+        "p50": 0.2,
+        "p95": 0.4
+      },
+      "calls": 34,
+      "renderTriangles": 35308,
+      "loadedTextures": 0,
+      "meshes": 33,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "pick": "Nucleus_PhotonicKernel",
+      "orbit": true,
+      "clips": [
+        {
+          "name": "DORMANT",
+          "moved": true,
+          "peak": 0.016694,
+          "tracks": 18
+        },
+        {
+          "name": "INITIALIZING",
+          "moved": true,
+          "peak": 1.445448,
+          "tracks": 18
+        },
+        {
+          "name": "IDLE",
+          "moved": true,
+          "peak": 1.640212,
+          "tracks": 12
+        },
+        {
+          "name": "LISTENING",
+          "moved": true,
+          "peak": 1.664177,
+          "tracks": 18
+        },
+        {
+          "name": "THINKING",
+          "moved": true,
+          "peak": 1.65293,
+          "tracks": 18
+        },
+        {
+          "name": "SPEAKING",
+          "moved": true,
+          "peak": 1.631321,
+          "tracks": 18
+        },
+        {
+          "name": "SUCCESS",
+          "moved": true,
+          "peak": 0.339567,
+          "tracks": 18
+        },
+        {
+          "name": "ERROR",
+          "moved": true,
+          "peak": 0.716906,
+          "tracks": 18
+        },
+        {
+          "name": "SHUTDOWN",
+          "moved": true,
+          "peak": 1.717874,
+          "tracks": 18
+        }
+      ],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/intelligence-engine/intelligence-engine-mobile.glb",
+      "bytes": 1076684,
+      "fetchMs": 9.2,
+      "decodeMs": 12.6,
+      "firstDrawMs": 45.3,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          4.458778932201022,
+          1.1850000023841858,
+          4.8710213396502695
+        ],
+        "radius": 2.4355106698251348,
+        "p50": 0.4,
+        "p95": 0.8
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          4.458778932201022,
+          1.1850000023841858,
+          4.8710213396502695
+        ],
+        "radius": 2.4355106698251348,
+        "p50": 0.5,
+        "p95": 0.7
+      },
+      "calls": 112,
+      "renderTriangles": 49432,
+      "loadedTextures": 0,
+      "meshes": 112,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "pick": "Core__optical_bolt_00_|_captive_head_2",
+      "orbit": true,
+      "clips": [
+        {
+          "name": "EXPLODE",
+          "moved": true,
+          "peak": 2.640625,
+          "tracks": 16
+        },
+        {
+          "name": "ASSEMBLE",
+          "moved": true,
+          "peak": 2.640625,
+          "tracks": 16
+        },
+        {
+          "name": "IDLE",
+          "moved": true,
+          "peak": 0.013672,
+          "tracks": 7
+        },
+        {
+          "name": "ACTIVATE",
+          "moved": true,
+          "peak": 0.999,
+          "tracks": 4
+        },
+        {
+          "name": "SHUTDOWN",
+          "moved": true,
+          "peak": 0.999,
+          "tracks": 4
+        }
+      ],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/intelligence-engine/intelligence-engine.glb",
+      "bytes": 2022004,
+      "fetchMs": 8.8,
+      "decodeMs": 17.6,
+      "firstDrawMs": 278.5,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          4.461919809829769,
+          1.1850000023841858,
+          4.877997356116197
+        ],
+        "radius": 2.4389986780580983,
+        "p50": 2,
+        "p95": 5.6
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          4.461919809829769,
+          1.1850000023841858,
+          4.877997356116197
+        ],
+        "radius": 2.4389986780580983,
+        "p50": 2.3,
+        "p95": 4.4
+      },
+      "calls": 428,
+      "renderTriangles": 202024,
+      "loadedTextures": 1,
+      "meshes": 214,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_ior"
+      ],
+      "pick": "Core__faceted_titanium_canister",
+      "orbit": true,
+      "clips": [
+        {
+          "name": "EXPLODE",
+          "moved": true,
+          "peak": 2.640625,
+          "tracks": 16
+        },
+        {
+          "name": "ASSEMBLE",
+          "moved": true,
+          "peak": 2.640625,
+          "tracks": 16
+        },
+        {
+          "name": "IDLE",
+          "moved": true,
+          "peak": 0.013672,
+          "tracks": 7
+        },
+        {
+          "name": "ACTIVATE",
+          "moved": true,
+          "peak": 0.999,
+          "tracks": 4
+        },
+        {
+          "name": "SHUTDOWN",
+          "moved": true,
+          "peak": 0.999,
+          "tracks": 4
+        }
+      ],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/mechanical-colliders.glb",
+      "bytes": 122912,
+      "fetchMs": 5.1,
+      "decodeMs": 4.5,
+      "firstDrawMs": 18.7,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.8822000175714493,
+          0.08175000129267573,
+          0.5597999878227711
+        ],
+        "radius": 0.44110000878572464,
+        "p50": 0.5,
+        "p95": 0.8
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.8822000175714493,
+          0.08175000129267573,
+          0.5597999878227711
+        ],
+        "radius": 0.44110000878572464,
+        "p50": 0.2,
+        "p95": 0.3
+      },
+      "calls": 78,
+      "renderTriangles": 1556,
+      "loadedTextures": 0,
+      "meshes": 78,
+      "extensions": [
+        "EXT_meshopt_compression"
+      ],
+      "pick": "Collider_alumina-terminal-block_01",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/mechanical-library-mobile.glb",
+      "bytes": 1602240,
+      "fetchMs": 37.1,
+      "decodeMs": 17.9,
+      "firstDrawMs": 99.6,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.8821953237056732,
+          0.07980697555467486,
+          0.5603228881955147
+        ],
+        "radius": 0.4410976618528366,
+        "p50": 0.3,
+        "p95": 0.9
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.8821953237056732,
+          0.07980697555467486,
+          0.5603228881955147
+        ],
+        "radius": 0.4410976618528366,
+        "p50": 0.7,
+        "p95": 1.7
+      },
+      "calls": 77,
+      "renderTriangles": 55508,
+      "loadedTextures": 0,
+      "meshes": 76,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "pick": "alumina-terminal-block__champagne-gold001",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/mechanical-library.glb",
+      "bytes": 2655856,
+      "fetchMs": 13.7,
+      "decodeMs": 35,
+      "firstDrawMs": 332.1,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.8822000101208687,
+          0.07979999808594584,
+          0.5603159964084625
+        ],
+        "radius": 0.44110000506043434,
+        "p50": 1.1,
+        "p95": 1.4
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.8822000101208687,
+          0.07979999808594584,
+          0.5603159964084625
+        ],
+        "radius": 0.44110000506043434,
+        "p50": 2,
+        "p95": 3.7
+      },
+      "calls": 152,
+      "renderTriangles": 187372,
+      "loadedTextures": 21,
+      "meshes": 76,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_ior"
+      ],
+      "pick": "alumina-terminal-block__champagne-gold",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects/alumina-terminal-block.glb",
+      "bytes": 499500,
+      "fetchMs": 7.4,
+      "decodeMs": 21.7,
+      "firstDrawMs": 119.4,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.0810999944806099,
+          0.04749999940395355,
+          0.04559999704360962
+        ],
+        "radius": 0.04054999724030495,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.0810999944806099,
+          0.04749999940395355,
+          0.04559999704360962
+        ],
+        "radius": 0.04054999724030495,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 6,
+      "renderTriangles": 4352,
+      "loadedTextures": 12,
+      "meshes": 6,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "pick": "alumina-terminal-block__matte",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects/angular-contact-bearing.glb",
+      "bytes": 605640,
+      "fetchMs": 7.9,
+      "decodeMs": 27,
+      "firstDrawMs": 94.7,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.10679999738931656,
+          0.019190000370144844,
+          0.10679999738931656
+        ],
+        "radius": 0.05339999869465828,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.10679999738931656,
+          0.019190000370144844,
+          0.10679999738931656
+        ],
+        "radius": 0.05339999869465828,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 6,
+      "renderTriangles": 9295,
+      "loadedTextures": 15,
+      "meshes": 6,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "angular-contact-bearing__brushed",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects/axial-turbine-impeller.glb",
+      "bytes": 540784,
+      "fetchMs": 6.9,
+      "decodeMs": 26.9,
+      "firstDrawMs": 75.6,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.14234726130962372,
+          0.028059999458491802,
+          0.14216793328523636
+        ],
+        "radius": 0.07117363065481186,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.14234726130962372,
+          0.028059999458491802,
+          0.14216793328523636
+        ],
+        "radius": 0.07117363065481186,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 5,
+      "renderTriangles": 7934,
+      "loadedTextures": 12,
+      "meshes": 5,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "axial-turbine-impeller__machined",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects/ceramic-vacuum-feedthrough.glb",
+      "bytes": 553040,
+      "fetchMs": 6,
+      "decodeMs": 23.7,
+      "firstDrawMs": 92,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.06679999828338623,
+          0.07979999715462327,
+          0.06679999828338623
+        ],
+        "radius": 0.039899998577311635,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.06679999828338623,
+          0.07979999715462327,
+          0.06679999828338623
+        ],
+        "radius": 0.039899998577311635,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 6,
+      "renderTriangles": 8511,
+      "loadedTextures": 12,
+      "meshes": 6,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "ceramic-vacuum-feedthrough__matte",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects/chevron-reduction-gear.glb",
+      "bytes": 669336,
+      "fetchMs": 6.8,
+      "decodeMs": 30.3,
+      "firstDrawMs": 70.4,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.11779684573411942,
+          0.03112999815493822,
+          0.11779993027448654
+        ],
+        "radius": 0.05889996513724327,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.11779684573411942,
+          0.03112999815493822,
+          0.11779993027448654
+        ],
+        "radius": 0.05889996513724327,
+        "p50": 0.1,
+        "p95": 0.5
+      },
+      "calls": 6,
+      "renderTriangles": 10238,
+      "loadedTextures": 15,
+      "meshes": 6,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "chevron-reduction-gear__graphite",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects/indexed-bayonet-ring.glb",
+      "bytes": 605860,
+      "fetchMs": 8.6,
+      "decodeMs": 28.3,
+      "firstDrawMs": 102.1,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.1101217120885849,
+          0.013009999878704548,
+          0.10905363783240318
+        ],
+        "radius": 0.05506085604429245,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.1101217120885849,
+          0.013009999878704548,
+          0.10905363783240318
+        ],
+        "radius": 0.05506085604429245,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 6,
+      "renderTriangles": 5319,
+      "loadedTextures": 15,
+      "meshes": 6,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "indexed-bayonet-ring__deep",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects/offset-clevis-coupler.glb",
+      "bytes": 640032,
+      "fetchMs": 6.6,
+      "decodeMs": 26.8,
+      "firstDrawMs": 50,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.05939999967813492,
+          0.06350000016391277,
+          0.0494999997317791
+        ],
+        "radius": 0.03175000008195639,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.05939999967813492,
+          0.06350000016391277,
+          0.0494999997317791
+        ],
+        "radius": 0.03175000008195639,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 5,
+      "renderTriangles": 7116,
+      "loadedTextures": 15,
+      "meshes": 5,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "offset-clevis-coupler__machined",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects/photonic-logic-cartridge.glb",
+      "bytes": 737464,
+      "fetchMs": 9.5,
+      "decodeMs": 38.7,
+      "firstDrawMs": 433.8,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.11659999936819077,
+          0.027359998784959316,
+          0.08020000159740448
+        ],
+        "radius": 0.05829999968409538,
+        "p50": 0.5,
+        "p95": 0.9
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.11659999936819077,
+          0.027359998784959316,
+          0.08020000159740448
+        ],
+        "radius": 0.05829999968409538,
+        "p50": 0.4,
+        "p95": 0.5
+      },
+      "calls": 20,
+      "renderTriangles": 11784,
+      "loadedTextures": 18,
+      "meshes": 10,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_ior"
+      ],
+      "pick": "photonic-logic-cartridge__champagne-gold",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects/sealed-servo-housing.glb",
+      "bytes": 753388,
+      "fetchMs": 8.5,
+      "decodeMs": 31.5,
+      "firstDrawMs": 78.8,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.10090000182390213,
+          0.0685999970883131,
+          0.07875999808311462
+        ],
+        "radius": 0.050450000911951065,
+        "p50": 0.1,
+        "p95": 0.3
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.10090000182390213,
+          0.0685999970883131,
+          0.07875999808311462
+        ],
+        "radius": 0.050450000911951065,
+        "p50": 0.1,
+        "p95": 0.1
+      },
+      "calls": 7,
+      "renderTriangles": 9120,
+      "loadedTextures": 18,
+      "meshes": 7,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "sealed-servo-housing__brushed",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects/stator-vane-sector.glb",
+      "bytes": 580684,
+      "fetchMs": 27.1,
+      "decodeMs": 31.9,
+      "firstDrawMs": 163.3,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.055332714691758156,
+          0.01865999959409237,
+          0.10824188590049744
+        ],
+        "radius": 0.05412094295024872,
+        "p50": 0.1,
+        "p95": 2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.055332714691758156,
+          0.01865999959409237,
+          0.10824188590049744
+        ],
+        "radius": 0.05412094295024872,
+        "p50": 0.2,
+        "p95": 0.5
+      },
+      "calls": 7,
+      "renderTriangles": 4479,
+      "loadedTextures": 15,
+      "meshes": 7,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "stator-vane-sector__brushed",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects/triad-frame-node.glb",
+      "bytes": 672840,
+      "fetchMs": 7.8,
+      "decodeMs": 28.2,
+      "firstDrawMs": 86.3,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.08319737389683723,
+          0.029000001028180122,
+          0.09563542529940605
+        ],
+        "radius": 0.047817712649703026,
+        "p50": 0.1,
+        "p95": 0.3
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.08319737389683723,
+          0.029000001028180122,
+          0.09563542529940605
+        ],
+        "radius": 0.047817712649703026,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 6,
+      "renderTriangles": 9342,
+      "loadedTextures": 15,
+      "meshes": 6,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "triad-frame-node__graphite",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects/vernier-spur-gear.glb",
+      "bytes": 752896,
+      "fetchMs": 7.9,
+      "decodeMs": 34.2,
+      "firstDrawMs": 129.1,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.14079999923706055,
+          0.019480000250041485,
+          0.14043201506137848
+        ],
+        "radius": 0.07039999961853027,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.14079999923706055,
+          0.019480000250041485,
+          0.14043201506137848
+        ],
+        "radius": 0.07039999961853027,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 6,
+      "renderTriangles": 12088,
+      "loadedTextures": 15,
+      "meshes": 6,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "vernier-spur-gear__champagne-gold",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects-mobile/alumina-terminal-block.glb",
+      "bytes": 214324,
+      "fetchMs": 5.1,
+      "decodeMs": 7,
+      "firstDrawMs": 5.6,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.0810999944806099,
+          0.04750049114227295,
+          0.04559999704360962
+        ],
+        "radius": 0.04054999724030495,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.0810999944806099,
+          0.04750049114227295,
+          0.04559999704360962
+        ],
+        "radius": 0.04054999724030495,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 6,
+      "renderTriangles": 2670,
+      "loadedTextures": 0,
+      "meshes": 6,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "pick": "alumina-terminal-block__matte001",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects-mobile/angular-contact-bearing.glb",
+      "bytes": 237104,
+      "fetchMs": 4.4,
+      "decodeMs": 5.6,
+      "firstDrawMs": 38.7,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.10679999738931656,
+          0.019190278835594654,
+          0.10679999738931656
+        ],
+        "radius": 0.05339999869465828,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.10679999738931656,
+          0.019190278835594654,
+          0.10679999738931656
+        ],
+        "radius": 0.05339999869465828,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 6,
+      "renderTriangles": 5321,
+      "loadedTextures": 0,
+      "meshes": 6,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "angular-contact-bearing__brushed001",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects-mobile/axial-turbine-impeller.glb",
+      "bytes": 236972,
+      "fetchMs": 5.3,
+      "decodeMs": 7.9,
+      "firstDrawMs": 45.9,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.14236858487129211,
+          0.028060118667781353,
+          0.14218097925186157
+        ],
+        "radius": 0.07118429243564606,
+        "p50": 0,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.14236858487129211,
+          0.028060118667781353,
+          0.14218097925186157
+        ],
+        "radius": 0.07118429243564606,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 5,
+      "renderTriangles": 4628,
+      "loadedTextures": 0,
+      "meshes": 5,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "axial-turbine-impeller__machined001",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects-mobile/ceramic-vacuum-feedthrough.glb",
+      "bytes": 237908,
+      "fetchMs": 5.3,
+      "decodeMs": 6.1,
+      "firstDrawMs": 39.4,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.0668073296546936,
+          0.07980014849454165,
+          0.0668073296546936
+        ],
+        "radius": 0.03990007424727082,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.0668073296546936,
+          0.07980014849454165,
+          0.0668073296546936
+        ],
+        "radius": 0.03990007424727082,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 6,
+      "renderTriangles": 5039,
+      "loadedTextures": 0,
+      "meshes": 6,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "ceramic-vacuum-feedthrough__matte001",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects-mobile/chevron-reduction-gear.glb",
+      "bytes": 297412,
+      "fetchMs": 20,
+      "decodeMs": 11.4,
+      "firstDrawMs": 36.3,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.11793093383312225,
+          0.03112018294632435,
+          0.11783086508512497
+        ],
+        "radius": 0.05896546691656113,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.11793093383312225,
+          0.03112018294632435,
+          0.11783086508512497
+        ],
+        "radius": 0.05896546691656113,
+        "p50": 0.1,
+        "p95": 0.3
+      },
+      "calls": 6,
+      "renderTriangles": 5868,
+      "loadedTextures": 0,
+      "meshes": 6,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "chevron-reduction-gear__graphite001",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects-mobile/indexed-bayonet-ring.glb",
+      "bytes": 208584,
+      "fetchMs": 5,
+      "decodeMs": 7.9,
+      "firstDrawMs": 44.5,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.1101217120885849,
+          0.013010991271585226,
+          0.10916901379823685
+        ],
+        "radius": 0.05506085604429245,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.1101217120885849,
+          0.013010991271585226,
+          0.10916901379823685
+        ],
+        "radius": 0.05506085604429245,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 6,
+      "renderTriangles": 3075,
+      "loadedTextures": 0,
+      "meshes": 6,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "indexed-bayonet-ring__deep001",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects-mobile/offset-clevis-coupler.glb",
+      "bytes": 237364,
+      "fetchMs": 4.7,
+      "decodeMs": 7.2,
+      "firstDrawMs": 6.3,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.05939999967813492,
+          0.06350760348141193,
+          0.0494999997317791
+        ],
+        "radius": 0.03175380174070597,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.05939999967813492,
+          0.06350760348141193,
+          0.0494999997317791
+        ],
+        "radius": 0.03175380174070597,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 5,
+      "renderTriangles": 4144,
+      "loadedTextures": 0,
+      "meshes": 5,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "offset-clevis-coupler__machined001",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects-mobile/photonic-logic-cartridge.glb",
+      "bytes": 258012,
+      "fetchMs": 5,
+      "decodeMs": 7.1,
+      "firstDrawMs": 85.2,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.11659999936819077,
+          0.027359998784959316,
+          0.08020000159740448
+        ],
+        "radius": 0.05829999968409538,
+        "p50": 0.3,
+        "p95": 0.4
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.11659999936819077,
+          0.027359998784959316,
+          0.08020000159740448
+        ],
+        "radius": 0.05829999968409538,
+        "p50": 0.2,
+        "p95": 0.3
+      },
+      "calls": 11,
+      "renderTriangles": 4312,
+      "loadedTextures": 0,
+      "meshes": 10,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength"
+      ],
+      "pick": "photonic-logic-cartridge__champagne-gold001",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects-mobile/sealed-servo-housing.glb",
+      "bytes": 276060,
+      "fetchMs": 5.6,
+      "decodeMs": 10,
+      "firstDrawMs": 34.1,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.10090000182390213,
+          0.06860026903450489,
+          0.07876069471240044
+        ],
+        "radius": 0.050450000911951065,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.10090000182390213,
+          0.06860026903450489,
+          0.07876069471240044
+        ],
+        "radius": 0.050450000911951065,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 7,
+      "renderTriangles": 5320,
+      "loadedTextures": 0,
+      "meshes": 7,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "sealed-servo-housing__brushed001",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects-mobile/stator-vane-sector.glb",
+      "bytes": 193576,
+      "fetchMs": 5,
+      "decodeMs": 5.7,
+      "firstDrawMs": 51,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.055334942415356636,
+          0.018660029396414757,
+          0.10824188590049744
+        ],
+        "radius": 0.05412094295024872,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.055334942415356636,
+          0.018660029396414757,
+          0.10824188590049744
+        ],
+        "radius": 0.05412094295024872,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "calls": 7,
+      "renderTriangles": 2651,
+      "loadedTextures": 0,
+      "meshes": 7,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "stator-vane-sector__brushed001",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects-mobile/triad-frame-node.glb",
+      "bytes": 257404,
+      "fetchMs": 5.2,
+      "decodeMs": 6.4,
+      "firstDrawMs": 38.4,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.08319432660937309,
+          0.029012059792876244,
+          0.09564323723316193
+        ],
+        "radius": 0.04782161861658096,
+        "p50": 0.1,
+        "p95": 0.2
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.08319432660937309,
+          0.029012059792876244,
+          0.09564323723316193
+        ],
+        "radius": 0.04782161861658096,
+        "p50": 0.1,
+        "p95": 0.3
+      },
+      "calls": 6,
+      "renderTriangles": 5446,
+      "loadedTextures": 0,
+      "meshes": 6,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "triad-frame-node__graphite001",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/mechanical-library/objects-mobile/vernier-spur-gear.glb",
+      "bytes": 325624,
+      "fetchMs": 19.9,
+      "decodeMs": 7.9,
+      "firstDrawMs": 46.8,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          0.14078617095947266,
+          0.0194701524451375,
+          0.1404457986354828
+        ],
+        "radius": 0.07039308547973633,
+        "p50": 0.1,
+        "p95": 0.3
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          0.14078617095947266,
+          0.0194701524451375,
+          0.1404457986354828
+        ],
+        "radius": 0.07039308547973633,
+        "p50": 0.2,
+        "p95": 0.2
+      },
+      "calls": 6,
+      "renderTriangles": 7034,
+      "loadedTextures": 0,
+      "meshes": 6,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "pick": "vernier-spur-gear__champagne-gold001",
+      "orbit": true,
+      "clips": [],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/project-display/project-display-mobile.glb",
+      "bytes": 424784,
+      "fetchMs": 26.8,
+      "decodeMs": 10.3,
+      "firstDrawMs": 254.5,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          4.744999885559082,
+          3.8418750166893005,
+          2.680000066757202
+        ],
+        "radius": 2.372499942779541,
+        "p50": 1.2,
+        "p95": 1.8
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          4.744999885559082,
+          3.8418750166893005,
+          2.680000066757202
+        ],
+        "radius": 2.372499942779541,
+        "p50": 1.1,
+        "p95": 1.6
+      },
+      "calls": 67,
+      "renderTriangles": 14598,
+      "loadedTextures": 0,
+      "meshes": 59,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_lights_punctual"
+      ],
+      "pick": "Door_L_Inner_Glass",
+      "orbit": true,
+      "clips": [
+        {
+          "name": "CHAMBER_OPEN",
+          "moved": true,
+          "peak": 1.496595,
+          "tracks": 4
+        },
+        {
+          "name": "CHAMBER_CLOSE",
+          "moved": true,
+          "peak": 1.49707,
+          "tracks": 4
+        },
+        {
+          "name": "PLATFORM_RISE",
+          "moved": true,
+          "peak": 0.369604,
+          "tracks": 1
+        },
+        {
+          "name": "PRODUCT_ROTATE",
+          "moved": true,
+          "peak": 1.634643,
+          "tracks": 1
+        },
+        {
+          "name": "PROJECT_ACTIVATE",
+          "moved": true,
+          "peak": 0.999023,
+          "tracks": 3
+        },
+        {
+          "name": "PROJECT_TRANSITION",
+          "moved": true,
+          "peak": 2.606131,
+          "tracks": 2
+        }
+      ],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/project-display/project-display.glb",
+      "bytes": 849532,
+      "fetchMs": 10.4,
+      "decodeMs": 12.8,
+      "firstDrawMs": 225.9,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          4.744999885559082,
+          3.8418750166893005,
+          2.680000066757202
+        ],
+        "radius": 2.372499942779541,
+        "p50": 1.3,
+        "p95": 1.5
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          4.744999885559082,
+          3.8418750166893005,
+          2.680000066757202
+        ],
+        "radius": 2.372499942779541,
+        "p50": 1.5,
+        "p95": 1.9
+      },
+      "calls": 67,
+      "renderTriangles": 34950,
+      "loadedTextures": 0,
+      "meshes": 59,
+      "extensions": [
+        "EXT_meshopt_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_lights_punctual"
+      ],
+      "pick": "Door_L_Inner_Glass",
+      "orbit": true,
+      "clips": [
+        {
+          "name": "CHAMBER_OPEN",
+          "moved": true,
+          "peak": 1.496595,
+          "tracks": 4
+        },
+        {
+          "name": "CHAMBER_CLOSE",
+          "moved": true,
+          "peak": 1.49707,
+          "tracks": 4
+        },
+        {
+          "name": "PLATFORM_RISE",
+          "moved": true,
+          "peak": 0.369604,
+          "tracks": 1
+        },
+        {
+          "name": "PRODUCT_ROTATE",
+          "moved": true,
+          "peak": 1.634643,
+          "tracks": 1
+        },
+        {
+          "name": "PROJECT_ACTIVATE",
+          "moved": true,
+          "peak": 0.999023,
+          "tracks": 3
+        },
+        {
+          "name": "PROJECT_TRANSITION",
+          "moved": true,
+          "peak": 2.606131,
+          "tracks": 2
+        }
+      ],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/robotic-arm/robotic-arm-mobile.glb",
+      "bytes": 536108,
+      "fetchMs": 7.6,
+      "decodeMs": 101.2,
+      "firstDrawMs": 212.3,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          3.550836741924286,
+          5.142149671269492,
+          3.150500237941742
+        ],
+        "radius": 2.571074835634746,
+        "p50": 1.2,
+        "p95": 3.6
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          3.550836741924286,
+          5.142149671269492,
+          3.150500237941742
+        ],
+        "radius": 2.571074835634746,
+        "p50": 1,
+        "p95": 1.5
+      },
+      "calls": 71,
+      "renderTriangles": 40564,
+      "loadedTextures": 1,
+      "meshes": 70,
+      "extensions": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_ior"
+      ],
+      "pick": "Fixture__bolted_chamfer_foot001_2",
+      "orbit": true,
+      "clips": [
+        {
+          "name": "IDLE",
+          "moved": true,
+          "peak": 0.029852,
+          "tracks": 12
+        },
+        {
+          "name": "PICK_UP",
+          "moved": true,
+          "peak": 1.220196,
+          "tracks": 12
+        },
+        {
+          "name": "ROTATE_COMPONENT",
+          "moved": true,
+          "peak": 0.537561,
+          "tracks": 12
+        },
+        {
+          "name": "PRECISION_INSPECTION",
+          "moved": true,
+          "peak": 0.130099,
+          "tracks": 12
+        },
+        {
+          "name": "ASSEMBLY",
+          "moved": true,
+          "peak": 0.539632,
+          "tracks": 12
+        },
+        {
+          "name": "RELEASE",
+          "moved": true,
+          "peak": 0.517973,
+          "tracks": 12
+        },
+        {
+          "name": "RETURN_HOME",
+          "moved": true,
+          "peak": 1.494547,
+          "tracks": 12
+        }
+      ],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    {
+      "path": "assets/models/robotic-arm/robotic-arm.glb",
+      "bytes": 875976,
+      "fetchMs": 8.5,
+      "decodeMs": 36.1,
+      "firstDrawMs": 240.8,
+      "wide": {
+        "width": 760,
+        "height": 490,
+        "bounds": [
+          3.5517327189445496,
+          5.163116033577821,
+          3.150500237941742
+        ],
+        "radius": 2.5815580167889105,
+        "p50": 1.1,
+        "p95": 1.9
+      },
+      "narrow": {
+        "width": 360,
+        "height": 460,
+        "bounds": [
+          3.5517327189445496,
+          5.163116033577821,
+          3.150500237941742
+        ],
+        "radius": 2.5815580167889105,
+        "p50": 1.7,
+        "p95": 2.2
+      },
+      "calls": 150,
+      "renderTriangles": 160472,
+      "loadedTextures": 1,
+      "meshes": 75,
+      "extensions": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_clearcoat",
+        "KHR_materials_transmission",
+        "KHR_materials_emissive_strength",
+        "KHR_materials_ior"
+      ],
+      "pick": "Fixture__bolted_chamfer_foot001_2",
+      "orbit": true,
+      "clips": [
+        {
+          "name": "IDLE",
+          "moved": true,
+          "peak": 0.029852,
+          "tracks": 12
+        },
+        {
+          "name": "PICK_UP",
+          "moved": true,
+          "peak": 1.220196,
+          "tracks": 12
+        },
+        {
+          "name": "ROTATE_COMPONENT",
+          "moved": true,
+          "peak": 0.537561,
+          "tracks": 12
+        },
+        {
+          "name": "PRECISION_INSPECTION",
+          "moved": true,
+          "peak": 0.130099,
+          "tracks": 12
+        },
+        {
+          "name": "ASSEMBLY",
+          "moved": true,
+          "peak": 0.539632,
+          "tracks": 12
+        },
+        {
+          "name": "RELEASE",
+          "moved": true,
+          "peak": 0.517973,
+          "tracks": 12
+        },
+        {
+          "name": "RETURN_HOME",
+          "moved": true,
+          "peak": 1.494547,
+          "tracks": 12
+        }
+      ],
+      "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  ]
+}

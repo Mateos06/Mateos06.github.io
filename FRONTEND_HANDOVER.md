@@ -2,6 +2,10 @@
 
 Phase 1 provides content and information architecture. No page design, frontend framework, CSS, animation, DNS change or deployment was implemented. Existing `CNAME` remains intact.
 
+## Audited 3D assets
+
+Use the [3D integration guide](ASSET_INTEGRATION_GUIDE.md) and [asset registry](ASSET_REGISTRY.json) for staged models, loading priorities, named controls and the local preview. The original collection is ready for frontend integration. Keep the held helmet outside the site and complete physical device checks before launch. [Asset audit](QUALITY_AUDIT.md)
+
 ## Read the content
 
 Load [content/portfolio.json](content/portfolio.json) during a static build or fetch it as a static asset. It is the single authoritative professional content source. Read [content/README.md](content/README.md) for the contract and [CONTENT_ARCHITECTURE.md](CONTENT_ARCHITECTURE.md) for collection mapping. Do not parse the generated Markdown to recover facts already structured in JSON.

@@ -3,3 +3,6 @@ CONTENT_VERIFICATION.md
 MISSING_INFORMATION.md
 __pycache__/
 *.pyc
+
+# Supplied noncommercial model and local derivatives.
+/asset-sources/restricted/
