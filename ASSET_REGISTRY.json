@@ -25642,5 +25642,72 @@
       "packedImages": 3,
       "externalImages": []
     }
-  ]
+  ],
+  "portfolioFrontend": {
+    "sourceDirectory": "web/",
+    "buildDirectory": "dist/",
+    "modelSelection": "Advanced WebGL uses the responsive model tiers. Still mode, reduced motion and save-data retain the posters.",
+    "catalogFiles": [
+      "assets/environments/workshop/backgrounds/engineering.webp",
+      "assets/environments/workshop/backgrounds/research.webp",
+      "assets/environments/workshop/backgrounds/workshop-cinematic.webp",
+      "assets/environments/workshop/modules/architecture.glb",
+      "assets/environments/workshop/modules/engineering.glb",
+      "assets/environments/workshop/modules/entrance.glb",
+      "assets/environments/workshop/modules/exterior.glb",
+      "assets/environments/workshop/modules/gallery.glb",
+      "assets/environments/workshop/modules/research.glb",
+      "assets/environments/workshop/modules/robotics.glb",
+      "assets/environments/workshop/workshop-layout.json",
+      "assets/models/intelligence-assistant/intelligence-assistant-widget.glb",
+      "assets/models/intelligence-assistant/thumb-hero.webp",
+      "assets/models/intelligence-engine/intelligence-engine-mobile.glb",
+      "assets/models/intelligence-engine/intelligence-engine.glb",
+      "assets/models/intelligence-engine/thumb-exploded.webp",
+      "assets/models/mechanical-library/library-preview.webp",
+      "assets/models/mechanical-library/objects-mobile/angular-contact-bearing.glb",
+      "assets/models/mechanical-library/objects-mobile/chevron-reduction-gear.glb",
+      "assets/models/mechanical-library/objects-mobile/vernier-spur-gear.glb",
+      "assets/models/project-display/project-display-mobile.glb",
+      "assets/models/project-display/project-display.glb",
+      "assets/models/project-display/thumb-hero.webp",
+      "assets/models/robotic-arm/robotic-arm-mobile.glb",
+      "assets/models/robotic-arm/robotic-arm.glb",
+      "assets/models/robotic-arm/thumb-hero.webp"
+    ],
+    "derivedMedia": [
+      {
+        "path": "web/media/aurel-small.webp",
+        "publicUrl": "/media/aurel-small.webp",
+        "bytes": 41954
+      },
+      {
+        "path": "web/media/aurel.webp",
+        "publicUrl": "/media/aurel.webp",
+        "bytes": 130546
+      },
+      {
+        "path": "web/media/mark.svg",
+        "publicUrl": "/media/mark.svg",
+        "bytes": 270
+      },
+      {
+        "path": "web/media/mateos-sharka-portfolio-cv.pdf",
+        "publicUrl": "/media/mateos-sharka-portfolio-cv.pdf",
+        "bytes": 80789
+      },
+      {
+        "path": "web/media/social.jpg",
+        "publicUrl": "/media/social.jpg",
+        "bytes": 111598
+      },
+      {
+        "path": "web/media/white-lies.webp",
+        "publicUrl": "/media/white-lies.webp",
+        "bytes": 40364
+      }
+    ],
+    "documentedIn": "EXPERIENCE_CHOREOGRAPHY.md",
+    "readinessReport": "QA_REPORT.md"
+  }
 }

@@ -1,5 +1,10 @@
 # Frontend handover
 
+## Implemented frontend
+
+The existing Phase 1 handover below describes the original content snapshot. The live implementation contract and current release status are in [the project README](README.md), [the resume checkpoint](PROGRESS.md) and [deployment instructions](DEPLOYMENT.md). The public portfolio CV is a new composition from approved content.
+
+
 Phase 1 provides content and information architecture. No page design, frontend framework, CSS, animation, DNS change or deployment was implemented. Existing `CNAME` remains intact.
 
 ## Audited 3D assets

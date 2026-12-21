@@ -1,5 +1,10 @@
 # Asset integration guide
 
+## Live portfolio integration
+
+The implemented site selects 26 catalog files for runtime use. The homepage loads AUREL first, KESTREL and ATRIUM on exhibit changes, workspace modules on explicit tour entry, the LUMEN widget on guide open and three gear meshes near contact. The asset registry lists the frontend subset and the independently generated presentation media. The renderer, scene controls and chapter behavior live in web/scene.mjs and web/app.mjs. See [the choreography](EXPERIENCE_CHOREOGRAPHY.md) and [integrated QA](QA_REPORT.md).
+
+
 The audited set is ready for frontend development. Public release still needs a deployed-site check on physical mobile devices and Safari. The supplied Iron Man helmet rebuild is held outside the public package. The asset audit did not change the production site.
 
 [Asset registry](ASSET_REGISTRY.json) · [Quality audit](QUALITY_AUDIT.md) · [Performance report](PERFORMANCE_REPORT.md) · [Animation mapping](ANIMATION_MAPPING.md) · [Material system](MATERIAL_SYSTEM.md) · [Licenses](LICENSES.md)

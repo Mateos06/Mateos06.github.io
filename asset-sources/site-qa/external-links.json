@@ -1,0 +1,94 @@
+[
+  {
+    "url": "https://agrosmart-market.lovable.app/",
+    "http": 200,
+    "final": "https://agrosmart-market.lovable.app/"
+  },
+  {
+    "url": "https://agrosmartalbania.com",
+    "http": 200,
+    "final": "https://agrosmartalbania.com/sq"
+  },
+  {
+    "url": "https://al.linkedin.com/in/mateos-sharka-31143a336",
+    "http": 999
+  },
+  {
+    "url": "https://blevis.github.io/White_Lies-Is_the_First-Move_Advantage_Real/",
+    "http": 200,
+    "final": "https://blevis.github.io/White_Lies-Is_the_First-Move_Advantage_Real/"
+  },
+  {
+    "url": "https://github.com/Blevis/Graft",
+    "http": 200,
+    "final": "https://github.com/Blevis/Graft"
+  },
+  {
+    "url": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real",
+    "http": 200,
+    "final": "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real"
+  },
+  {
+    "url": "https://github.com/Mateos06",
+    "http": 200,
+    "final": "https://github.com/Mateos06"
+  },
+  {
+    "url": "https://github.com/Mateos06/OncoLogic",
+    "http": 200,
+    "final": "https://github.com/Mateos06/OncoLogic"
+  },
+  {
+    "url": "https://github.com/Mateos06/ParadigmCart",
+    "http": 200,
+    "final": "https://github.com/Mateos06/ParadigmCart"
+  },
+  {
+    "url": "https://github.com/Mateos06/UniAssist-Intelligent-University-Information-Chatbot-and-Search-Engine",
+    "http": 200,
+    "final": "https://github.com/Mateos06/UniAssist-Intelligent-University-Information-Chatbot-and-Search-Engine"
+  },
+  {
+    "url": "https://github.com/Mateos06/albania-brain-drain-analysis",
+    "http": 200,
+    "final": "https://github.com/Mateos06/albania-brain-drain-analysis"
+  },
+  {
+    "url": "https://github.com/Mateos06/energyshield-ai",
+    "http": 200,
+    "final": "https://github.com/Mateos06/energyshield-ai"
+  },
+  {
+    "url": "https://github.com/Mateos06/kantora-next-demo",
+    "http": 200,
+    "final": "https://github.com/Mateos06/kantora-next-demo"
+  },
+  {
+    "url": "https://github.com/Mateos06/my-ml-project",
+    "http": 200,
+    "final": "https://github.com/Mateos06/my-ml-project"
+  },
+  {
+    "url": "https://graft-560i.onrender.com/",
+    "error": "The read operation timed out",
+    "retry": {
+      "http": 200,
+      "responseSeconds": 0.855
+    }
+  },
+  {
+    "url": "https://linkedin.com/in/mateos-sharka-31143a336",
+    "http": 200,
+    "final": "https://linkedin.com/in/mateos-sharka-31143a336"
+  },
+  {
+    "url": "https://nyc-taxi-tip-lab-mateo.violetnashi2.chatgpt.site/",
+    "http": 200,
+    "final": "https://nyc-taxi-tip-lab-mateo.violetnashi2.chatgpt.site/"
+  },
+  {
+    "url": "https://paradigmcart.netlify.app/",
+    "http": 200,
+    "final": "https://paradigmcart.netlify.app/"
+  }
+]

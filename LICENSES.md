@@ -1,4 +1,9 @@
-﻿# Asset licenses and publication status
+# Asset licenses and publication status
+
+## Shipping portfolio frontend
+
+The website includes Three.js, glTF Draco decoders and the Meshopt decoder. The built /licenses/ directory contains their notices and the font licenses for DM Sans and Instrument Serif. AUREL photography derives from the original portfolio Blender scene. The White Lies chess scene is original editorial artwork. It illustrates the research topic and does not depict its application UI. The portfolio CV is generated from approved public professional fields.
+
 
 ## Original portfolio work
 

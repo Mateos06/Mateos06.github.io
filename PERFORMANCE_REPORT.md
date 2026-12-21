@@ -1,5 +1,27 @@
 # Performance report
 
+## Integrated website
+
+The built website contains 66 files totaling 10.69 MB. This is the complete deployment, including optional artwork, models and decoders. The initial app entry is 7,957 bytes. The deferred scene bundle is 684,546 bytes before transport compression. AUREL uses a 41,954-byte mobile poster or a 130,546-byte full-size poster. Essential content and the poster get a paint opportunity before renderer initialization.
+
+Chromium 159.0.8154.59 ran on the local workstation over loopback. Each viewport used a fresh browser context at DPR 1. Frame intervals use 30 animation-frame samples after the engine became visible. Transfer is the browser resource timeline at the initial hero check. The longest sampled input is from the Event Timing API and is a laboratory observation. Field INP, percentile Core Web Vitals and physical phone frame rates need deployed traffic and device tests.
+
+| Viewport | LCP (ms) | CLS | Longest sampled input (ms) | Hero frame interval p95 (ms) | Initial resource transfer (MB) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1920 ? 1080 | 1616 | 0.0008 | 16 | 7.0 | 3.06 |
+| 1440 ? 900 | 248 | 0.0009 | 24 | 7.0 | 3.06 |
+| 1366 ? 768 | 276 | 0.0009 | 24 | 7.0 | 3.06 |
+| 768 ? 1024 | 348 | 0.0009 | 16 | 7.1 | 2.07 |
+| 390 ? 844 | 232 | 0.0000 | 56 | 7.1 | 2.07 |
+| 360 ? 800 | 168 | 0.0000 | 32 | 7.0 | 2.03 |
+
+A separate Chromium run limited bandwidth to 180,000 bytes/sec downstream and 70,000 upstream with 120 ms latency. Its phone-width LCP was 1.13 s and CLS was 0.0027. The earlier full-size-poster pass measured 2.56 s LCP in that configuration. The acquisition budget for the initial scene is one model and one poster, with a target LCP of 2.5 s, CLS under 0.1 and responsive inputs under 200 ms. Other rooms, exhibits and colliders are requested only on their interaction or visibility triggers. Revalidate these budgets on real devices.
+
+[Browser samples](asset-sources/site-qa/results.json) ? [Visual and accessibility QA](QA_REPORT.md)
+
+<!-- End integrated measurements -->
+
+
 The audit recorded separate Chromium hardware and software passes for all 44 GLBs. Three.js r187 used Chromium 159.0.8154.59, WebGL 2 at DPR 1, an RTX 3050 6 GB laptop GPU via ANGLE/D3D11, and a separate SwiftShader pass. Each model ran at 760 × 490 and 360 × 460. The camera fitted the object, and a PBR environment and direct lights were active. These are local development measurements.
 
 Fetch is the asset's loopback HTTP request and body read with caching disabled. Decode includes the glTF parse, decompression and embedded image decode. First draw includes first-use shader compilation and transfer work after parsing. Loader and shader caches were shared across the suite, so first-draw order affects the numbers. Steady timings show the median and the 95th percentile of 13 synchronized render samples after warm-up. The longer animations were sampled separately to test actual motion. These timings exclude final site compositing, input work, streaming network latency, mobile battery and thermal constraints and browser-specific behavior outside the tested Chromium build.

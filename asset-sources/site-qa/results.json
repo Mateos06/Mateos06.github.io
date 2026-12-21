@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-21T19:35:22.427Z",
+  "browser": "159.0.8154.59",
+  "screens": [
+    {
+      "w": 1920,
+      "h": 1080,
+      "overflow": 0,
+      "frameIntervalMs": {
+        "median": 6.900000000000546,
+        "p95": 7
+      },
+      "initialTransfer": 3060231,
+      "lcp": 1616,
+      "cls": 0.000792490766862783,
+      "input": 16,
+      "transfer": 3131275,
+      "models": [
+        "/assets/models/intelligence-engine/intelligence-engine.glb"
+      ]
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "overflow": 0,
+      "frameIntervalMs": {
+        "median": 6.900000000000091,
+        "p95": 7
+      },
+      "initialTransfer": 3060231,
+      "lcp": 248,
+      "cls": 0.0008888031550068587,
+      "input": 24,
+      "transfer": 3992315,
+      "models": [
+        "/assets/models/intelligence-engine/intelligence-engine.glb",
+        "/assets/models/mechanical-library/objects-mobile/vernier-spur-gear.glb",
+        "/assets/models/mechanical-library/objects-mobile/angular-contact-bearing.glb",
+        "/assets/models/mechanical-library/objects-mobile/chevron-reduction-gear.glb"
+      ]
+    },
+    {
+      "w": 1366,
+      "h": 768,
+      "overflow": 0,
+      "frameIntervalMs": {
+        "median": 7,
+        "p95": 7
+      },
+      "initialTransfer": 3060231,
+      "lcp": 276,
+      "cls": 0.0009346192157442797,
+      "input": 24,
+      "transfer": 3992315,
+      "models": [
+        "/assets/models/intelligence-engine/intelligence-engine.glb",
+        "/assets/models/mechanical-library/objects-mobile/vernier-spur-gear.glb",
+        "/assets/models/mechanical-library/objects-mobile/angular-contact-bearing.glb",
+        "/assets/models/mechanical-library/objects-mobile/chevron-reduction-gear.glb"
+      ]
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "overflow": 0,
+      "frameIntervalMs": {
+        "median": 6.900000000000091,
+        "p95": 7.099999999999909
+      },
+      "initialTransfer": 2066983,
+      "lcp": 348,
+      "cls": 0.0008668613930543264,
+      "input": 16,
+      "transfer": 2958403,
+      "models": [
+        "/assets/models/intelligence-engine/intelligence-engine-mobile.glb",
+        "/assets/models/mechanical-library/objects-mobile/vernier-spur-gear.glb",
+        "/assets/models/mechanical-library/objects-mobile/angular-contact-bearing.glb",
+        "/assets/models/mechanical-library/objects-mobile/chevron-reduction-gear.glb"
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "overflow": 0,
+      "frameIntervalMs": {
+        "median": 6.900000000000091,
+        "p95": 7.100000000000023
+      },
+      "initialTransfer": 2066983,
+      "lcp": 232,
+      "cls": 0,
+      "input": 56,
+      "transfer": 2958973,
+      "models": [
+        "/assets/models/intelligence-engine/intelligence-engine-mobile.glb",
+        "/assets/models/mechanical-library/objects-mobile/vernier-spur-gear.glb",
+        "/assets/models/mechanical-library/objects-mobile/angular-contact-bearing.glb",
+        "/assets/models/mechanical-library/objects-mobile/chevron-reduction-gear.glb"
+      ]
+    },
+    {
+      "w": 360,
+      "h": 800,
+      "overflow": 0,
+      "frameIntervalMs": {
+        "median": 7,
+        "p95": 7
+      },
+      "initialTransfer": 2026319,
+      "lcp": 168,
+      "cls": 0,
+      "input": 32,
+      "transfer": 2958973,
+      "models": [
+        "/assets/models/intelligence-engine/intelligence-engine-mobile.glb",
+        "/assets/models/mechanical-library/objects-mobile/vernier-spur-gear.glb",
+        "/assets/models/mechanical-library/objects-mobile/angular-contact-bearing.glb",
+        "/assets/models/mechanical-library/objects-mobile/chevron-reduction-gear.glb"
+      ]
+    }
+  ],
+  "checks": [
+    "All 14 static routes and same-origin link targets",
+    "Three exhibits, selection controls and pointer drag",
+    "Forward and reverse scroll, room presets, research interval, awards, contact sculpture",
+    "All guide prompts, eight grounded questions, error, escape and focus return",
+    "Direct case study, refresh, back, skip link and CV download"
+  ],
+  "faultTests": [
+    "reduced",
+    "no-webgl",
+    "missing-glb",
+    "slow-network",
+    "no-javascript"
+  ],
+  "throttled": {
+    "lcp": 1132,
+    "cls": 0.002742677180863655,
+    "input": 0
+  },
+  "accessibility": [
+    {
+      "url": "/",
+      "modal": false,
+      "violations": []
+    },
+    {
+      "url": "/",
+      "modal": true,
+      "violations": []
+    },
+    {
+      "url": "/projects/white-lies/",
+      "modal": false,
+      "violations": []
+    },
+    {
+      "url": "/research/",
+      "modal": false,
+      "violations": []
+    },
+    {
+      "url": "/background/",
+      "modal": false,
+      "violations": []
+    }
+  ],
+  "issues": []
+}

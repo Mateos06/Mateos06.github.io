@@ -1,9 +1,42 @@
-import {esc,link,mono,route,safeRows} from './layout.mjs';
-const list=items=>'<ul>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
-function block(title,content){return content?`<section class="detail-row"><h2>${esc(title)}</h2><div>${content}</div></section>`:''}
-export function project(p,next){
- const sections=[['Problem',p.problem],['Approach',p.description],['My contribution',p.individualContributions],['Team attribution',p.teamContributions],['Data',p.dataset],['Architecture',p.architecture],['Method',p.methodology],['Limitations',p.limitations],['Next questions',p.futureWork]];
- const results=(p.metrics??[]).map(m=>`<article class="metric"><span class="label">${esc(m.label)}</span><strong>${esc(m.display)}</strong><p>${esc(m.context)}</p></article>`).join('');
- return `<article class="detail"><a class="back" href="/#work">← Selected work</a>${mono(esc(p.categories.join(' / ')))}<h1>${esc(p.title)}</h1><p class="lead">${esc(p.summary)}</p><div class="facts"><div>${mono('ROLE')}${esc(p.individualRole)}</div><div>${mono('STATUS')}${esc(p.status)}</div></div><div class="social">${p.repositoryUrl?link(p.repositoryUrl,'GitHub repository ↗','primary'):''}${p.demoUrl?link(p.demoUrl,'Visit project ↗','line-link'):''}</div>${sections.map(([title,value])=>block(title,Array.isArray(value)?list(value):value?'<p>'+esc(value)+'</p>':'')).join('')}${block('Technologies',p.technologies.map(t=>'<span class="tag">'+esc(t)+'</span>').join(''))}${block('Reported results',results)}<a class="next-case" href="${route(next)}">Next case study <strong>${esc(next.title.split(' — ')[0])} ↗</strong></a></article>`
+import { esc, link, mono, route, safeRows } from './layout.mjs';
+const list = (items) => '<ul>' + items.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+function block(title, content) {
+  return content
+    ? `<section class="detail-row"><h2>${esc(title)}</h2><div>${content}</div></section>`
+    : '';
 }
-export function background(d){const entries=rows=>safeRows(rows).map(x=>`<article><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p></article>`).join('');return `<div class="detail cv"><a class="back" href="/#about">← The workshop</a>${mono('PROFESSIONAL BACKGROUND')}<h1>Mateos <em>Sharka.</em></h1><p class="lead">${esc(d.resume.summary)}</p><div class="social"><a class="primary" href="/media/mateos-sharka-portfolio-cv.pdf" download>Download portfolio CV ↓</a>${link('mailto:'+d.contact.email,'Email Mateos ↗')}</div>${block('Education',entries(d.education))}${block('Experience',entries(d.experience))}${block('Technical practice',safeRows(d.skills).map(s=>`<article><h3>${esc(s.title)}</h3><p>${esc(s.items.map(x=>x.name).join(' · '))}</p></article>`).join(''))}${block('Ventures',entries(d.entrepreneurship))}${block('Certifications',entries(d.certifications))}${block('Community',entries(d.community))}</div>`}
+export function project(p, next) {
+  const sections = [
+    ['Problem', p.problem],
+    ['Approach', p.description],
+    ['My contribution', p.individualContributions],
+    ['Team attribution', p.teamContributions],
+    ['Data', p.dataset],
+    ['Architecture', p.architecture],
+    ['Method', p.methodology],
+    ['Limitations', p.limitations],
+    ['Next questions', p.futureWork],
+  ];
+  const results = (p.metrics ?? [])
+    .map(
+      (m) =>
+        `<article class="metric"><span class="label">${esc(m.label)}</span><strong>${esc(m.display)}</strong><p>${esc(m.context)}</p></article>`,
+    )
+    .join('');
+  return `<article class="detail"><a class="back" href="/#work">← Selected work</a>${mono(esc(p.categories.join(' / ')))}<h1>${esc(p.title)}</h1><p class="lead">${esc(p.summary)}</p><div class="facts"><div>${mono('ROLE')}${esc(p.individualRole)}</div><div>${mono('STATUS')}${esc(p.status)}</div></div><div class="social">${p.repositoryUrl ? link(p.repositoryUrl, 'GitHub repository ↗', 'primary') : ''}${p.demoUrl ? link(p.demoUrl, 'Visit project ↗', 'line-link') : ''}</div>${sections.map(([title, value]) => block(title, Array.isArray(value) ? list(value) : value ? '<p>' + esc(value) + '</p>' : '')).join('')}${block('Technologies', p.technologies.map((t) => '<span class="tag">' + esc(t) + '</span>').join(''))}${block('Reported results', results)}<a class="next-case" href="${route(next)}">Next case study <strong>${esc(next.title.split(' — ')[0])} ↗</strong></a></article>`;
+}
+export function background(d) {
+  const entries = (rows) =>
+    safeRows(rows)
+      .map((x) => `<article><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p></article>`)
+      .join('');
+  return `<div class="detail cv"><a class="back" href="/#about">← The workshop</a>${mono('PROFESSIONAL BACKGROUND')}<h1>Mateos <em>Sharka.</em></h1><p class="lead">${esc(d.resume.summary)}</p><div class="social"><a class="primary" href="/media/mateos-sharka-portfolio-cv.pdf" download>Download portfolio CV ↓</a>${link('mailto:' + d.contact.email, 'Email Mateos ↗')}</div>${block('Education', entries(d.education))}${block('Experience', entries(d.experience))}${block(
+    'Technical practice',
+    safeRows(d.skills)
+      .map(
+        (s) =>
+          `<article><h3>${esc(s.title)}</h3><p>${esc(s.items.map((x) => x.name).join(' · '))}</p></article>`,
+      )
+      .join(''),
+  )}${block('Ventures', entries(d.entrepreneurship))}${block('Certifications', entries(d.certifications))}${block('Community', entries(d.community))}</div>`;
+}
