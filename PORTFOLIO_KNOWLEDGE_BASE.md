@@ -112,6 +112,10 @@ Team Leader & Winner Group Leader recognition.
 
 Awarded during Startup City 8; an opportunity, not verified employment or a completed internship.
 
+### CIT Tech Trek 2026 — Second Place
+
+CRM project for KrestonAlbania.
+
 ## certifications
 
 ### DevOps Foundations: DevSecOps

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-21",
   "profile": {
     "name": "Mateos Sharka",
     "headline": "AI & Machine Learning Engineer",
@@ -1026,6 +1026,17 @@
       ],
       "projectIds": [],
       "date": null
+    },
+    {
+      "id": "award-cit-tech-trek",
+      "title": "CIT Tech Trek 2026 — Second Place",
+      "summary": "CRM project for KrestonAlbania.",
+      "date": "2026",
+      "publicationApproval": "approved",
+      "verificationStatus": "Confirmed directly by Mateos in the portfolio master brief",
+      "sources": [
+        "mateos-workshop-brief"
+      ]
     }
   ],
   "skills": [
@@ -2383,6 +2394,14 @@
       "url": "https://github.com/Mateos06/ParadigmCart/commit/5a792a247d6175e7a696dc00c452e8d988bf06cc",
       "type": "Verified individual GitHub contribution",
       "reviewedAt": "2026-12-19"
+    },
+    "mateos-workshop-brief": {
+      "title": "Portfolio master brief supplied by Mateos Sharka, December 2026",
+      "url": null
+    },
+    "vroyt-team-post": {
+      "title": "Mateos Sharka's public Sprint2Pilot account, Team OFFSCRIPT",
+      "url": "https://al.linkedin.com/in/mateos-sharka-31143a336"
     }
   },
   "seo": {
@@ -2461,5 +2480,19 @@
       "url": "https://mateossharka.me",
       "image": null
     }
-  }
+  },
+  "collaborations": [
+    {
+      "id": "collab-vroyt",
+      "title": "VROYT",
+      "summary": "Team OFFSCRIPT built a prototype for exploring wildfire risk in Albania using weather, satellite and geospatial data.",
+      "individualRole": "Member of Team OFFSCRIPT",
+      "team": "Mateos Sharka, Blevis Allushi, David Mocka, Klajdi Sulce, Renato Zotaj, Arsen Hamzaj and Vigen Myrtolli.",
+      "recognition": "Team OFFSCRIPT placed first at Sprint2Pilot 2026.",
+      "publicationApproval": "approved",
+      "sources": [
+        "vroyt-team-post"
+      ]
+    }
+  ]
 }

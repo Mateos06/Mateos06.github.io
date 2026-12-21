@@ -9,7 +9,7 @@ Generated from `content/portfolio.json`. All listed public records are approved 
 | education | 3 | Available in JSON |
 | experience | 2 | Available in JSON |
 | entrepreneurship | 2 | Available in JSON |
-| achievements | 9 | Available in JSON |
+| achievements | 10 | Available in JSON |
 | skills | 7 | Available in JSON |
 | certifications | 9 | Available in JSON |
 | community | 5 | Available in JSON |

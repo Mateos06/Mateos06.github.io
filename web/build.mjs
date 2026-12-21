@@ -1,0 +1,46 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {build} from 'esbuild';
+import {page,hero,about,work,lab,archive,contact,route,safeRows,esc} from './layout.mjs';
+import {project,background} from './details.mjs';
+import {exhibits,interiors,assistant,drawerModel,sculptureParts,roomFiles,workshop} from './design.mjs';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../',import.meta.url));process.chdir(root);
+const output='dist', data=JSON.parse(await fs.readFile('content/portfolio.json','utf8'));
+const registry=JSON.parse(await fs.readFile('ASSET_REGISTRY.json','utf8'));
+const pub=new Set(registry.publication.allowlist);
+async function write(filename,value){await fs.mkdir(path.dirname(output+filename),{recursive:true});await fs.writeFile(output+filename,value)}
+async function copy(from,to){await write(to,await fs.readFile(from))}
+const art=[...new Set([...exhibits.flatMap(x=>[x.image,x.mobile,x.desktop]),...interiors,...roomFiles,workshop+'workshop-layout.json',drawerModel,assistant+'thumb-hero.webp','/assets/models/intelligence-engine/thumb-exploded.webp','/assets/models/mechanical-library/library-preview.webp',...sculptureParts])].filter(x=>x.startsWith('/assets/'));
+for(const url of art){if(!pub.has(url.slice(1)))throw Error('Unapproved runtime asset '+url);await copy(url.slice(1),url)}
+for(const f of await fs.readdir('web/media'))await copy('web/media/'+f,'/media/'+f);
+for(const [dir,f,out] of [['@fontsource-variable/dm-sans','dm-sans-latin-wght-normal','dm'],['@fontsource/instrument-serif','instrument-serif-latin-400-italic','instrument']]){
+ await copy('node_modules/'+dir+'/files/'+f+'.woff2','/fonts/'+out+'.woff2');
+ await copy('node_modules/'+dir+'/LICENSE','/licenses/'+out+'.txt')
+}
+await copy('node_modules/three/LICENSE','/licenses/three.txt');
+const draco='node_modules/three/examples/jsm/libs/draco/gltf/';
+for(const f of ['draco_wasm_wrapper.js','draco_decoder.wasm','draco_decoder.js'])await copy(draco+f,'/decoders/'+f);
+await copy('CNAME','/CNAME');await copy('web/site.css','/site.css');await write('/.nojekyll','');
+await build({entryPoints:{app:'web/app.mjs'},outdir:output,format:'esm',bundle:true,minify:true,splitting:true,chunkNames:'js/[name]-[hash]',target:'es2022',legalComments:'eof'});
+const projects=safeRows(data.projects),paths=[];
+async function html(path,title,description,body,schema,home=false){paths.push(path);await write(path+'index.html',page({path,title,description,body,home,data:{'@context':'https://schema.org',...schema}}))}
+await html('/','Mateos Sharka — The Workshop',data.biography.short,[hero(),about(data),work(data),lab(data),archive(data),contact(data)].join(''),{'@type':'Person',name:'Mateos Sharka',url:data.contact.website,sameAs:[data.contact.github,data.contact.linkedin]},true);
+for(const [i,p] of projects.entries())await html(route(p),p.title+' — Mateos Sharka',p.summary,project(p,projects[(i+1)%projects.length]),{'@type':'CreativeWork',name:p.title,description:p.summary,contributor:{'@type':'Person',name:'Mateos Sharka'},url:data.contact.website+route(p)});
+const venture=data.entrepreneurship.find(p=>p.id==='venture-agrosmart'),v=data.collaborations.find(p=>p.id==='collab-vroyt');
+for(const note of [
+ {slug:'agrosmart',title:venture.title,summary:venture.summary,role:'Co-founder & AI Developer',detail:venture.details[0],result:venture.details.at(-1).replace('Supplied recognition: ',''),url:venture.websiteUrl,source:'AgroSmart website',extra:venture.prototypeUrl},
+ {slug:'vroyt',title:v.title,summary:v.summary,role:v.individualRole,detail:v.team,result:v.recognition,url:data.sources[v.sources[0]].url,source:'Team announcement by Mateos'}
+]){
+ const body='<article class="detail"><a class="back" href="/#work">← Selected work</a><div class="label">VENTURES & COLLABORATIONS</div><h1>'+esc(note.title)+'</h1><p class="lead">'+esc(note.summary)+'</p><div class="facts"><div><div class="label">ROLE</div>'+esc(note.role)+'</div><div><div class="label">RECOGNITION</div>'+esc(note.result)+'</div></div><section class="detail-row"><h2>'+(note.slug==='vroyt'?'Team':'Product direction')+'</h2><p>'+esc(note.detail)+'</p></section><div class="social"><a class="line-link" href="'+esc(note.url)+'">'+esc(note.source)+' ↗</a>'+(note.extra?'<a href="'+esc(note.extra)+'">Visit prototype ↗</a>':'')+'</div></article>';
+ await html('/projects/'+note.slug+'/',note.title+' — Mateos Sharka',note.summary,body,{'@type':'CreativeWork',name:note.title,contributor:{'@type':'Person',name:'Mateos Sharka'}});
+}
+await html('/background/','Professional background — Mateos Sharka',data.resume.summary,background(data),{'@type':'ProfilePage',mainEntity:{'@type':'Person',name:'Mateos Sharka'}});
+await html('/research/','Research — Mateos Sharka',data.research[0].summary,lab(data),{'@type':'CollectionPage',name:'Research'});
+await write('/404.html',page({title:'Page not found — The Workshop',description:'Return to the workshop.',path:'/',data:{},body:'<section class="detail"><h1>Page not found.</h1><a href="/" class="primary">Return to the workshop →</a></section>'}));
+await write('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(p=>'<url><loc>'+data.contact.website+p+'</loc></url>').join('')+'</urlset>');
+await write('/robots.txt','User-agent: *\nAllow: /\nSitemap: '+data.contact.website+'/sitemap.xml\n');
+const knowledge=[
+ ['About Mateos','who biography background education training','/background/',data.biography.short],['Contact','email hire reach linkedin github employment collaborate','/#contact',data.contact.email+' · '+data.profile.availability],['Professional CV','resume résumé cv download pdf qualifications','/background/',data.resume.summary],['Selected projects','projects work developed built software portfolio','/#work',projects.map(p=>p.title.split(' — ')[0]).join(', ')+'.'],['Machine learning','machine learning experience skills ai artificial intelligence','/background/',data.biography.medium],['Research','research studies experiments data science','/#research',safeRows(data.research).map(p=>p.title).join(' · ')],['VROYT','vroyt wildfire offscript sprint2pilot','/projects/vroyt/',v.summary+' '+v.recognition],...projects.map(p=>[p.title,p.title+' '+p.categories.join(' ')+' '+p.technologies.join(' '),route(p),p.summary+' Role: '+p.individualRole+'.']),...safeRows(data.entrepreneurship).map(p=>[p.title,p.title+' startup entrepreneurship',p.projectIds?route(projects.find(q=>q.id===p.projectIds[0])):'/projects/agrosmart/',p.summary])];
+await write('/knowledge.json',JSON.stringify(knowledge));
+console.log('Built '+paths.length+' static routes and '+art.length+' audited media/model files.');

@@ -6,3 +6,6 @@ __pycache__/
 
 # Supplied noncommercial model and local derivatives.
 /asset-sources/restricted/
+
+/node_modules/
+/dist/

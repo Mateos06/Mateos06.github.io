@@ -1,0 +1,20 @@
+{
+  "name": "mateos-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node web/build.mjs",
+    "preview": "node web/preview.mjs",
+    "test": "node web/qa.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0",
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource/instrument-serif": "^5.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.0",
+    "playwright-core": "1.66.1"
+  }
+}
