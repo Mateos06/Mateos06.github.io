@@ -11,8 +11,8 @@
     "directory": "assets/",
     "authoringDirectory": "asset-sources/",
     "stagingCommand": "python scripts/stage-public-assets.py <empty-output-directory>",
-    "count": 151,
-    "bytes": 52129396,
+    "count": 154,
+    "bytes": 52909418,
     "allowlist": [
       "assets/environments/workshop/backgrounds/engineering.webp",
       "assets/environments/workshop/backgrounds/entrance.webp",
@@ -164,7 +164,10 @@
       "assets/textures/portfolio/warm-white/metallic.png",
       "assets/textures/portfolio/warm-white/normal.png",
       "assets/textures/portfolio/warm-white/orm.png",
-      "assets/textures/portfolio/warm-white/roughness.png"
+      "assets/textures/portfolio/warm-white/roughness.png",
+      "assets/models/mechanical-helmet/vesper.glb",
+      "assets/models/mechanical-helmet/vesper-mobile.glb",
+      "assets/models/mechanical-helmet/vesper.webp"
     ]
   },
   "families": {
@@ -338,6 +341,16 @@
         "asset-sources/restricted/models/mechanical-helmet/mechanical-helmet-mobile.glb",
         "asset-sources/restricted/models/mechanical-helmet/mechanical-helmet.glb"
       ]
+    },
+    "vesper": {
+      "name": "Vesper optical helmet",
+      "source": "asset-sources/models/vesper/vesper.blend",
+      "runtime": "assets/models/mechanical-helmet/",
+      "publication": "Original workshop model, approved for the portfolio",
+      "animations": [
+        "FACEPLATE_OPEN",
+        "FACEPLATE_CLOSE"
+      ]
     }
   },
   "models": [
@@ -457,7 +470,7 @@
             0,
             -0.9870875477790833,
             0.16018228232860565,
-            7.673720148204666e-08
+            7.673720148204666e-8
           ]
         },
         {
@@ -473,7 +486,7 @@
             0,
             -0.9870875477790833,
             0.16018228232860565,
-            7.673720148204666e-08
+            7.673720148204666e-8
           ]
         },
         {
@@ -489,7 +502,7 @@
             0,
             -0.9870875477790833,
             0.16018228232860565,
-            7.673720148204666e-08
+            7.673720148204666e-8
           ]
         },
         {
@@ -505,7 +518,7 @@
             0,
             -0.9870875477790833,
             0.16018228232860565,
-            7.673720148204666e-08
+            7.673720148204666e-8
           ]
         },
         {
@@ -521,7 +534,7 @@
             0,
             -0.9870875477790833,
             0.16018228232860565,
-            7.673720148204666e-08
+            7.673720148204666e-8
           ]
         },
         {
@@ -1002,7 +1015,7 @@
             0,
             -0.9870875477790833,
             0.16018228232860565,
-            7.673720148204666e-08
+            7.673720148204666e-8
           ]
         },
         {
@@ -1018,7 +1031,7 @@
             0,
             -0.9870875477790833,
             0.16018228232860565,
-            7.673720148204666e-08
+            7.673720148204666e-8
           ]
         },
         {
@@ -1034,7 +1047,7 @@
             0,
             -0.9870875477790833,
             0.16018228232860565,
-            7.673720148204666e-08
+            7.673720148204666e-8
           ]
         },
         {
@@ -1050,7 +1063,7 @@
             0,
             -0.9870875477790833,
             0.16018228232860565,
-            7.673720148204666e-08
+            7.673720148204666e-8
           ]
         },
         {
@@ -1066,7 +1079,7 @@
             0,
             -0.9870875477790833,
             0.16018228232860565,
-            7.673720148204666e-08
+            7.673720148204666e-8
           ]
         },
         {
@@ -4175,7 +4188,7 @@
             0,
             -1,
             0,
-            4.371138828673793e-08
+            4.371138828673793e-8
           ]
         },
         {
@@ -4342,7 +4355,7 @@
             0,
             -1,
             0,
-            4.371138828673793e-08
+            4.371138828673793e-8
           ]
         },
         {
@@ -5317,7 +5330,7 @@
             0,
             -1,
             0,
-            4.371138828673793e-08
+            4.371138828673793e-8
           ]
         },
         {
@@ -5745,7 +5758,7 @@
             0,
             -1,
             0,
-            4.371138828673793e-08
+            4.371138828673793e-8
           ]
         },
         {
@@ -24190,7 +24203,7 @@
       "codec": "h264",
       "pixelWidth": 720,
       "pixelHeight": 720,
-      "fps": 24.0
+      "fps": 24
     },
     {
       "path": "asset-sources/restricted/models/mechanical-helmet/preview-exploded.png",
@@ -24545,7 +24558,7 @@
       "codec": "h264",
       "pixelWidth": 768,
       "pixelHeight": 432,
-      "fps": 24.0
+      "fps": 24
     },
     {
       "path": "assets/environments/workshop/videos/engine-reveal.mp4",
@@ -24556,7 +24569,7 @@
       "codec": "h264",
       "pixelWidth": 768,
       "pixelHeight": 432,
-      "fps": 24.0
+      "fps": 24
     },
     {
       "path": "assets/environments/workshop/videos/engineering-approach.mp4",
@@ -24567,7 +24580,7 @@
       "codec": "h264",
       "pixelWidth": 768,
       "pixelHeight": 432,
-      "fps": 24.0
+      "fps": 24
     },
     {
       "path": "assets/environments/workshop/videos/entrance-reveal.mp4",
@@ -24578,7 +24591,7 @@
       "codec": "h264",
       "pixelWidth": 768,
       "pixelHeight": 432,
-      "fps": 24.0
+      "fps": 24
     },
     {
       "path": "assets/environments/workshop/videos/invention-displays.mp4",
@@ -24589,7 +24602,7 @@
       "codec": "h264",
       "pixelWidth": 768,
       "pixelHeight": 432,
-      "fps": 24.0
+      "fps": 24
     },
     {
       "path": "assets/environments/workshop/videos/workshop-flythrough.mp4",
@@ -24600,7 +24613,7 @@
       "codec": "h264",
       "pixelWidth": 768,
       "pixelHeight": 432,
-      "fps": 24.0
+      "fps": 24
     },
     {
       "path": "assets/environments/workshop/workshop-layout.json",
@@ -24663,7 +24676,7 @@
       "codec": "h264",
       "pixelWidth": 540,
       "pixelHeight": 540,
-      "fps": 15.0
+      "fps": 15
     },
     {
       "path": "assets/models/intelligence-assistant/preview-hero.png",
@@ -24738,7 +24751,7 @@
       "codec": "h264",
       "pixelWidth": 960,
       "pixelHeight": 720,
-      "fps": 24.0
+      "fps": 24
     },
     {
       "path": "assets/models/intelligence-engine/preview-coil-detail.png",
@@ -24975,7 +24988,7 @@
       "codec": "h264",
       "pixelWidth": 680,
       "pixelHeight": 540,
-      "fps": 15.0
+      "fps": 15
     },
     {
       "path": "assets/models/robotic-arm/thumb-assembly.webp",

@@ -14,6 +14,7 @@ import {
   safeRows,
   esc,
 } from './layout.mjs';
+import { journey, indexPage } from './journey-content.mjs';
 import { project, background } from './details.mjs';
 import {
   exhibits,
@@ -44,6 +45,8 @@ const art = [
   ...new Set([
     ...exhibits.flatMap((x) => [x.image, x.mobile, x.desktop]),
     ...interiors,
+    workshop+'backgrounds/entrance.webp', workshop+'backgrounds/invention-gallery.webp',
+    ...['vesper.glb','vesper-mobile.glb','vesper.webp'].map(x=>'/assets/models/mechanical-helmet/'+x),
     ...roomFiles,
     workshop + 'workshop-layout.json',
     drawerModel,
@@ -82,6 +85,10 @@ for (const f of ['draco_wasm_wrapper.js', 'draco_decoder.wasm', 'draco_decoder.j
   await copy(draco + f, '/decoders/' + f);
 await copy('CNAME', '/CNAME');
 await copy('web/site.css', '/site.css');
+await copy('web/journey.css','/journey.css');
+const endpoint=process.env.JARVIS_ENDPOINT?.trim()||'';
+if(endpoint && endpoint!=='/api/jarvis' && !/^https:\/\/[a-z0-9.-]+\/api\/jarvis$/.test(endpoint))throw Error('Invalid public JARVIS_ENDPOINT');
+await write('/jarvis-config.json',JSON.stringify({endpoint}));
 await write('/.nojekyll', '');
 const bundle = await build({
   metafile: true,
@@ -117,7 +124,7 @@ await html(
   '/',
   'Mateos Sharka — The Workshop',
   data.biography.short,
-  [hero(), about(data), practice(), work(data), lab(data), archive(data), contact(data)].join(''),
+  journey(data),
   {
     '@type': 'Person',
     name: 'Mateos Sharka',
@@ -126,6 +133,7 @@ await html(
   },
   true,
 );
+await html('/portfolio/', 'Portfolio index — Mateos Sharka', data.biography.short,indexPage(data),{'@type':'CollectionPage',name:'Portfolio index'});
 for (const [i, p] of projects.entries())
   await html(
     route(p),
@@ -296,7 +304,7 @@ async function verifyOutput(dir) {
       continue;
     }
     if (expected.has(relative)) continue;
-    if (/^js\/(?:chunk|scene)-[A-Z0-9]{8}\.js$/.test(relative)) {
+    if (/^js\/(?:chunk|scene|world)-[A-Z0-9]{8}\.js$/.test(relative)) {
       await fs.unlink(filename);
       continue;
     }

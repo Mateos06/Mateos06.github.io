@@ -289,6 +289,8 @@ Interested in reproducible experiments, intelligent applications, data pipelines
 - [The Tipping Point — NYC Taxi Tip Lab](https://github.com/Mateos06/my-ml-project) — Team D study predicting whether an eligible card-paid taxi trip has a recorded tip of at least 25% of meter fare.
 - [UniAssist](https://github.com/Mateos06/UniAssist-Intelligent-University-Information-Chatbot-and-Search-Engine) — Source-attributed English university-information corpus and Week 1–3 NLP experiments for a proposed information retrieval service.
 - [ParadigmCart](https://github.com/Mateos06/ParadigmCart) — Four independent JavaScript shopping-cart engines with a shared contract for comparing programming paradigms and output consistency.
+- [D.O.O.M. — Data Orchestration & Optimization Machine](https://github.com/Mateos06/D.O.O.M) — A team-built analysis workbench that takes a CSV from a question to a reproducible model comparison and report.
+- [TEI-SNN — Albanian FX Benchmark](https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark) — A reproducible study of whether technical events improve spiking-network forecasts of EUR/ALL and USD/ALL exchange rates.
 
 ## Contact
 

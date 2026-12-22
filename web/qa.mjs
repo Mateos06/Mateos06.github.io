@@ -1,375 +1,70 @@
-import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
-import { chromium } from 'playwright-core';
-const base = process.env.PREVIEW_URL || 'http://127.0.0.1:4173';
-const dir = process.env.QA_OUTPUT || path.join(os.tmpdir(), 'workshop-site-qa');
-await fs.mkdir(dir, { recursive: true });
-const browser = await chromium.launch({
-  channel: 'chrome',
-  headless: true,
-  args: process.platform === 'win32' ? ['--use-angle=d3d11'] : [],
-});
-const issues = [],
-  report = {
-    date: new Date().toISOString(),
-    browser: browser.version(),
-    screens: [],
-    checks: [],
-    faultTests: [],
-  };
-function monitor(page) {
-  page.on('pageerror', (e) => issues.push(e.message));
-  page.on('console', (m) => {
-    if (m.type() === 'error') issues.push(m.text());
-  });
-  page.on('response', (r) => {
-    if (r.status() >= 400) issues.push(r.status() + ' ' + r.url());
-  });
-  page.on('requestfailed', (r) => {
-    if (!r.failure()?.errorText.includes('ABORTED'))
-      issues.push(r.url() + ' ' + r.failure()?.errorText);
-  });
+import os from 'node:os';
+import assert from 'node:assert/strict';
+import {chromium,webkit} from 'playwright-core';
+const base=process.env.PREVIEW_URL||'http://127.0.0.1:4173',out=process.env.QA_OUTPUT||path.join(os.tmpdir(),'workshop-journey-qa');
+await fs.mkdir(out,{recursive:true});
+const report={date:new Date().toISOString(),runs:[],accessibility:[],checks:[]},errors=[];
+const ids=['entrance','about','heart','arm','work','research','jarvis','contact'],positions=[0,.16,.315,.466,.585,.805,.895,1];
+async function audit(p,tag){
+  await p.addScriptTag({path:'node_modules/axe-core/axe.min.js'});
+  const violations=await p.evaluate(async()=> (await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>[v.id,v.nodes.map(x=>x.target)]));
+  report.accessibility.push({tag,violations});
 }
-async function open(ctx, url = '/') {
-  const p = await ctx.newPage();
-  monitor(p);
-  await p.goto(base + url);
-  return p;
+async function move(p,index){
+  await p.evaluate(n=>window.scrollTo({top:Math.ceil((document.documentElement.scrollHeight-innerHeight)*n),behavior:'instant'}),positions[index]);
+  await p.waitForFunction(k=>document.body.dataset.station===String(k),index);
+  await p.waitForFunction(n=>Math.abs(Number(document.querySelector('canvas')?.dataset.progress)-n)<.002,positions[index],{timeout:30000});
 }
-async function live(p, selector) {
-  await p.locator(selector + '.live canvas').waitFor({ timeout: 30000 });
-  await p.waitForTimeout(220);
+async function live(p){await p.waitForFunction(()=>document.body.dataset.world==='live',null,{timeout:45000});}
+async function run(engine,width,height,thorough){
+  const browser=await engine.launch(engine===chromium?{channel:'chrome',args:['--use-angle=d3d11']}:{});
+  try{
+    const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<700});
+    const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+    p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
+    const tag=(engine===chromium?'chrome':'webkit')+'-'+width;
+    const t=Date.now();await p.goto(base,{waitUntil:'domcontentloaded'});await live(p);const readyMs=Date.now()-t;
+    const canvas=await p.locator('#world canvas').elementHandle();
+    const readings=[];
+    for(const i of (thorough?[0,1,2,3,4,5,6,7]:[0,1,4,7])){
+      await move(p,i);if([1,2,3,4,6].includes(i))await p.waitForFunction(i=>document.querySelector('canvas').dataset.assets?.split(',').includes(String(i)),i);
+      const reading=await canvas.evaluate(c=>({...c.dataset}));readings.push({station:ids[i],...reading});
+      assert.equal(await p.locator('.station:not([hidden])').count(),1);
+      if(thorough)await p.screenshot({path:path.join(out,tag+'-'+ids[i]+'.jpg'),quality:78});
+      if(i===1&&thorough){await p.locator('[data-action=visor]').click();assert.equal(await p.locator('[data-action=visor]').getAttribute('aria-pressed'),'true');}
+      if(i===2&&thorough){await p.locator('[data-action=explode]').click();assert.equal(await p.locator('[data-action=explode]').getAttribute('aria-pressed'),'true');}
+      if(i===3&&thorough){await p.locator('[data-action=cycle]').click();assert.match(await p.locator('.scene-message').textContent(),/six-part/);}
+      if(i===4&&thorough){
+        await p.locator('[data-gallery="1"]').click();await p.waitForFunction(()=>document.querySelector('#project-line').textContent==='TEI-SNN');
+        await p.locator('[data-action=project]').click();assert.match(await p.locator('#notes').innerText(),/Independent confirmation/i);await p.locator('.sheet-close').click();
+      }
+      if(i===5&&thorough){await p.locator('[data-action=research]').click();await p.locator('#experiment').selectOption('h20');assert.match(await p.locator('#notes').innerText(),/0.45104/);
+        await p.locator('#experiment').selectOption('white');assert.match(await p.locator('#notes').innerText(),/51.776%/);await p.locator('.sheet-close').click();}
+      if(i===6&&thorough){await p.locator('[data-action=ask]').click();assert.match(await p.locator('#jarvis-status').innerText(),/offline/);await p.locator('.close-guide').click();}
+    }
+    await move(p,1);assert.equal(await canvas.evaluate(c=>c===document.querySelector('#world canvas')),true);
+    const rev=await canvas.evaluate(c=>c.dataset.camera);assert.equal(rev,readings.find(x=>x.station==='about').camera);
+    await p.locator('#station-map').click();await p.locator('.station-directory a[href="#research"]').click();await p.waitForFunction(()=>document.body.dataset.station==='5');
+    await p.locator('.motion-setting').click();assert.equal(await p.locator('body').getAttribute('data-world'),'still');await p.locator('.motion-setting').click();await live(p);
+    const fps=await p.evaluate(async()=>{let n=0;const t=performance.now();await new Promise(done=>{function tick(s){n++;if(s-t<1250)requestAnimationFrame(tick);else done();}requestAnimationFrame(tick);});return +(1000*n/(performance.now()-t)).toFixed(1);});
+    await move(p,0);if(thorough)await audit(p,tag);
+    const resources=await p.evaluate(()=>performance.getEntriesByType('resource').reduce((n,r)=>n+(r.transferSize||0),0));
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    report.runs.push({tag,browser:browser.version(),readyMs,fps,transferBytes:resources,readings});await ctx.close();
+  }finally{await browser.close();}
 }
-async function capture(p, name) {
-  await p.screenshot({ path: path.join(dir, name + '.jpg'), quality: 87 });
-}
-async function metrics(ctx) {
-  await ctx.addInitScript(() => {
-    window.sample = { lcp: 0, cls: 0, input: 0 };
-    for (const [type, read] of [
-      ['largest-contentful-paint', (e) => (window.sample.lcp = e.startTime)],
-      [
-        'layout-shift',
-        (e) => {
-          if (!e.hadRecentInput) window.sample.cls += e.value;
-        },
-      ],
-      [
-        'event',
-        (e) => {
-          if (e.interactionId) window.sample.input = Math.max(window.sample.input, e.duration);
-        },
-      ],
-    ]) {
-      const o = new PerformanceObserver((l) => l.getEntries().forEach(read));
-      o.observe({ type, buffered: true, durationThreshold: 16 });
-    }
-  });
-}
-try {
-  for (const [w, h] of [
-    [1920, 1080],
-    [1440, 900],
-    [1366, 768],
-    [768, 1024],
-    [390, 844],
-    [360, 800],
-  ]) {
-    const ctx = await browser.newContext({
-      viewport: { width: w, height: h },
-      hasTouch: w < 800,
-      deviceScaleFactor: 1,
-      isMobile: w < 660,
-    });
-    await metrics(ctx);
-    const p = await open(ctx);
-    await live(p, '#hero-stage');
-    await p.evaluate(() => document.fonts.ready);
-    await capture(p, 'home-' + w);
-    const initialTransfer = await p.evaluate(() =>
-      performance.getEntriesByType('resource').reduce((n, e) => n + e.transferSize, 0),
-    );
-    const overflow = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-    assert(overflow <= 1, 'Overflow at ' + w);
-    const fps = await p.evaluate(
-      () =>
-        new Promise((done) => {
-          const times = [];
-          let last = performance.now();
-          const step = (t) => {
-            if (t > last) times.push(t - last);
-            last = t;
-            if (times.length < 30) requestAnimationFrame(step);
-            else {
-              times.sort((a, b) => a - b);
-              done({ median: times[15], p95: times[28] });
-            }
-          };
-          requestAnimationFrame(step);
-        }),
-    );
-    if (w < 660) {
-      await p.locator('#menu-button').tap();
-      await p.locator('#menu-list a[href="/#work"]').tap();
-      assert.equal(new URL(p.url()).hash, '#work');
-      await p.evaluate(() => scrollTo(0, 0));
-      await live(p, '#hero-stage');
-      const session = await ctx.newCDPSession(p),
-        b = await p.locator('#hero-stage').boundingBox();
-      const touch = { x: Math.round(b.x + b.width / 2), y: Math.round(b.y + b.height / 2) };
-      await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [touch] });
-      await session.send('Input.dispatchTouchEvent', {
-        type: 'touchMove',
-        touchPoints: [{ ...touch, x: touch.x + 55 }],
-      });
-      await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    }
-    await p.locator('#inspect').click();
-    await p.waitForTimeout(370);
-    await p.locator('#inspect').click();
-    for (const id of [
-      'about',
-      'work',
-      'research',
-      'archive',
-      'contact',
-      'archive',
-      'research',
-      'work',
-      'about',
-      'workshop',
-    ])
-      await p.locator('#' + id).evaluate((e) => e.scrollIntoView());
-    await p.evaluate(() => scrollTo(0, 0));
-    await live(p, '#hero-stage');
-    const sample = await p.evaluate(() => ({
-      ...window.sample,
-      transfer: performance.getEntriesByType('resource').reduce((n, e) => n + e.transferSize, 0),
-      models: performance
-        .getEntriesByType('resource')
-        .filter((e) => e.name.endsWith('.glb'))
-        .map((e) => new URL(e.name).pathname),
-    }));
-    report.screens.push({ w, h, overflow, frameIntervalMs: fps, initialTransfer, ...sample });
-    console.log('Viewport passed', w, h);
-    await ctx.close();
-  }
-  const ctx = await browser.newContext({
-    viewport: { width: 1440, height: 900 },
-    recordVideo: { dir, size: { width: 960, height: 600 } },
-  });
-  const p = await open(ctx);
-  await live(p, '#hero-stage');
-  const video = p.video();
-  await p.locator('#inspect').click();
-  await p.waitForTimeout(650);
-  await capture(p, 'engine-exploded');
-  await p.locator('#inspect').click();
-  for (const name of ['Robotic manipulator', 'Invention display', 'Intelligence engine']) {
-    await p.locator('#next').click();
-    await live(p, '#hero-stage');
-    assert.equal(await p.locator('#exhibit-name').innerText(), name);
-    if (name === 'Invention display') {
-      assert(await p.locator('#exhibit-case').isVisible());
-      assert(await p.evaluate(() => performance.getEntriesByType('resource').some(
-        (entry) => entry.name.endsWith('/media/paradigmcart-engine.webp'),
-      )));
-      await capture(p, 'project-display');
-      const project = await ctx.newPage();
-      await project.goto(base + await p.locator('#exhibit-case').getAttribute('href'));
-      const image = project.locator('.project-capture img');
-      await image.scrollIntoViewIfNeeded();
-      assert.equal(await image.evaluate(async (img) => { await img.decode(); return img.naturalWidth; }), 1280);
-      await capture(project, 'project-capture');
-      await project.close();
-    }
-  }
-  await p.locator('#previous').click();
-  await live(p, '#hero-stage');
-  await p.locator('#hero-stage').focus();
-  await p.keyboard.press('ArrowLeft');
-  const box = await p.locator('#hero-stage canvas').boundingBox();
-  await p.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5);
-  await p.mouse.down();
-  await p.mouse.move(box.x + box.width * 0.65, box.y + box.height * 0.45, { steps: 8 });
-  await p.mouse.up();
-  await p.locator('#about').evaluate((e) => e.scrollIntoView());
-  await capture(p, 'workshop');
-  await p.locator('#tour').click();
-  await live(p, '#room-stage');
-  for (const name of ['Engineering', 'Research', 'Overview']) {
-    await p.getByRole('button', { name, exact: true }).click();
-    await live(p, '#room-stage');
-  }
-  await capture(p, 'room-live');
-  await p.locator('#tour').click();
-  await p.locator('[data-part="1"] summary').click();
-  assert((await p.locator('[data-part="1"]').getAttribute('open')) !== null);
-  await p.locator('.practice').evaluate((e) => e.scrollIntoView());
-  await capture(p, 'practice');
-  await p.locator('#work').evaluate((e) => e.scrollIntoView());
-  await capture(p, 'work');
-  await p.locator('.feature').click();
-  assert(p.url().includes('/projects/white-lies/'));
-  await p.reload();
-  assert((await p.locator('h1').innerText()).includes('White Lies'));
-  await p.goBack();
-  await p.locator('#research').evaluate((e) => e.scrollIntoView());
-  await p.locator('.plot summary').click();
-  await p.locator('#research').evaluate((e) => e.scrollIntoView());
-  await capture(p, 'research');
-  await p.locator('.archive-list summary').first().click();
-  assert(await p.locator('.archive-list details[open]').count());
-  await p.locator('#contact').evaluate((e) => e.scrollIntoView());
-  await live(p, '#contact-stage');
-  await capture(p, 'contact');
-  await p.getByRole('button', { name: 'Ask Lumen — open portfolio guide' }).click();
-  await live(p, '#guide-stage');
-  for (const [q, answer] of [
-    ['Who is Mateos Sharka?', 'About Mateos'],
-    ['Projects', 'Selected projects'],
-    ['machine learning', 'Machine learning'],
-    ['What research has he conducted?', 'Research'],
-    ['AgroSmart', 'AgroSmart Albania'],
-    ['VROYT', 'VROYT'],
-    ['How can I contact him?', 'Contact'],
-    ['Where can I download his CV?', 'Professional CV'],
-  ]) {
-    await p.locator('#question').fill(q);
-    await p.locator('#question').press('Enter');
-    await p.waitForFunction(
-      (expected) => document.querySelector('#answer a')?.textContent === expected + ' ↗',
-      answer,
-      { timeout: 4000 },
-    );
-  }
-  await capture(p, 'guide');
-  await p.locator('#question').fill('xyzzxy');
-  await p.locator('#question').press('Enter');
-  await p.waitForFunction(() => document.querySelector('#answer').textContent.includes('couldn’t'));
-  for (const b of await p.locator('.prompts button').all()) await b.click();
-  await p.keyboard.press('Escape');
-  assert(!(await p.locator('dialog').isVisible()));
-  await p.locator('.motion-setting').click();
-  await p.evaluate(() => scrollTo(0, 0));
-  assert(await p.locator('html[data-still]').count());
-  await p.reload();
-  assert(await p.locator('html[data-still]').count());
-  await p.locator('.motion-setting').click();
-  await p.goto(base + '/background/');
-  const dl = p.waitForEvent('download');
-  await p.getByText('Download portfolio CV').click();
-  assert((await dl).suggestedFilename().endsWith('.pdf'));
-  assert(
-    (await p.request.get(base + '/media/mateos-sharka-portfolio-cv.pdf')).headers()[
-      'content-type'
-    ] === 'application/pdf',
-  );
-  await p.goto(base);
-  await p.keyboard.press('Tab');
-  assert.equal(await p.locator(':focus').innerText(), 'Skip to content');
-  await p.keyboard.press('Enter');
-  assert.equal(await p.locator(':focus').getAttribute('id'), 'main');
-  const paths = [
-    ...(await (await p.request.get(base + '/sitemap.xml')).text()).matchAll(
-      /<loc>https:\/\/mateossharka.me([^<]*)<\/loc>/g,
-    ),
-  ].map((m) => m[1]);
-  for (const url of paths) {
-    const response = await p.request.get(base + url);
-    assert.equal(response.status(), 200);
-    const markup = await response.text();
-    assert(markup.includes('<h1') || url === '/research/');
-    for (const m of markup.matchAll(/(?:href|src)="(\/[^"#?]+)(?:#[^"]*)?"/g)) {
-      const rel = m[1].replaceAll('&amp;', '&');
-      if (rel.endsWith('/')) assert(paths.includes(rel), rel);
-      else await fs.access('dist' + rel);
-    }
-  }
-  report.checks.push(
-    'All ' + paths.length + ' static routes and same-origin link targets',
-    'Three exhibits, selection controls and pointer drag',
-    'Forward and reverse scroll, room presets, research interval, awards, contact sculpture',
-    'All guide prompts, eight grounded questions, error, escape and focus return',
-    'Direct case study, refresh, back, skip link and CV download',
-  );
-  await p.close();
-  await ctx.close();
-  await video.saveAs(path.join(dir, 'walkthrough.webm'));
-  await video.delete();
-  for (const variant of ['reduced', 'no-webgl', 'missing-glb', 'slow-network', 'no-javascript']) {
-    const c = await browser.newContext({
-      viewport: { width: 390, height: 844 },
-      reducedMotion: variant === 'reduced' ? 'reduce' : 'no-preference',
-      javaScriptEnabled: variant !== 'no-javascript',
-    });
-    await metrics(c);
-    if (variant === 'no-webgl')
-      await c.addInitScript(() => {
-        const original = HTMLCanvasElement.prototype.getContext;
-        HTMLCanvasElement.prototype.getContext = function (type, ...args) {
-          return type.startsWith('webgl') ? null : original.call(this, type, ...args);
-        };
-      });
-    if (variant === 'missing-glb')
-      await c.route('**/*.glb', (route) => route.fulfill({ status: 404, body: '' }));
-    const pg = await c.newPage();
-    if (variant === 'slow-network') {
-      const session = await c.newCDPSession(pg);
-      await session.send('Network.enable');
-      await session.send('Network.emulateNetworkConditions', {
-        offline: false,
-        latency: 120,
-        downloadThroughput: 180000,
-        uploadThroughput: 70000,
-      });
-    }
-    await pg.goto(base, { waitUntil: 'domcontentloaded' });
-    assert(await pg.locator('h1').isVisible());
-    await pg.locator('#hero-stage img').evaluate((i) => i.decode());
-    if (['no-webgl', 'missing-glb'].includes(variant))
-      await pg.waitForFunction(() =>
-        document.querySelector('#interaction-note').textContent.startsWith('Studio render'),
-      );
-    if (variant === 'reduced') assert.equal(await pg.locator('canvas').count(), 0);
-    if (variant === 'slow-network') {
-      await live(pg, '#hero-stage');
-      report.throttled = await pg.evaluate(() => window.sample);
-    }
-    report.faultTests.push(variant);
-    console.log('Fallback passed', variant);
-    await c.close();
-  }
-  const a11y = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    reducedMotion: 'reduce',
-  });
-  report.accessibility = [];
-  for (const [url, modal] of [
-    ['/', false],
-    ['/', true],
-    ['/projects/white-lies/', false],
-    ['/research/', false],
-    ['/background/', false],
-  ]) {
-    const pg = await open(a11y, url);
-    if (modal) await pg.locator('.guide-launch').click();
-    await pg.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' });
-    const results = await pg.evaluate(() =>
-      axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }),
-    );
-    const violations = results.violations.map((v) => v.id);
-    report.accessibility.push({ url, modal, violations });
-    assert.deepEqual(violations, [], url);
-    await pg.close();
-  }
-  await a11y.close();
-  assert.deepEqual([...new Set(issues)], []);
-  report.issues = issues;
-  await fs.writeFile(path.join(dir, 'results.json'), JSON.stringify(report, null, 2));
-  console.log('QA passed. Evidence at ' + dir);
-} finally {
-  await browser.close();
-}
+try{
+  await run(chromium,1440,900,true);await run(chromium,390,844,true);
+  if(!process.env.QA_QUICK){await run(chromium,820,1180,false);await run(webkit,390,844,false);}
+  const b=await chromium.launch({channel:'chrome'});try{
+    const ctx=await b.newContext({reducedMotion:'reduce'}),p=await ctx.newPage();
+    await p.goto(base+'/#heart');await p.waitForSelector('body[data-world=still]');
+    await p.locator('.motion-setting').click();await live(p);await ctx.close();report.checks.push('System reduced-motion default with explicit opt-in');
+    const blocked=await b.newContext();await blocked.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type.includes('webgl')?null:get.call(this,type,...args);};});
+    const q=await blocked.newPage();await q.goto(base+'/#work');await q.waitForSelector('body[data-world=unavailable]');await q.locator('[data-action=project]').click();assert.match(await q.locator('#notes').innerText(),/AgroSmart/);report.checks.push('WebGL unavailable with working records');
+    const dirs=['/portfolio/','/background/','/research/','/projects/doom/','/projects/tei-snn/','/projects/vroyt/'];for(const d of dirs)assert.equal((await q.goto(base+d)).status(),200);await blocked.close();
+  }finally{await b.close();}
+  assert.deepEqual(errors,[]);assert.ok(report.accessibility.every(a=>!a.violations.length),'Accessibility findings');
+}finally{report.errors=errors;await fs.writeFile(path.join(out,'journey-qa.json'),JSON.stringify(report,null,2));console.log(out);}

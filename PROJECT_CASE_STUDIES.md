@@ -424,3 +424,95 @@ Implementation contributor
 
 **Evidence:** [paradigmcart-readme](https://github.com/Mateos06/ParadigmCart/blob/main/README.md), [paradigmcart-contribution](https://github.com/Mateos06/ParadigmCart/commit/5a792a247d6175e7a696dc00c452e8d988bf06cc)
 
+## D.O.O.M. — Data Orchestration & Optimization Machine
+
+**ID:** `doom` · **Categories:** Machine Learning, Software Engineering · **Status:** In development
+
+A team-built analysis workbench that takes a CSV from a question to a reproducible model comparison and report.
+
+### Problem and objective
+
+How can an analyst check whether a fitted model beats a simple baseline on uploaded tabular data?
+
+### Approach and implementation
+
+Model Arena compares candidates on the same training folds and evaluates the selected configuration on a reserved holdout.
+
+### Mateos’s role
+
+Model intelligence developer in a three-person Holberton School Albania team
+
+### Individual contributions
+
+- Built supervised and clustering experiments, baseline comparisons, model charts, Model Arena and Cluster Explorer.
+
+### Team contributions
+
+- Reina Qose built data ingestion, profiling and preprocessing. Blevis Allushi built the orchestration, assistant and reporting systems. All three agreed the shared contracts.
+
+### Technical architecture
+
+- Shared contracts connect the data, model and orchestration engines to the Streamlit interface.
+
+### Methodology and evaluation
+
+- Five-fold model selection within the training split. The selected candidate and dummy baseline are then scored on the same holdout.
+
+### Limitations
+
+- The README lists edge-case testing and release work as open. Duplicate rows affect the interpretation of raw White Wine results.
+
+### Project-level results
+
+- **Wine holdout macro F1: 0.971** — Logistic regression. The most-frequent baseline scored 0.187 on this split.
+
+**Technologies:** Python, scikit-learn, Streamlit, pandas
+
+[Repository](https://github.com/Mateos06/D.O.O.M)
+
+**Evidence:** [doom-readme](https://github.com/Mateos06/D.O.O.M/blob/ab3aab8ffff23875f83da0c714a42f35d679f2b8/README.md), [doom-bench](https://github.com/Mateos06/D.O.O.M/blob/ab3aab8ffff23875f83da0c714a42f35d679f2b8/docs/benchmarks.md)
+
+## TEI-SNN — Albanian FX Benchmark
+
+**ID:** `tei-snn` · **Categories:** Research, Machine Learning · **Status:** Historical evaluation complete. Prospective collection underway.
+
+A reproducible study of whether technical events improve spiking-network forecasts of EUR/ALL and USD/ALL exchange rates.
+
+### Problem and objective
+
+Does an event-based spiking forecaster add predictive information under matched historical conditions?
+
+### Approach and implementation
+
+Compare binary and hybrid leaky integrate-and-fire networks with statistical and same-input recurrent controls.
+
+### Mateos’s role
+
+Maintainer of the public Mateos06 research repository
+
+### Individual contributions
+
+- Published the project’s experiment code, reproducibility instructions and decision records through the portfolio GitHub account.
+
+### Technical architecture
+
+- Causal features feed event encoders, forecasting windows and matched model families. Fold manifests and forecasts are archived.
+
+### Methodology and evaluation
+
+- Compare forecast errors over one, five and twenty recorded observations. Separate historical development from the locked prospective evaluation.
+
+### Limitations
+
+- Rankings vary with fold, seed and horizon. Drift won against both spiking models on the reported partial 2026 H5 and H20 comparisons. Independent confirmation remained unscored in v0.4.
+
+### Project-level results
+
+- **Pooled historical EUR H5 MAE: 0.18772 ALL** — Binary LIF. The AR(2) comparator measured 0.19481 ALL on the development folds.
+
+**Technologies:** Python, PyTorch, NumPy
+
+[Repository](https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark)
+
+**Evidence:** [tei-report](https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark/blob/0fd5ea347ee0b0cbe02a816649eff945ae6b2033/reports/v04/research_report.md), [tei-decision](https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark/blob/0fd5ea347ee0b0cbe02a816649eff945ae6b2033/reports/v04/decision_memo.md)
+

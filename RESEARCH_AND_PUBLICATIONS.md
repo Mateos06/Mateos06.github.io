@@ -68,6 +68,22 @@ Baseline comparison with recall, precision, uncertainty and explicit clinical li
 
 [Research source](https://github.com/Mateos06/OncoLogic)
 
+## TEI-SNN — Albanian FX Benchmark
+
+A reproducible study of whether technical events improve spiking-network forecasts of EUR/ALL and USD/ALL exchange rates.
+
+**Type:** Time-series forecasting study
+
+**Publication status:** Public research report
+
+**Research questions:**
+
+- Does an event-based spiking forecaster add predictive information under matched historical conditions?
+
+**Contribution:** Maintainer of the public Mateos06 research repository. See [TEI-SNN — Albanian FX Benchmark](PROJECT_CASE_STUDIES.md) for individual scope, methods, results and limitations.
+
+[Research source](https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark/blob/0fd5ea347ee0b0cbe02a816649eff945ae6b2033/reports/v04/research_report.md)
+
 ## Publication policy
 
 No peer-reviewed paper is represented as verified in this collection. A public research website, repository report or dataset is a distinct output from a journal or conference article. Add a ScholarlyArticle only after official title, author list, DOI, publisher and publication status are verified.

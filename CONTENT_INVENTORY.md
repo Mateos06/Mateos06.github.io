@@ -4,8 +4,8 @@ Generated from `content/portfolio.json`. All listed public records are approved 
 
 | Collection | Records | Integration |
 | --- | ---: | --- |
-| projects | 9 | Available in JSON |
-| research | 4 | Available in JSON |
+| projects | 11 | Available in JSON |
+| research | 5 | Available in JSON |
 | education | 3 | Available in JSON |
 | experience | 2 | Available in JSON |
 | entrepreneurship | 2 | Available in JSON |
@@ -29,6 +29,8 @@ Generated from `content/portfolio.json`. All listed public records are approved 
 - `tipping-point` — Machine Learning, Data Science, Research; Repository contributor — research communication and reproducibility artifacts
 - `uniassist` — Natural Language Processing, Academic Project; Repository implementation contributor
 - `paradigmcart` — Software Engineering, Programming Paradigms; Implementation contributor
+- `doom` — Machine Learning, Software Engineering; Model intelligence developer in a three-person Holberton School Albania team
+- `tei-snn` — Research, Machine Learning; Maintainer of the public Mateos06 research repository
 
 ## Maintenance
 

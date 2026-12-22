@@ -1,396 +1,112 @@
-import { exhibits, interiors } from './design.mjs';
-const $ = (q) => document.querySelector(q);
-const menu = $('#menu-button'),
-  list = $('#menu-list'),
-  guide = $('#guide'),
-  launch = $('.guide-launch'),
-  question = $('#question'),
-  answer = $('#answer');
-function closeMenu() {
-  menu.setAttribute('aria-expanded', 'false');
-  list.hidden = true;
+import { mountJarvis } from './jarvis.mjs';
+const $=s=>document.querySelector(s);
+const menu=$('#menu-button'),list=$('#menu-list');
+if(menu){
+  const close=()=>{menu.setAttribute('aria-expanded','false');list.hidden=true;};
+  menu.onclick=()=>{const open=list.hidden;list.hidden=!open;menu.setAttribute('aria-expanded',String(open));};
+  list.addEventListener('click',close);document.addEventListener('click',e=>{if(!e.target.closest('header'))close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){close();menu.focus();}});
 }
-menu.onclick = () => {
-  const open = list.hidden;
-  menu.setAttribute('aria-expanded', String(open));
-  list.hidden = !open;
-};
-list.addEventListener('click', closeMenu);
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('header')) closeMenu();
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !list.hidden) {
-    closeMenu();
-    menu.focus();
+const chat=mountJarvis(state=>window.dispatchEvent(new CustomEvent('jarvis-state',{detail:state})));
+if($('#journey')){
+  const ids=['entrance','about','heart','arm','work','research','jarvis','contact'],start=[0,.1,.25,.40,.55,.75,.85,.95],
+    landing=[0,.16,.316,.466,.562,.805,.892,1],names=['Entrance','Identity','Purpose','Capabilities','Projects','Research','JARVIS','Contact'],
+    slugs=['agrosmart','doom','tei-snn','white-lies','vroyt','graft','energyshield','kantora'],
+    panels=ids.map(id=>document.getElementById(id)),links=[...document.querySelectorAll('.route-controls nav a')],
+    titles=JSON.parse($('#project-list').textContent),notes=$('#notes'),post=$('.world-poster'),pin=$('#spatial-pin'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let manual=null,world,loading,epoch=0,last=-1,selection=-1,progress=0,st=0,sel=0,queued=false,mode='loading',sourceFocus,assistantState='DORMANT',lost=false,visor=false,exploded=false,chart='h5';
+  try{const v=localStorage.getItem('workshop-still');if(v==='true'||v==='false')manual=v==='true';}catch{}
+  const still=()=>manual??motion.matches;
+  document.body.classList.add('journey-ready');
+  function distance(){return Math.max(1,document.documentElement.scrollHeight-innerHeight);}
+  function jump(amount,smooth=false){window.scrollTo({top:Math.ceil(amount*distance()),behavior:smooth&&!still()?'smooth':'instant'});}
+  function navigate(id,smooth=true){const k=ids.indexOf(id);if(k<0)return;
+    if(location.hash!=='#'+id)history.pushState(null,'','#'+id);jump(landing[k],smooth);}
+  function report(text){$('.scene-message').textContent=text;}
+  function fallback(message){mode='unavailable';lost=true;document.body.dataset.world=mode;
+    report(message+' Stills and all station records are available.');$('.motion-setting').textContent='Retry 3D';pin.hidden=true;}
+  async function startWorld(){
+    if(loading||world&&!lost||still())return;
+    const token=++epoch;mode='loading';lost=false;document.body.dataset.world=mode;
+    loading=(async()=>{
+      try{
+        const {createWorld}=await import('./world.mjs');if(token!==epoch||still())return;
+        const ready=await createWorld($('#world'),{
+          error:fallback,
+          pin(x,y,v){pin.hidden=!v||still()||mode!=='live'||x<.07||x>.93||y<.16||y>.73;pin.style.left=x*100+'%';pin.style.top=y*100+'%';},
+          inspect(k,i){if(k===4&&Number.isInteger(i)){jump(.55+(i+.5)*.025);sel=i;openSheet('project-'+slugs[i]);}else inspect(k);}
+        },{progress,station:st,selected:sel,still:still()});
+        if(token!==epoch){ready.dispose();return;}
+        world=ready;world.progress(progress,st,sel);world.setJarvis(assistantState);
+        if(still()){world.pause(true);return;}
+        if(!lost){mode='live';document.body.dataset.world=mode;report('');}
+      }catch{if(token===epoch)fallback('Live 3D could not start on this device.');}
+      finally {if(token===epoch)loading=null;}
+    })();
   }
-});
-const hero = $('#hero-stage'),
-  sculpture = $('#contact-stage'),
-  guideStage = $('#guide-stage');
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let studio,
-  pending,
-  epoch = 0,
-  index = 0,
-  target = '',
-  guideState = 'DORMANT',
-  records,
-  replyId = 0,
-  thinkingTimer,
-  enterTime = 0;
-const room = $('#room-stage');
-let tour = false,
-  roomIndex = 0,
-  exploded = false;
-const seen = new Set();
-const constrained = navigator.connection?.saveData;
-let still = false;
-try {
-  still = localStorage.getItem('workshop-still') === 'true';
-} catch {}
-const allowGL = () => !still && !motion.matches && !constrained;
-const stillButton = $('.motion-setting');
-function syncStill() {
-  document.documentElement.toggleAttribute('data-still', still || motion.matches);
-  stillButton.setAttribute('aria-pressed', String(still || motion.matches));
-  stillButton.disabled = motion.matches;
-  if ($('#tour')) $('#tour').hidden = !allowGL();
-}
-syncStill();
-stillButton.onclick = () => {
-  still = !still;
-  try {
-    localStorage.setItem('workshop-still', String(still));
-  } catch {}
-  syncStill();
-  target = '';
-  choose();
-};
-motion.addEventListener('change', syncStill);
-function getStudio() {
-  return (pending ??= import('./scene.mjs')
-    .then((m) => (studio = m.createStudio()))
-    .catch(() => null));
-}
-function status(note) {
-  if ($('#interaction-note')) $('#interaction-note').textContent = note;
-}
-async function choose() {
-  const kind = guide.open
-    ? 'guide'
-    : tour && seen.has(room)
-      ? 'room'
-      : seen.has(hero)
-        ? 'hero'
-        : seen.has(sculpture)
-          ? 'contact'
-          : '';
-  const key =
-    kind +
-    (kind === 'hero' ? index : kind === 'room' ? roomIndex : '') +
-    (allowGL() ? '' : 'still');
-  if (key === target) return;
-  target = key;
-  const token = ++epoch;
-  if (!kind || !allowGL()) {
-    await studio?.show(null);
-    if (!allowGL()) status('Studio render · use arrows to explore');
-    return;
+  function setting(){
+    const off=still(),b=$('.motion-setting');b.setAttribute('aria-pressed',String(off));
+    b.textContent=off?'Enable 3D':lost?'Retry 3D':'Still mode';
+    document.documentElement.toggleAttribute('data-still',off);
+    if(off){document.body.dataset.world='still';pin.hidden=true;world?.pause(true);report('Still mode');}
+    else if(world&&!lost){mode='live';document.body.dataset.world=mode;world.pause(false);report('');}
+    else startWorld();
   }
-  if(kind==='hero'&&!pending){await hero.querySelector('img').decode().catch(()=>{});await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));if(token!==epoch)return;}
-  const runtime = await getStudio();
-  if (token !== epoch) return;
-  if (!runtime) {
-    status('Studio render · use arrows to explore');
-    return;
-  }
-  const node =
-    kind === 'guide' ? guideStage : kind === 'contact' ? sculpture : kind === 'room' ? room : hero;
-  if (kind === 'hero') status('Loading interactive exhibit…');
-  await runtime.show(node, kind, kind === 'room' ? roomIndex : index);
-  if (token !== epoch) return;
-  if (kind === 'guide') runtime.state(guideState);
-  if (kind === 'hero') runtime.inspect(exploded);
-  if (kind === 'hero')
-    status(
-      node.classList.contains('live')
-        ? 'Drag to rotate · Scroll to inspect'
-        : 'Studio render · use arrows to explore',
-    );
-}
-const observer = new IntersectionObserver(
-  (entries) => {
-    for (const e of entries) {
-      if (e.isIntersecting) seen.add(e.target);
-      else seen.delete(e.target);
-    }
-    choose();
-  },
-  { threshold: 0.02 },
-);
-for (const node of [hero, sculpture, room].filter(Boolean)) observer.observe(node);
-motion.addEventListener('change', () => {
-  target = '';
-  choose();
-});
-if (hero) {
-  hero.tabIndex = 0;
-  hero.setAttribute('role', 'group');
-  hero.setAttribute('aria-label', 'Engine exhibit. Use left and right arrow keys to rotate.');
-  hero.addEventListener('keydown', (e) => {
-    if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
-      e.preventDefault();
-      studio?.turn(e.key === 'ArrowLeft' ? -0.3 : 0.3);
-    }
-  });
-  hero.addEventListener('studio-failed', () => status('Studio render · use arrows to explore'));
-  function switchExhibit(direction) {
-    index = (index + direction + exhibits.length) % exhibits.length;
-    const entry = exhibits[index];
-    exploded = false;
-    studio?.inspect(false);
-    $('#inspect').setAttribute('aria-pressed', 'false');
-    $('#inspect').innerHTML = 'Exploded view <span>＋</span>';
-    $('#inspect').hidden = index !== 0;
-    hero.classList.remove('exploded');
-    hero.dataset.exhibit = String(index);
-    hero.querySelector('img').srcset = index===0?'/media/aurel-small.webp 520w, /media/aurel.webp 1080w':'';
-    hero.querySelector('img').src = entry.image;
-    hero.querySelector('img').alt = entry.name + ' studio render';
-    hero.setAttribute('aria-label', entry.name + '. Use left and right arrow keys to rotate.');
-    $('#exhibit-name').textContent = entry.name;
-    $('#exhibit-case').hidden = index !== 2;
-    $('#exhibit-index').textContent = '0' + (index + 1) + ' / 03';
-    $('#figure-code').textContent = entry.code;
-    choose();
-  }
-  $('#previous').onclick = () => switchExhibit(-1);
-  $('#next').onclick = () => switchExhibit(1);
-  const inspect = $('#inspect'),
-    tourBtn = $('#tour');
-  inspect.onclick = () => {
-    exploded = !exploded;
-    inspect.setAttribute('aria-pressed', String(exploded));
-    inspect.innerHTML = exploded
-      ? 'Assembled view <span>−</span>'
-      : 'Exploded view <span>＋</span>';
-    studio?.inspect(exploded);
-    hero.querySelector('img').srcset = exploded?'':'/media/aurel-small.webp 520w, /media/aurel.webp 1080w';
-    hero.querySelector('img').src = exploded
-      ? '/assets/models/intelligence-engine/thumb-exploded.webp'
-      : exhibits[index].image;
-    hero.classList.toggle('exploded', exploded);
+  $('.motion-setting').onclick=()=>{
+    if(lost&&!still()){++epoch;loading=null;world?.dispose();world=null;lost=false;manual=false;}
+    else manual=!still();
+    try{localStorage.setItem('workshop-still',String(manual));}catch{}
+    setting();
   };
-  function tourAvailability() {
-    tourBtn.hidden = !allowGL();
-  }
-  tourAvailability();
-  motion.addEventListener('change', tourAvailability);
-  tourBtn.onclick = () => {
-    tour = !tour;
-    tourBtn.textContent = tour ? 'Exit 3D workshop ×' : 'Enter 3D workshop ↗';
-    tourBtn.setAttribute('aria-pressed', String(tour));
-    choose();
-  };
-  $('#room-stage').addEventListener('studio-failed', () => {
-    tour = false;
-    tourBtn.setAttribute('aria-pressed', 'false');
-    tourBtn.textContent = 'Retry 3D workshop ↗';
-    choose();
-  });
-  const viewButtons = [...document.querySelectorAll('.room-views button')],
-    roomPoster = $('.about-image img');
-  viewButtons.forEach(
-    (button, i) =>
-      (button.onclick = () => {
-        roomIndex = i;
-        roomPoster.src = interiors[i];
-        if (tour) choose();
-        roomPoster.alt = button.textContent + ' view of the workshop';
-        viewButtons.forEach((b, n) => b.setAttribute('aria-pressed', String(i === n)));
-      }),
-  );
-  let scrollFrame = 0;
-  const about = $('#about');
-  function scroll() {
-    scrollFrame = 0;
-    if (!allowGL()) return;
-    const rect = about.getBoundingClientRect();
-    if (rect.top < innerHeight && rect.bottom > 0)
-      about.style.setProperty(
-        '--parallax',
-        (((innerHeight / 2 - rect.top - rect.height / 2) / innerHeight) * 4).toFixed(2) + '%',
-      );
-  }
-  addEventListener(
-    'scroll',
-    () => {
-      if (!scrollFrame) scrollFrame = requestAnimationFrame(scroll);
-    },
-    { passive: true },
-  );
-  if (matchMedia('(pointer:fine)').matches) {
-    const feature = $('.feature');
-    feature.onpointermove = (e) => {
-      if (!allowGL()) return;
-      const r = feature.getBoundingClientRect();
-      feature.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 12 - 6 + 'px');
-      feature.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 10 - 5 + 'px');
-    };
-    feature.onpointerleave = () => {
-      feature.style.removeProperty('--mx');
-      feature.style.removeProperty('--my');
-    };
-    const magnet = $('.actions .primary');
-    magnet.onpointermove = (e) => {
-      if (!allowGL()) return;
-      const r = magnet.getBoundingClientRect();
-      magnet.style.transform =
-        'translate(' +
-        (((e.clientX - r.left) / r.width) * 5 - 2.5) +
-        'px,' +
-        (((e.clientY - r.top) / r.height) * 4 - 2) +
-        'px)';
-    };
-    magnet.onpointerleave = () => magnet.style.removeProperty('transform');
-  }
-}
-const setState = (name) => {
-  guideState = name;
-  if (guide.open) studio?.state(name);
-};
-function lookup() {
-  return (records ??= fetch('/knowledge.json')
-    .then((r) => {
-      if (!r.ok) throw Error();
-      return r.json();
-    })
-    .catch((e) => {
-      records = null;
-      throw e;
-    }));
-}
-launch.onclick = () => {
-  guide.showModal();
-  guideState = 'INITIALIZING';
-  enterTime = performance.now();
-  choose();
-  lookup().catch(() => {});
-  question.focus({ preventScroll: true });
-};
-guideStage.addEventListener('studio-ready', () => {
-  if (performance.now() - enterTime > 2500 && guideState === 'INITIALIZING') guideState = 'IDLE';
-});
-$('.close-guide').onclick = () => guide.close();
-guide.addEventListener('close', () => {
-  ++replyId;
-  clearTimeout(thinkingTimer);
-  guideState = 'DORMANT';
-  choose();
-  launch.focus({ preventScroll: true });
-});
-guide.addEventListener('click', (e) => {
-  if (e.target === guide) {
-    const b = guide.getBoundingClientRect();
-    if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)
-      guide.close();
-  }
-});
-question.addEventListener('input', () => {
-  ++replyId;
-  clearTimeout(thinkingTimer);
-  setState(question.value ? 'LISTENING' : 'IDLE');
-});
-const normalize = (t) =>
-  t
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9 ]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-const ignore = new Set(
-  'what who has have he she his does the about tell me can i is for in a an and of mateos sharka how where you to with'.split(
-    ' ',
-  ),
-);
-async function respond(input) {
-  const id = ++replyId;
-  clearTimeout(thinkingTimer);
-  setState('THINKING');
-  try {
-    const entries = await lookup();
-    if (id !== replyId) return;
-    const phrase = normalize(input),
-      words = phrase.split(' ').filter((w) => w && !ignore.has(w));
-    let best = null,
-      score = 0;
-    for (const r of entries) {
-      const title = normalize(r[0]),
-        terms = normalize(r[1]).split(' ');
-      let value = words.reduce(
-        (s, w) => s + (terms.includes(w) ? 2 : 0) + (title.split(' ').includes(w) ? 3 : 0),
-        0,
-      );
-      if (phrase.includes(title)) value += 14;
-      if (r[0] === 'About Mateos' && /who.*mateos|who is he|tell me about mateos/.test(phrase))
-        value += 12;
-      if (r[0] === 'Professional CV' && words.some((w) => ['resume', 'cv'].includes(w)))
-        value += 14;
-      if (value > score) {
-        score = value;
-        best = r;
-      }
+  motion.addEventListener('change',setting);
+  function sync(){
+    queued=false;progress=Math.max(0,Math.min(1,scrollY/distance()));st=Math.max(0,start.findLastIndex(x=>progress+.00001>=x));
+    sel=Math.max(0,Math.min(7,Math.floor((progress-.55+.00001)/.025)));
+    if(last!==st){if(last>=0&&panels[last].contains(document.activeElement))document.querySelector('#main').focus({preventScroll:true});
+      panels.forEach((panel,i)=>{panel.hidden=i!==st;panel.inert=i!==st;links[i].toggleAttribute('data-active',i===st);
+        if(i===st)links[i].setAttribute('aria-current','step');else links[i].removeAttribute('aria-current');});
+      $('#station-count').textContent='0'+(st+1)+' / 08';$('#station-map').setAttribute('aria-label','Station directory, current station '+names[st]);
+      post.style.backgroundImage='url("'+panels[st].dataset.poster+'")';post.classList.toggle('product-poster',[1,2,3,6].includes(st));
+      document.body.dataset.station=String(st);pin.setAttribute('aria-label','Inspect '+names[st]);last=st;
     }
-    answer.replaceChildren();
-    const p = document.createElement('p');
-    p.textContent = best
-      ? best[3]
-      : 'I couldn’t find that in the portfolio records. Try a project name, research, education or contact.';
-    answer.append(p);
-    if (best) {
-      const a = document.createElement('a');
-      a.href = best[2];
-      a.textContent = best[0] + ' ↗';
-      a.onclick = () => guide.close();
-      answer.append(a);
-      setState('SPEAKING');
-      thinkingTimer = setTimeout(() => {
-        if (id === replyId) setState('SUCCESS');
-      }, 900);
-    } else setState('ERROR');
-  } catch {
-    if (id !== replyId) return;
-    answer.textContent =
-      'The portfolio index is unavailable. Use the site navigation or try again.';
-    setState('ERROR');
+    if(st===4&&sel!==selection){$('#project-line').textContent=titles[sel];selection=sel;}
+    $('.journey-progress').style.transform='scaleX('+progress+')';world?.progress(progress,st,sel);
   }
-}
-$('#guide-form').onsubmit = (e) => {
-  e.preventDefault();
-  if (question.value.trim()) respond(question.value.trim());
-};
-for (const b of document.querySelectorAll('.prompts button'))
-  b.onclick = () => {
-    question.value = b.textContent;
-    respond(question.value);
+  const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(sync);}};
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);
+  function hash(){if(location.hash==='#archive'){location.replace('/portfolio/#archive');return;}
+    const k=ids.indexOf(location.hash.slice(1));if(k>=0)jump(landing[k]);sync();}
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!ids.includes(a.hash.slice(1)))return;
+    e.preventDefault();if(notes.open)notes.close();navigate(a.hash.slice(1));});
+  addEventListener('hashchange',hash);addEventListener('pageshow',e=>{if(e.persisted){sync();if(!still())world?.pause(false);}});
+  function openSheet(name){
+    const template=document.getElementById('sheet-'+name);if(!template)return;
+    if(!notes.open)sourceFocus=document.activeElement;
+    $('.sheet-content').replaceChildren(template.content.cloneNode(true));if(!notes.open)notes.showModal();notes.scrollTop=0;
+    if(name==='research'){const select=$('#experiment');select.value=chart;select.onchange=()=>showChart(select.value);showChart(chart);}
+  }
+  function showChart(v){
+    chart=v;world?.experiment(v);const target=$('#experiment-result');
+    const white=v==='white',h20=v==='h20',values=h20?[.46345,.45104,.47510]:[.19481,.18772,.18710];
+    target.innerHTML=white?'<h3>White’s weighted expected score</h3><strong class="chart-value">51.776%</strong><div class="interval-track"><i></i></div><p>95% interval, 51.653–51.899%. A draw counts as half a point. The team sampled 836,070 games from March 2025. Platform, period and time controls limit generalization.</p><a href="/projects/white-lies/">Method, attribution and sources ↗</a>':'<h3>Pooled historical EUR/ALL error</h3><p>Mean absolute error in ALL. Lower values indicate smaller forecast errors.</p>'+values.map((n,i)=>'<div class="chart-row"><span>'+['AR(2)','Binary LIF','Hybrid LIF'][i]+'</span><i style="width:'+n/(h20?.52:.22)*42+'%"></i><b>'+n.toFixed(5)+'</b></div>').join('')+'<p>Development folds only. Rankings vary by period and horizon. The independent prospective test remained unscored in v0.4.</p><a href="/projects/tei-snn/">Experiment design and sources ↗</a>';
+  }
+  function inspect(k){if(k===6){chat.open();return;}const item=({1:'identity',2:'purpose',3:'capabilities',4:'project-'+slugs[sel],5:'research'})[k];if(item)openSheet(item);}
+  $('#station-map').onclick=()=>openSheet('directory');$('.sheet-close').onclick=()=>notes.close();
+  notes.addEventListener('close',()=>{if(sourceFocus?.isConnected&&!sourceFocus.closest('[hidden]'))sourceFocus.focus({preventScroll:true});});
+  pin.onclick=()=>inspect(st);
+  for(const b of document.querySelectorAll('[data-action]'))b.onclick=()=>{
+    const a=b.dataset.action;
+    if(a==='ask')return chat.open();
+    if(a==='project')return openSheet('project-'+slugs[sel]);
+    if(a==='visor'||a==='explode'||a==='cycle'){
+      if(mode!=='live'||still())return openSheet(a==='visor'?'identity':a==='explode'?'purpose':'capabilities');
+      if(a==='cycle'){world.cycle();report('Workcell running its six-part handling sequence.');return;}
+      if(a==='visor'){visor=world.toggleVisor();b.textContent=visor?'Lower visor ↘':'Lift visor ↗';b.setAttribute('aria-pressed',String(visor));}
+      if(a==='explode'){exploded=world.toggleExplosion();b.textContent=exploded?'Assemble rings ↘':'Separate rings ↗';b.setAttribute('aria-pressed',String(exploded));}
+    }else openSheet(a);
   };
-addEventListener('pagehide', (e) => {
-  if (!e.persisted) {
-    observer.disconnect();
-    studio?.dispose();
-  }
-});
-
-document.querySelectorAll('[data-part]').forEach((item) =>
-  item.addEventListener('toggle', () => {
-    if (item.open) {
-      const n = Number(item.dataset.part),
-        pin = $('#part-pin');
-      pin.textContent = '0' + (n + 1);
-      pin.style.left = [50, 60, 72][n] + '%';
-      pin.style.top = [23, 49, 65][n] + '%';
-    }
-  }),
-);
+  for(const b of document.querySelectorAll('[data-gallery]'))b.onclick=()=>jump(.55+(((sel+Number(b.dataset.gallery)+8)%8)+.5)*.025);
+  addEventListener('jarvis-state',e=>{assistantState=e.detail;world?.setJarvis(assistantState);});
+  addEventListener('pagehide',e=>{if(e.persisted){world?.pause(true);return;}++epoch;world?.dispose();});
+  hash();setting();
+}

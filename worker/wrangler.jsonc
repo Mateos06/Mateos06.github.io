@@ -1,0 +1,16 @@
+{
+  "name": "mateos-workshop-jarvis",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "observability": { "enabled": false },
+  "vars": {
+    "LLM_PROVIDER": "openai",
+    "LLM_MODEL": "gpt-4.1-mini",
+    "ALLOWED_ORIGINS": "https://mateossharka.me"
+  },
+  "ratelimits": [
+    {"name": "JARVIS_LIMIT", "namespace_id": "19041", "simple": {"limit": 4, "period": 60}},
+    {"name": "JARVIS_BUDGET", "namespace_id": "19042", "simple": {"limit": 24, "period": 60}}
+  ]
+}
