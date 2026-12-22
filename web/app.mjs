@@ -62,7 +62,7 @@ if($('#journey')){
   function sync(){
     queued=false;progress=Math.max(0,Math.min(1,scrollY/distance()));st=Math.max(0,start.findLastIndex(x=>progress+.00001>=x));
     sel=Math.max(0,Math.min(7,Math.floor((progress-.55+.00001)/.025)));
-    if(last!==st){if(last>=0&&panels[last].contains(document.activeElement))document.querySelector('#main').focus({preventScroll:true});
+    if(last!==st){if(mode==='live')report('');if(last>=0&&panels[last].contains(document.activeElement))document.querySelector('#main').focus({preventScroll:true});
       panels.forEach((panel,i)=>{panel.hidden=i!==st;panel.inert=i!==st;links[i].toggleAttribute('data-active',i===st);
         if(i===st)links[i].setAttribute('aria-current','step');else links[i].removeAttribute('aria-current');});
       $('#station-count').textContent='0'+(st+1)+' / 08';$('#station-map').setAttribute('aria-label','Station directory, current station '+names[st]);

@@ -11,8 +11,8 @@
     "directory": "assets/",
     "authoringDirectory": "asset-sources/",
     "stagingCommand": "python scripts/stage-public-assets.py <empty-output-directory>",
-    "count": 154,
-    "bytes": 52909418,
+    "count": 160,
+    "bytes": 54994562,
     "allowlist": [
       "assets/environments/workshop/backgrounds/engineering.webp",
       "assets/environments/workshop/backgrounds/entrance.webp",
@@ -167,7 +167,13 @@
       "assets/textures/portfolio/warm-white/roughness.png",
       "assets/models/mechanical-helmet/vesper.glb",
       "assets/models/mechanical-helmet/vesper-mobile.glb",
-      "assets/models/mechanical-helmet/vesper.webp"
+      "assets/models/mechanical-helmet/vesper.webp",
+      "assets/environments/workshop/lit/architecture.glb",
+      "assets/environments/workshop/lit/engineering.glb",
+      "assets/environments/workshop/lit/entrance.glb",
+      "assets/environments/workshop/lit/gallery.glb",
+      "assets/environments/workshop/lit/research.glb",
+      "assets/environments/workshop/lit/robotics.glb"
     ]
   },
   "families": {

@@ -19,6 +19,8 @@ jobs:
       - run: npm ci
       - run: python3 scripts/content.py --check
       - run: npm run build
+        env:
+          JARVIS_ENDPOINT: ${{ vars.JARVIS_ENDPOINT }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

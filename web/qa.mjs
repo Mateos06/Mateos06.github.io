@@ -45,7 +45,7 @@ async function run(engine,width,height,thorough){
       if(i===6&&thorough){await p.locator('[data-action=ask]').click();assert.match(await p.locator('#jarvis-status').innerText(),/offline/);await p.locator('.close-guide').click();}
     }
     await move(p,1);assert.equal(await canvas.evaluate(c=>c===document.querySelector('#world canvas')),true);
-    const rev=await canvas.evaluate(c=>c.dataset.camera);assert.equal(rev,readings.find(x=>x.station==='about').camera);
+    const rev=await canvas.evaluate(c=>c.dataset.camera);const first=readings.find(x=>x.station==='about').camera.split(',').map(Number);assert.ok(Math.hypot(...rev.split(',').map((x,i)=>Number(x)-first[i]))<.21,'Reverse rail returns within cursor parallax tolerance');
     await p.locator('#station-map').click();await p.locator('.station-directory a[href="#research"]').click();await p.waitForFunction(()=>document.body.dataset.station==='5');
     await p.locator('.motion-setting').click();assert.equal(await p.locator('body').getAttribute('data-world'),'still');await p.locator('.motion-setting').click();await live(p);
     const fps=await p.evaluate(async()=>{let n=0;const t=performance.now();await new Promise(done=>{function tick(s){n++;if(s-t<1250)requestAnimationFrame(tick);else done();}requestAnimationFrame(tick);});return +(1000*n/(performance.now()-t)).toFixed(1);});

@@ -48,6 +48,7 @@ const art = [
     workshop+'backgrounds/entrance.webp', workshop+'backgrounds/invention-gallery.webp',
     ...['vesper.glb','vesper-mobile.glb','vesper.webp'].map(x=>'/assets/models/mechanical-helmet/'+x),
     ...roomFiles,
+    ...roomFiles.map(url=>url.includes('exterior.glb')?url:url.replace('/modules/','/lit/')),
     workshop + 'workshop-layout.json',
     drawerModel,
     assistant + 'thumb-hero.webp',
@@ -66,6 +67,7 @@ for (const f of [
   'white-lies.webp',
   'paradigmcart-engine.webp',
   'social.jpg',
+  'workshop-horizon.webp',
   'mark.svg',
   'mateos-sharka-portfolio-cv.pdf',
 ])
