@@ -2,11 +2,13 @@
   "name": "mateos-workshop-jarvis",
   "main": "index.mjs",
   "compatibility_date": "2026-12-01",
-  "workers_dev": false,
+  "compatibility_flags": ["fetch_redirect_error"],
+  "workers_dev": true,
+  "preview_urls": false,
   "observability": { "enabled": false },
   "vars": {
-    "LLM_PROVIDER": "openai",
-    "LLM_MODEL": "gpt-4.1-mini",
+    "LLM_PROVIDER": "gemini",
+    "LLM_MODEL": "gemini-3.5-flash-lite",
     "ALLOWED_ORIGINS": "https://mateossharka.me"
   },
   "ratelimits": [

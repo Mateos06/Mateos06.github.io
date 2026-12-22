@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node web/build.mjs",
     "preview": "node web/preview.mjs",
-    "test": "node web/qa.mjs"
+    "test": "node web/qa.mjs",
+    "test:worker": "node --test worker/test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.0",

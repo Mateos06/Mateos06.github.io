@@ -35,3 +35,26 @@ test('Unverified model output is withheld',async t=>{
     :Response.json({choices:[{message:{content:'NO'}}]}));
   const r=await worker.fetch(request(),{...env,LLM_API_KEY:'fixture'});const result=await r.text();assert.match(result,/enough verified/);assert.doesNotMatch(result,/unsupported statement/);
 });
+test('Gemini provider uses the OpenAI-compatible endpoint with a server-side bearer key and no thinking budget',async t=>{
+  const record=records.find(r=>r.title.startsWith('D.O.O.M.')&&r.title.includes('contribution'));
+  const urls=new Set();
+  t.mock.method(globalThis,'fetch',async(url,opts)=>{
+    urls.add(url);const body=JSON.parse(opts.body);
+    assert.equal(opts.headers.Authorization,'Bearer gemini-fixture');assert.equal(body.model,'gemini-3.5-flash-lite');assert.equal(body.reasoning_effort,'none');
+    return body.stream
+      ?new Response('data: '+JSON.stringify({choices:[{delta:{content:JSON.stringify({id:record.id,text:'A grounded passage.'})+'\n'}}]})+'\n\ndata: [DONE]\n\n')
+      :Response.json({choices:[{message:{content:'Yes.'}}]});
+  });
+  const r=await worker.fetch(request([{role:'user',content:'Tell me about D.O.O.M.'},{role:'assistant',content:'A team project.'},{role:'user',content:'Which model experiments were his?'}]),{...env,LLM_PROVIDER:'gemini',LLM_MODEL:'gemini-3.5-flash-lite',LLM_API_KEY:'gemini-fixture'});
+  const events=(await r.text()).trim().split('\n').map(JSON.parse);
+  assert.deepEqual([...urls],['https://generativelanguage.googleapis.com/v1beta/openai/chat/completions']);
+  assert.equal(events[0].text,'A grounded passage.');assert.equal(events.at(-1).type,'done');
+});
+test('Provider billing or credential failures surface as a configuration outage',async t=>{
+  for(const status of [401,402,403]){
+    t.mock.method(globalThis,'fetch',async()=>new Response('{}',{status}));
+    assert.equal((await worker.fetch(request(),{...env,LLM_PROVIDER:'gemini',LLM_API_KEY:'fixture'})).status,503);
+    t.mock.restoreAll();
+  }
+  assert.equal((await worker.fetch(request(),{...env,LLM_PROVIDER:'toString',LLM_API_KEY:'fixture'})).status,503);
+});
