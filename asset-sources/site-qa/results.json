@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-21T19:35:22.427Z",
+  "date": "2026-12-22T00:33:16.194Z",
   "browser": "159.0.8154.59",
   "screens": [
     {
@@ -8,13 +8,13 @@
       "overflow": 0,
       "frameIntervalMs": {
         "median": 6.900000000000546,
-        "p95": 7
+        "p95": 7.100000000000364
       },
-      "initialTransfer": 3060231,
-      "lcp": 1616,
-      "cls": 0.000792490766862783,
+      "initialTransfer": 3061285,
+      "lcp": 1508,
+      "cls": 0.0007816400724183385,
       "input": 16,
-      "transfer": 3131275,
+      "transfer": 3101949,
       "models": [
         "/assets/models/intelligence-engine/intelligence-engine.glb"
       ]
@@ -27,11 +27,11 @@
         "median": 6.900000000000091,
         "p95": 7
       },
-      "initialTransfer": 3060231,
-      "lcp": 248,
+      "initialTransfer": 3061285,
+      "lcp": 468,
       "cls": 0.0008888031550068587,
-      "input": 24,
-      "transfer": 3992315,
+      "input": 16,
+      "transfer": 3993369,
       "models": [
         "/assets/models/intelligence-engine/intelligence-engine.glb",
         "/assets/models/mechanical-library/objects-mobile/vernier-spur-gear.glb",
@@ -44,14 +44,14 @@
       "h": 768,
       "overflow": 0,
       "frameIntervalMs": {
-        "median": 7,
-        "p95": 7
+        "median": 6.900000000000091,
+        "p95": 7.100000000000136
       },
-      "initialTransfer": 3060231,
-      "lcp": 276,
-      "cls": 0.0009346192157442797,
+      "initialTransfer": 3061285,
+      "lcp": 428,
+      "cls": 0.0009195465130653314,
       "input": 24,
-      "transfer": 3992315,
+      "transfer": 3993369,
       "models": [
         "/assets/models/intelligence-engine/intelligence-engine.glb",
         "/assets/models/mechanical-library/objects-mobile/vernier-spur-gear.glb",
@@ -65,13 +65,13 @@
       "overflow": 0,
       "frameIntervalMs": {
         "median": 6.900000000000091,
-        "p95": 7.099999999999909
+        "p95": 7
       },
-      "initialTransfer": 2066983,
-      "lcp": 348,
-      "cls": 0.0008668613930543264,
-      "input": 16,
-      "transfer": 2958403,
+      "initialTransfer": 2068037,
+      "lcp": 588,
+      "cls": 0.0006340456505616506,
+      "input": 24,
+      "transfer": 2959457,
       "models": [
         "/assets/models/intelligence-engine/intelligence-engine-mobile.glb",
         "/assets/models/mechanical-library/objects-mobile/vernier-spur-gear.glb",
@@ -85,13 +85,13 @@
       "overflow": 0,
       "frameIntervalMs": {
         "median": 6.900000000000091,
-        "p95": 7.100000000000023
+        "p95": 7
       },
-      "initialTransfer": 2066983,
-      "lcp": 232,
+      "initialTransfer": 2068037,
+      "lcp": 392,
       "cls": 0,
-      "input": 56,
-      "transfer": 2958973,
+      "input": 80,
+      "transfer": 2960027,
       "models": [
         "/assets/models/intelligence-engine/intelligence-engine-mobile.glb",
         "/assets/models/mechanical-library/objects-mobile/vernier-spur-gear.glb",
@@ -105,13 +105,13 @@
       "overflow": 0,
       "frameIntervalMs": {
         "median": 7,
-        "p95": 7
+        "p95": 7.100000000000023
       },
-      "initialTransfer": 2026319,
-      "lcp": 168,
+      "initialTransfer": 2027373,
+      "lcp": 244,
       "cls": 0,
       "input": 32,
-      "transfer": 2958973,
+      "transfer": 2960027,
       "models": [
         "/assets/models/intelligence-engine/intelligence-engine-mobile.glb",
         "/assets/models/mechanical-library/objects-mobile/vernier-spur-gear.glb",
@@ -135,7 +135,7 @@
     "no-javascript"
   ],
   "throttled": {
-    "lcp": 1132,
+    "lcp": 1108,
     "cls": 0.002742677180863655,
     "input": 0
   },

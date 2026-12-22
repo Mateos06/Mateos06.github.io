@@ -25,3 +25,7 @@ Inspection uncovered a double image during the poster-to-canvas handoff, clipped
 The complete site was served on localhost with the production build. Physical Safari and Android testing, prolonged thermal behavior, field web vitals and appearance on the deployed domain were outside this run. The public résumé is a new composition of approved material and is ready for the owner's release review.
 
 [Chromium results](asset-sources/site-qa/results.json) · [WebKit results](asset-sources/site-qa/webkit.json) · [Outbound checks](asset-sources/site-qa/external-links.json) · [Measured performance](PERFORMANCE_REPORT.md)
+
+### Project display acceptance
+
+Switched to ATRIUM on desktop and phone-width Chromium, confirmed the first-party screenshot loaded on demand, followed the case-study link and decoded the same 1280-pixel image on the direct HTML route. The display and its case study were visually inspected. [Chamber screenshot](asset-sources/site-qa/project-display.jpg) and [case-study screenshot](asset-sources/site-qa/project-capture.jpg).

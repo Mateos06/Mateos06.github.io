@@ -20,3 +20,7 @@ The implementation, local build and browser QA are complete. The portfolio has 1
 - Use npm run build, npm run preview and npm test to resume. Regenerate the public CV after changing its source records. A release owner can dispatch the Pages workflow after reviewing the build. [Deployment](DEPLOYMENT.md)
 
 VROYT attribution follows Mateos’s public account of the project and award. [Public source](https://al.linkedin.com/in/mateos-sharka-31143a336)
+
+## Final project-media checkpoint
+
+Added a real screenshot of the ParadigmCart engine walkthrough to the approved media inventory, its case study, the interactive ATRIUM exhibit and the south workshop display. The capture is 30,338 bytes. The complete Chromium suite and the WebKit project-navigation check cover the integrated result.

@@ -1468,3 +1468,9 @@ html[data-still] *::after {
   }
 }
 @media(max-width:660px){.logo-mark{width:33px;height:33px}}
+
+.project-capture { margin: 22px 0 48px; }
+.project-capture img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.project-capture figcaption { margin-top: 11px; color: var(--mute); font-size: 13px; }
+.project-capture figcaption a, .exhibit-case { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+.exhibit-case:not([hidden]) { display: block; margin-top: 4px; font-size: 12px; }

@@ -2,22 +2,22 @@
 
 ## Integrated website
 
-The built website contains 66 files totaling 10.69 MB. This is the complete deployment, including optional artwork, models and decoders. The initial app entry is 7,957 bytes. The deferred scene bundle is 684,546 bytes before transport compression. AUREL uses a 41,954-byte mobile poster or a 130,546-byte full-size poster. Essential content and the poster get a paint opportunity before renderer initialization.
+The built website contains 67 files totaling 10.72 MB. This is the complete deployment, including optional artwork, models and decoders. The initial app entry is 7,989 bytes. The deferred scene bundle is 684,945 bytes before transport compression. AUREL uses a 41,954-byte mobile poster or a 130,546-byte full-size poster. Essential content and the poster get a paint opportunity before renderer initialization.
 
 Chromium 159.0.8154.59 ran on the local workstation over loopback. Each viewport used a fresh browser context at DPR 1. Frame intervals use 30 animation-frame samples after the engine became visible. Transfer is the browser resource timeline at the initial hero check. The longest sampled input is from the Event Timing API and is a laboratory observation. Field INP, percentile Core Web Vitals and physical phone frame rates need deployed traffic and device tests.
 
 | Viewport | LCP (ms) | CLS | Longest sampled input (ms) | Hero frame interval p95 (ms) | Initial resource transfer (MB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1920 ? 1080 | 1616 | 0.0008 | 16 | 7.0 | 3.06 |
-| 1440 ? 900 | 248 | 0.0009 | 24 | 7.0 | 3.06 |
-| 1366 ? 768 | 276 | 0.0009 | 24 | 7.0 | 3.06 |
-| 768 ? 1024 | 348 | 0.0009 | 16 | 7.1 | 2.07 |
-| 390 ? 844 | 232 | 0.0000 | 56 | 7.1 | 2.07 |
-| 360 ? 800 | 168 | 0.0000 | 32 | 7.0 | 2.03 |
+| 1920 × 1080 | 1508 | 0.0008 | 16 | 7.1 | 3.06 |
+| 1440 × 900 | 468 | 0.0009 | 16 | 7.0 | 3.06 |
+| 1366 × 768 | 428 | 0.0009 | 24 | 7.1 | 3.06 |
+| 768 × 1024 | 588 | 0.0006 | 24 | 7.0 | 2.07 |
+| 390 × 844 | 392 | 0.0000 | 80 | 7.0 | 2.07 |
+| 360 × 800 | 244 | 0.0000 | 32 | 7.1 | 2.03 |
 
-A separate Chromium run limited bandwidth to 180,000 bytes/sec downstream and 70,000 upstream with 120 ms latency. Its phone-width LCP was 1.13 s and CLS was 0.0027. The earlier full-size-poster pass measured 2.56 s LCP in that configuration. The acquisition budget for the initial scene is one model and one poster, with a target LCP of 2.5 s, CLS under 0.1 and responsive inputs under 200 ms. Other rooms, exhibits and colliders are requested only on their interaction or visibility triggers. Revalidate these budgets on real devices.
+A separate Chromium run limited bandwidth to 180,000 bytes/sec downstream and 70,000 upstream with 120 ms latency. Its phone-width LCP was 1.11 s and CLS was 0.0027. Previous measurements included 2.56 s with the full-size poster and 1.13 s after adding the mobile poster. The acquisition budget for the initial scene is one model and one poster, with a target LCP of 2.5 s, CLS under 0.1 and responsive inputs under 200 ms. Other rooms, exhibits and colliders are requested only on their interaction or visibility triggers. Revalidate these budgets on real devices.
 
-[Browser samples](asset-sources/site-qa/results.json) ? [Visual and accessibility QA](QA_REPORT.md)
+[Browser samples](asset-sources/site-qa/results.json) and [Visual and accessibility QA](QA_REPORT.md)
 
 <!-- End integrated measurements -->
 

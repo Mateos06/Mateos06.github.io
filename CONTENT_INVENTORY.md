@@ -16,7 +16,7 @@ Generated from `content/portfolio.json`. All listed public records are approved 
 | timeline | 15 | Available in JSON |
 | currentWork | 3 | Available in JSON |
 | articles | 0 | Hide until populated |
-| assets | 8 | Available in JSON |
+| assets | 9 | Available in JSON |
 
 ## Project identifiers and filters
 

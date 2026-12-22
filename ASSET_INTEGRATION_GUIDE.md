@@ -37,3 +37,7 @@ Use an application wrapper for global placement, scroll or cursor rotation. Rayc
 | Mechanical library | Use `components.json` for dimensions, local pivots and physics shapes. `mechanical-kit.mjs` accepts `tier: 'mobile'`. Attach compound shapes to the authored pivot, instance repeated opaque pieces, and avoid using the visual mesh for collisions. |
 
 Package-level contracts and downloadable previews are indexed in [the asset index](assets/models/README.md). AUREL, LUMEN, KESTREL and ATRIUM each use its own authored exhibit scale. Preserve nested transforms and use the registry size plus the workshop anchors for placement.
+
+### Live project content
+
+The ATRIUM hero and south gallery instance load the ParadigmCart screen capture on demand into Screen_Surface. The runtime uses an sRGB texture with flipY disabled and shares its material across those two instances. If the media request fails, the authored surface remains available. The case study renders the same source-linked capture as accessible HTML. The GLBs remain reusable for other projects.

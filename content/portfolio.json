@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "profile": {
     "name": "Mateos Sharka",
     "headline": "AI & Machine Learning Engineer",
@@ -764,7 +764,10 @@
       "limitations": [
         "A supporting engineering project, rather than an AI/ML project."
       ],
-      "demoUrl": "https://paradigmcart.netlify.app/"
+      "demoUrl": "https://paradigmcart.netlify.app/",
+      "mediaReferences": [
+        "paradigmcart-engine-room"
+      ]
     }
   ],
   "research": [
@@ -2207,6 +2210,28 @@
       "alt": "Download professional resume",
       "source": "Build from approved resume content; omit personal phone and private identifiers",
       "path": null
+    },
+    {
+      "id": "paradigmcart-engine-room",
+      "title": "ParadigmCart engine room",
+      "summary": "Screenshot captured from the public standalone demo.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Compared the live browser capture with the documented standalone demonstration.",
+      "sources": [
+        "paradigmcart-readme"
+      ],
+      "relatedIds": [
+        "paradigmcart"
+      ],
+      "type": "Application screenshot",
+      "availability": "Captured and included",
+      "usageApproval": "First-party demonstration in the requested portfolio",
+      "caption": "ParadigmCart's live engine room, captured with the demonstration cart.",
+      "alt": "The imperative implementation is selected and its accumulator is at the initial step.",
+      "source": "https://paradigmcart.netlify.app/#engine-room",
+      "path": "/media/paradigmcart-engine.webp",
+      "width": 1280,
+      "height": 720
     }
   ],
   "sources": {

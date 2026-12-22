@@ -25697,6 +25697,11 @@
         "bytes": 80789
       },
       {
+        "path": "web/media/paradigmcart-engine.webp",
+        "publicUrl": "/media/paradigmcart-engine.webp",
+        "bytes": 30338
+      },
+      {
         "path": "web/media/social.jpg",
         "publicUrl": "/media/social.jpg",
         "bytes": 111598
@@ -25708,6 +25713,18 @@
       }
     ],
     "documentedIn": "EXPERIENCE_CHOREOGRAPHY.md",
-    "readinessReport": "QA_REPORT.md"
+    "readinessReport": "QA_REPORT.md",
+    "projectScreen": {
+      "project": "paradigmcart",
+      "url": "/media/paradigmcart-engine.webp",
+      "source": "https://paradigmcart.netlify.app/#engine-room",
+      "mesh": "Screen_Surface",
+      "placements": [
+        "ATRIUM hero exhibit",
+        "Anchor_ATRIUM_South"
+      ],
+      "width": 1280,
+      "height": 720
+    }
   }
 }

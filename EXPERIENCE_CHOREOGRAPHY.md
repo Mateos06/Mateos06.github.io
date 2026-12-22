@@ -13,3 +13,7 @@
 | Contact | Move across the mechanical pieces | Three independent component roots obey a damped spring simulation and pairwise collision response. Contact and CV links stay outside the scene. |
 
 Native scrolling always owns the page. The same renderer moves between visible hosts. Reduced motion and data saving use stills and keep content controls. Inactive hosts release the canvas, and hiding the tab suspends drawing. No cinematic sequence blocks the professional index.
+
+## Display to case study
+
+Selecting ATRIUM shows the actual ParadigmCart engine room inside the chamber. Its caption opens the corresponding HTML case study, where the full-resolution figure links to the original live demonstration.

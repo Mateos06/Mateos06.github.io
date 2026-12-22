@@ -98,3 +98,15 @@ Sanitized public resume PDF
 - Alt text: Download professional resume
 - Source: Build from approved resume content; omit personal phone and private identifiers
 
+## paradigmcart-engine-room
+
+Screenshot captured from the public standalone demo.
+
+- Related: paradigmcart
+- Type: Application screenshot
+- Availability: Captured and included
+- Usage approval: First-party demonstration in the requested portfolio
+- Caption: ParadigmCart's live engine room, captured with the demonstration cart.
+- Alt text: The imperative implementation is selected and its accumulator is at the initial step.
+- Source: https://paradigmcart.netlify.app/#engine-room
+

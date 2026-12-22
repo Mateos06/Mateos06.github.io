@@ -160,6 +160,7 @@ if (hero) {
     hero.querySelector('img').alt = entry.name + ' studio render';
     hero.setAttribute('aria-label', entry.name + '. Use left and right arrow keys to rotate.');
     $('#exhibit-name').textContent = entry.name;
+    $('#exhibit-case').hidden = index !== 2;
     $('#exhibit-index').textContent = '0' + (index + 1) + ' / 03';
     $('#figure-code').textContent = entry.code;
     choose();

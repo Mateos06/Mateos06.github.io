@@ -61,6 +61,7 @@ for (const f of [
   'aurel.webp',
   'aurel-small.webp',
   'white-lies.webp',
+  'paradigmcart-engine.webp',
   'social.jpg',
   'mark.svg',
   'mateos-sharka-portfolio-cv.pdf',
@@ -130,7 +131,9 @@ for (const [i, p] of projects.entries())
     route(p),
     p.title + ' — Mateos Sharka',
     p.summary,
-    project(p, projects[(i + 1) % projects.length]),
+    project(p, projects[(i + 1) % projects.length], safeRows(data.assets).filter(
+      (asset) => asset.type === 'Application screenshot' && asset.path && p.mediaReferences?.includes(asset.id),
+    )),
     {
       '@type': 'CreativeWork',
       name: p.title,

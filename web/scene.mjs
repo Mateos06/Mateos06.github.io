@@ -156,6 +156,24 @@ export function createStudio() {
     camera.updateProjectionMatrix();
   }
   const resizeObserver = new ResizeObserver(resize);
+  let projectScreen;
+  async function presentProject(root) {
+    const screen = root.getObjectByName('Screen_Surface');
+    if (!screen) return;
+    projectScreen ??= new T.TextureLoader()
+      .loadAsync('/media/paradigmcart-engine.webp')
+      .then((map) => {
+        map.flipY = false;
+        map.colorSpace = T.SRGBColorSpace;
+        return new T.MeshBasicMaterial({ map, toneMapped: false });
+      })
+      .catch(() => {
+        projectScreen = undefined;
+        return null;
+      });
+    const material = await projectScreen;
+    if (material) screen.material = material;
+  }
   async function show(node, kind, index = 0) {
     const request = ++epoch;
     clear();
@@ -223,11 +241,17 @@ export function createStudio() {
             const anchor = obj.getObjectByName(exhibit.anchor);
             if (anchor) {
               const part = await load('/assets/models/' + exhibit.mobile);
+              const mounted = part.scene.clone(true);
+              if (exhibit.anchor === 'Anchor_ATRIUM_South') await presentProject(mounted);
               if (request !== epoch) return;
-              anchor.add(part.scene.clone(true));
+              anchor.add(mounted);
             }
           }
           continue;
+        }
+        if (kind === 'hero' && index === 2) {
+          await presentProject(obj);
+          if (request !== epoch) return;
         }
         const wrapper = normalize(obj);
         visual.add(wrapper);
@@ -505,6 +529,10 @@ export function createStudio() {
           )
           .catch(() => {});
       decoder.dispose();
+      projectScreen?.then((material) => {
+        material?.map.dispose();
+        material?.dispose();
+      });
       reflections.dispose();
       shadow.geometry.dispose();
       shadow.material.dispose();

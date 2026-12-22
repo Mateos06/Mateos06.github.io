@@ -7,9 +7,10 @@
       "hero": "stage live",
       "checks": [
         "fit",
-        "case route",
+        "navigate 3D exhibit to project route",
+        "1280px authentic screen capture",
         "guide search",
-        "dialog Escape",
+        "Escape",
         "CV link"
       ],
       "errors": []
@@ -20,9 +21,10 @@
       "hero": "stage live",
       "checks": [
         "fit",
-        "case route",
+        "navigate 3D exhibit to project route",
+        "1280px authentic screen capture",
         "guide search",
-        "dialog Escape",
+        "Escape",
         "CV link"
       ],
       "errors": []

@@ -171,6 +171,20 @@ try {
     await p.locator('#next').click();
     await live(p, '#hero-stage');
     assert.equal(await p.locator('#exhibit-name').innerText(), name);
+    if (name === 'Invention display') {
+      assert(await p.locator('#exhibit-case').isVisible());
+      assert(await p.evaluate(() => performance.getEntriesByType('resource').some(
+        (entry) => entry.name.endsWith('/media/paradigmcart-engine.webp'),
+      )));
+      await capture(p, 'project-display');
+      const project = await ctx.newPage();
+      await project.goto(base + await p.locator('#exhibit-case').getAttribute('href'));
+      const image = project.locator('.project-capture img');
+      await image.scrollIntoViewIfNeeded();
+      assert.equal(await image.evaluate(async (img) => { await img.decode(); return img.naturalWidth; }), 1280);
+      await capture(project, 'project-capture');
+      await project.close();
+    }
   }
   await p.locator('#previous').click();
   await live(p, '#hero-stage');

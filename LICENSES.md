@@ -20,3 +20,7 @@ Attribution for any authorized distribution is **Iron Man Helmet by Ashwani-Tyag
 ## Runtime code and audit dependencies
 
 Three.js r187 and its bundled Meshopt and Draco integrations were used by the temporary viewer. Playwright Core, the Khronos validator, Chromium and Rapier were used for QA. These packages and their binaries are excluded from the staged asset files. If the frontend ships any of them or their decoder binaries, retain the notices from the versions actually deployed.
+
+### ParadigmCart application capture
+
+The portfolio uses a read-only screenshot of the original standalone ParadigmCart demonstration requested as project media. The repository records Mateos’s work on the implementation and standalone demonstration. The capture shows the default local demonstration cart in the engine room. [Captured view](https://paradigmcart.netlify.app/#engine-room) and [source repository](https://github.com/Mateos06/ParadigmCart).
