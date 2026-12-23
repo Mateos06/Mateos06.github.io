@@ -1,0 +1,210 @@
+{
+ "date": "2026-12-23T12:37:58.695Z",
+ "runs": [
+  {
+   "tag": "workshop-1440",
+   "positions": 47,
+   "largestStep": 3.74,
+   "readyMs": 3276,
+   "lcp": 788,
+   "cls": 0,
+   "bytes": 11929755,
+   "fps": [
+    [
+     "entrance",
+     60.2,
+     "0"
+    ],
+    [
+     "heart",
+     60.3,
+     "0"
+    ],
+    [
+     "tei-snn-study",
+     60.3,
+     "0"
+    ]
+   ],
+   "places": [
+    [
+     "entrance",
+     "0.00,1.70,15.70",
+     "hall",
+     "839",
+     "733030"
+    ],
+    [
+     "about",
+     "-1.35,1.60,10.45",
+     "hall",
+     "172",
+     "288262"
+    ],
+    [
+     "heart",
+     "-0.00,1.90,-5.70",
+     "hall",
+     "270",
+     "246826"
+    ],
+    [
+     "arm",
+     "-1.15,1.52,-6.10",
+     "hall",
+     "147",
+     "245326"
+    ],
+    [
+     "work",
+     "11.15,1.60,-8.38",
+     "vault",
+     "77",
+     "788050"
+    ],
+    [
+     "research",
+     "14.21,1.64,-3.63",
+     "lab",
+     "97",
+     "691632"
+    ],
+    [
+     "tei-snn-study",
+     "11.99,1.64,-1.98",
+     "lab",
+     "161",
+     "748400"
+    ],
+    [
+     "white-lies-study",
+     "14.21,1.64,-0.13",
+     "lab",
+     "93",
+     "705112"
+    ],
+    [
+     "brain-drain-study",
+     "11.99,1.64,1.62",
+     "lab",
+     "161",
+     "741002"
+    ],
+    [
+     "tipping-point-study",
+     "14.21,1.64,3.37",
+     "lab",
+     "85",
+     "705052"
+    ],
+    [
+     "oncologic-study",
+     "11.99,1.64,4.92",
+     "lab",
+     "188",
+     "754650"
+    ],
+    [
+     "agrosmart-journal",
+     "14.21,1.64,6.82",
+     "lab",
+     "80",
+     "673874"
+    ],
+    [
+     "recognition",
+     "5.30,1.52,11.12",
+     "hall",
+     "145",
+     "721588"
+    ],
+    [
+     "jarvis",
+     "1.95,1.66,5.15",
+     "hall",
+     "489",
+     "451284"
+    ],
+    [
+     "contact",
+     "-9.50,1.72,0.75",
+     "hall",
+     "43",
+     "141576"
+    ]
+   ]
+  },
+  {
+   "tag": "workshop-390",
+   "readyMs": 5591,
+   "bytes": 7759848,
+   "engine": "three.js r187",
+   "renderer": "workshop",
+   "frames": "2712",
+   "station": "about",
+   "rail": "0.0537",
+   "zone": "hall",
+   "camera": "-1.35,1.60,10.45",
+   "calls": "59",
+   "triangles": "99064",
+   "geometries": "383",
+   "textures": "38",
+   "travelling": "false",
+   "visor": "0.95",
+   "apart": "0.00",
+   "power": "0.00",
+   "task": "",
+   "portal": "0.00",
+   "fps": "55",
+   "dpr": "1.6",
+   "level": "0",
+   "effects": "false",
+   "mirror": "false",
+   "complete": "true"
+  }
+ ],
+ "accessibility": [
+  {
+   "tag": "workshop",
+   "violations": []
+  },
+  {
+   "tag": "workshop-projects",
+   "violations": []
+  },
+  {
+   "tag": "workshop-jarvis",
+   "violations": []
+  },
+  {
+   "tag": "workshop-study",
+   "violations": []
+  },
+  {
+   "tag": "workshop-phone",
+   "violations": []
+  },
+  {
+   "tag": "workshop-tablet",
+   "violations": []
+  }
+ ],
+ "checks": [
+  "Fifteen stops by wheel, address, history and directory; still mode and sound",
+  "Visor, reactor charge, rings, arm tasks, project list, awards and JARVIS (answer and outage)",
+  "Seven studies: instruments respond, records complete, no invented DOI",
+  "Phone: fifteen stops fit, touch targets, visor by tap",
+  "WebKit 27.2: live",
+  "Tablet portrait",
+  "Reduced motion starts still, with an explicit way in",
+  "WebGL unavailable: instruments and records still work",
+  "Readable without JavaScript",
+  "JARVIS offline record search without an endpoint",
+  "A missing machine is isolated from the live walk",
+  "WebGL context loss rebuilds the workshop at the same stop",
+  "Slow network: readable in 1429 ms, live 3D in 23145 ms",
+  "Still mode toggled while the 3D is starting",
+  "Adaptive quality stepped down in 8196 ms under 40x CPU throttling"
+ ],
+ "errors": []
+}

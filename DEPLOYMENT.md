@@ -6,7 +6,7 @@ The site and its assistant deploy separately. GitHub Pages serves the static sit
 
 | Workflow | Trigger | Steps |
 | --- | --- | --- |
-| **Quality gates** (`.github/workflows/checks.yml`) | Push to `main`, pull requests | Content validation, Worker tests, production build, built-site audit |
+| **Quality gates** (`.github/workflows/checks.yml`) | Push to `main`, pull requests | Content validation, Worker tests, exhibit demonstrations, production build, built-site audit |
 | **Publish the workshop** (`.github/workflows/pages.yml`) | Manual dispatch on `main` | The same gates, then upload `dist/` and deploy to the `github-pages` environment |
 
 The browser suite (`npm test`) needs desktop Chrome and a GPU, so it is not part of hosted CI. Run it locally against `npm run preview` before dispatching a release. See [QA_REPORT.md](QA_REPORT.md).
@@ -47,7 +47,8 @@ Provider failures are logged server-side (`npx wrangler tail`). Visitors see onl
 
 ## Verifying a release
 
-- `https://mateossharka.me/doom/` opens the fortress, `/doom/#core` opens at the computational core, and the browser's Back button returns to the D.O.O.M. chamber after entering from the workshop.
+- `https://mateossharka.me/` opens the workshop. Scrolling to the mask shows **Enter Doom Universe**, and the browser's Back button returns to the mask.
+- `https://mateossharka.me/doom/` opens the fortress, and `/doom/#graft` opens at that project's exhibit.
 - `https://mateossharka.me/jarvis-config.json` contains the Worker URL.
 - In the JARVIS dialog the status reads "Answers include portfolio sources", and a question about a project returns a passage with a source link.
 - An `OPTIONS` request to the Worker with `Origin: https://mateossharka.me` returns 204. Any other origin returns 403.

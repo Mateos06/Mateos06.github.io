@@ -1,78 +1,58 @@
-import { esc, link, route, safeRows, archive, work } from './layout.mjs';
-import { background, project } from './details.mjs';
-// [id, label, scroll progress where the station begins, progress the directory lands on, place in the 3D room if not its index].
-// The camera rail in world.mjs is authored against these physical stations.
-export const stations = [
-  ['entrance','Entrance',0,0],['about','Identity',.10,.16],['heart','Purpose',.25,.316],
-  ['arm','Capabilities',.40,.466],['work','Projects',.55,.562],['research','Research',.75,.795],
-  ['recognition','Recognition',.82,.852,8],['jarvis','JARVIS',.87,.918,6],['contact','Contact',.955,1,7],
-];
-export function galleryRecords(d) {
-  const projects=safeRows(d.projects);
-  return d.home.galleryOrder.map(slug=>{
-    const p=projects.find(x=>x.slug===slug);
-    if(p) return {slug,name:p.title.split(' — ')[0],summary:p.summary,role:p.individualRole,method:p.methodology?.[0]||p.architecture?.[0],result:p.metrics?.[0]?.display,limitation:p.limitations[0],status:p.status};
-    if(slug==='agrosmart'){
-      const v=safeRows(d.entrepreneurship)[0];
-      return {slug,name:v.title,summary:v.details[0],role:'Co-founder & AI Developer',method:v.summary,result:v.details.at(-1).replace('Supplied recognition: ',''),limitation:v.details[1]};
-    }
-    const v=safeRows(d.collaborations)[0];
-    return {slug,name:v.title,summary:v.summary,role:v.individualRole,method:v.team,result:v.recognition,limitation:'The public record establishes a team prototype and competition result. Individual feature ownership is undocumented.'};
-  });
-}
+import { esc, link, safeRows, archive, work } from './layout.mjs';
+import { exhibits, drawerModel } from './design.mjs';
+import { instruments, labData } from './lab-instruments.mjs';
+import { when } from './details.mjs';
+// Stations as the visitor meets them. The laboratory is one station with a stop for every study; where each stop is lives in workshop-tour.mjs.
+export const stations=[['entrance','Entrance'],['about','Identity'],['heart','Purpose'],['arm','Capabilities'],['work','Projects'],['research','Research'],['recognition','Recognition'],['jarvis','JARVIS'],['contact','Contact']];
+export const studies=[['research-agrosmart-paper','research'],['research-tei','tei-snn-study'],['research-white-lies','white-lies-study'],['research-brain-drain','brain-drain-study'],['research-tipping','tipping-point-study'],['research-oncologic','oncologic-study'],['research-agrosmart-journal','agrosmart-journal']];
 // "Iron Man Helmet" by Ashwani-Tyagi (CC BY-NC 4.0), reworked. The identity sheet carries the required attribution.
-const helmet={name:'Workshop helmet',desktop:'/assets/models/mechanical-helmet/helmet.glb',mobile:'/assets/models/mechanical-helmet/helmet-mobile.glb',scale:1.72,turn:.33,rest:0,glow:1.15};
-function metric(p,id){return p.metrics.find(m=>m.id===id);}
-// Everything app.mjs and world.mjs need at runtime, derived from content/portfolio.json.
-export function journeyConfig(d){
-  const records=galleryRecords(d),white=d.projects.find(p=>p.slug==='white-lies'),tei=d.projects.find(p=>p.slug==='tei-snn');
-  const score=metric(white,'white-score'),sample=metric(white,'analyzed-games');
-  return {
-    helmet,
-    stations:stations.map(([id,name,start,landing,place],i)=>({id,name,start,landing,place:place??i})),
-    panels:roomPanels(d),
-    awards:safeRows(d.achievements).map(x=>({title:x.title})),
-    gallery:{start:.55,end:.75,slugs:records.map(x=>x.slug),titles:records.map(x=>x.name)},
-    research:{
-      tei:{label:tei.benchmark.label,unit:tei.benchmark.unit,scope:tei.benchmark.scope,horizons:tei.benchmark.horizons,models:tei.benchmark.models},
-      white:{label:score.label,value:score.value,display:score.display,interval:score.confidenceInterval,level:score.confidenceLevel,sample:sample.display,sampleContext:sample.context}
-    }
-  };
+const helmet={name:'Workshop helmet',desktop:'/assets/models/mechanical-helmet/helmet.glb',mobile:'/assets/models/mechanical-helmet/helmet-mobile.glb',scale:1.72,glow:1.15};
+const split=t=>t.split(' — '),paper=(d,id)=>d.research.find(r=>r.id===id),short=r=>r.shortTitle||split(r.title)[0];
+function check(d,u){
+  const missing=safeRows(d.research).filter(r=>!studies.some(([id])=>id===r.id)),unknown=studies.filter(([id])=>!paper(d,id)||!instruments[id]);
+  if(missing.length||unknown.length)throw Error('Laboratory and research records differ: '+[...missing.map(r=>r.id),...unknown.map(x=>x[0])].join(', '));
 }
-const posters=['/assets/environments/workshop/backgrounds/entrance.webp','/assets/models/mechanical-helmet/helmet.webp','/media/aurel.webp','/assets/models/robotic-arm/thumb-hero.webp','/assets/environments/workshop/backgrounds/invention-gallery.webp','/assets/environments/workshop/backgrounds/research.webp','/assets/environments/workshop/backgrounds/workshop-cinematic.webp','/assets/models/intelligence-assistant/thumb-hero.webp','/assets/environments/workshop/backgrounds/workshop-cinematic.webp'];
-const action=(name,text)=>`<button type="button" data-action="${name}">${text} <span aria-hidden="true">↗</span></button>`;
-const stationLink=(id,text)=>`<a href="#${id}">${text} <span aria-hidden="true">↓</span></a>`;
-// Text for the in-room glass panels, keyed by place in the 3D room.
-function roomPanels(d){
-  const year=v=>v?.slice(0,4),split=t=>t.split(' — ');
-  return {
-    1:{title:'Education',rows:safeRows(d.education).map(x=>[split(x.title)[0],[split(x.title)[1],x.status==='In progress'?'since '+year(x.startDate):year(x.startDate)+' to '+year(x.endDate)].filter(Boolean).join(', ')])},
-    2:{title:'Current work',rows:safeRows(d.currentWork).map(x=>[x.title,''])},
-    3:{title:'Capabilities',rows:safeRows(d.skills).slice(0,4).map(x=>[x.title,x.items.map(i=>i.name).reduce((t,n)=>(t+', '+n).length<42?t+', '+n:t)])}
-  };
+// Everything the page and the 3D need at run time, derived from the content files.
+export function journeyConfig(d,u,x){
+  const year=v=>v?.slice(0,4);
+  return {helmet,engine:{desktop:exhibits[0].desktop,mobile:exhibits[0].mobile},arm:{desktop:exhibits[1].desktop,mobile:exhibits[1].mobile},assistant:drawerModel,
+    stations:stations.map(([id,name])=>({id,name})),awards:safeRows(d.achievements).map(a=>({title:a.title})),
+    panels:{education:safeRows(d.education).map(e=>[split(e.title)[0],[split(e.title)[1],e.status==='In progress'?'since '+year(e.startDate):year(e.startDate)+' to '+year(e.endDate)].filter(Boolean).join(', ')]),work:safeRows(d.currentWork).map(w=>[w.title,'']),
+      skills:safeRows(d.skills).slice(0,5).map(s=>[s.title,s.items.map(i=>i.name).reduce((t,n)=>(t+', '+n).length<62?t+', '+n:t)]),questions:[['How a project was built',''],['Where a result comes from',''],['Which work fits your question','']]},
+    studies:Object.fromEntries(studies.map(([id])=>[id,{title:short(paper(d,id))}])),lab:labData(d,x)};
 }
-export function journey(d){
-  const records=galleryRecords(d);
-  const panels=[
-    ['Private engineering laboratory','Mateos <em>Sharka.</em>','Artificial intelligence · Machine learning · Research',stationLink('about','Enter the workshop')],
-    ['Helmet / faceplate assembly','Behind the <em>mask.</em>','I study AI in Tirana, build machine learning systems and mentor robotics teams.',action('identity','Professional timeline')+action('visor','Lift visor')],
-    ['Aurel / inference engine','What drives <em>me.</em>','I want to turn questions into experiments people can reproduce, and prototypes into tools people can use.',action('purpose','My practice')+action('explode','Separate rings')],
-    ['Kestrel / precision manipulator','Learning by <em>building.</em>','From baseline comparisons to working interfaces, each system needs a test it can pass.',action('capabilities','Engineering notes')+action('cycle','Run workcell')],
-    ['Invention gallery','Selected <em>work.</em>','',`<div class="chamber-controls"><button data-gallery="-1" aria-label="Previous project">←</button><button data-action="project" class="inspect-case">Inspect project ↗</button><button data-gallery="1" aria-label="Next project">→</button></div><a class="enter-doom" href="/doom/">Enter the D.O.O.M. fortress <span aria-hidden="true">↗</span></a>`],
-    ['Research laboratory','On the <em>evidence.</em>','Explore the historical FX benchmark and the first-move study in chess.',action('research','Explore findings')],
-    ['Recognition cabinet','Put to the <em>test.</em>','Hackathons, startup competitions and scholarships, each with the project and team behind it.',action('awards','Read the plates')],
-    ['Intelligence assistant','Meet <em>JARVIS.</em>','Ask about my work, trace a result to its source or find a project that fits your interests.',action('ask','Talk to JARVIS')],
-    ['Tirana, Albania','What comes <em>next?</em>','I’m open to AI and machine learning roles, applied research and collaboration.',link('mailto:'+d.contact.email,'Email Mateos ↗')+link('/media/mateos-sharka-portfolio-cv.pdf','Download CV ↓')+link(d.contact.github,'GitHub ↗')+link(d.contact.linkedin,'LinkedIn ↗')]
+const poster=id=>'/media/workshop-'+id+'.webp',action=(name,text,more='')=>`<button type="button" data-action="${name}"${more}>${text}</button>`,go=(id,text)=>`<a href="#${id}">${text}</a>`;
+function reading(id,data){const I=instruments[id],r=I.read(I.start(data),data);return `<p class="lab-head">${esc(r.head)}</p>`;}
+function list(items){return '<ul>'+items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>';}
+// The full record of one study: who, where, how, what was found, what was mine.
+export function record(r,level=3){
+  const h=`h${level}`,facts=[['Type',r.type],['Status',r.publicationStatus],['Authors',r.authorList],['Venue',r.venue],['Date',r.date&&when(r.date)],['ISBN',r.isbn],['DOI',r.doi]].filter(f=>f[1]);
+  return `<dl class="facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl><${h}>Abstract</${h}><p>${esc(r.abstract)}</p><${h}>Method</${h}>${list(r.methodology)}<${h}>Findings</${h}>${list(r.findings)}<${h}>My contribution</${h}><p>${esc(r.contribution)}</p><${h}>Read more</${h}><p class="links">${(r.links||[]).map(([t,u])=>link(u,t)).join('')}</p>`;
+}
+export function journey(d,u,x){
+  check(d,u);const config=journeyConfig(d,u,x),names=Object.fromEntries(Object.entries(u.exhibits).map(([id,e])=>[id,e.name])),count=Object.keys(names).length,panels=[
+    ['entrance','Private engineering laboratory','Mateos <em>Sharka.</em>','Artificial intelligence, machine learning and research. Scroll to walk through my workshop.',go('about','Enter the workshop')+go('work','Go to the projects')],
+    ['about','Identity','Behind the <em>mask.</em>','I study artificial intelligence in Tirana, build machine learning systems and mentor robotics teams.',action('visor','Lift the visor',' aria-pressed="false"')+action('identity','Professional timeline')],
+    ['heart','Purpose','What drives <em>me.</em>','I want to turn questions into experiments people can repeat, and prototypes into tools people can use.',action('charge','Charge the reactor')+action('separate','Separate the rings',' aria-pressed="false"')+action('purpose','How I work')],
+    ['arm','Capabilities','Learning by <em>building.</em>','Every system I build has a test it must pass. Give the arm a task.',`<div class="tasks" role="group" aria-label="Tasks for the robotic arm">${[['handle','Pick up'],['inspect','Inspect'],['assemble','Assemble']].map(([t,n])=>`<button type="button" data-task="${t}">${n}</button>`).join('')}</div>`+action('capabilities','Engineering notes')],
+    ['work','Invention gallery','A second <em>universe.</em>',`Behind this mask is a fortress that holds my ${count} projects. Each one has its own exhibit you can operate.`,`<a class="enter-doom" href="/doom/">Enter Doom Universe</a>`+action('projects','List of projects')],
+    ...studies.map(([id,at],i)=>{const r=paper(d,id);return [at,`Research laboratory, study ${i+1} of ${studies.length}`,esc(short(r)),r.summary,action('study','Read the full record',` data-study="${id}"`)+(i<studies.length-1?go(studies[i+1][1],'Next study'):go('recognition','Leave the laboratory')),id,r];}),
+    ['recognition','Recognition','Put to the <em>test.</em>','Hackathons, startup competitions and scholarships, each with the project and the team behind it.',action('awards','Read the plates')],
+    ['jarvis','Intelligence assistant','Meet <em>JARVIS.</em>','Ask about my work, trace a result to its source, or find a project that fits your interests.',action('ask','Talk to JARVIS')],
+    ['contact','Tirana, Albania','What comes <em>next?</em>','I’m open to AI and machine learning roles, applied research and collaboration.',link('mailto:'+d.contact.email,'Email Mateos')+link('/media/mateos-sharka-portfolio-cv.pdf','Download CV')+link(d.contact.github,'GitHub')+link(d.contact.linkedin,'LinkedIn')]
   ];
-  return `<div id="journey"><div class="world-stage" id="world"><div class="world-poster"></div><div class="world-scrim"></div><button id="spatial-pin" hidden aria-label="Inspect focused exhibit">＋</button></div><section class="journey-ui" aria-label="Workshop journey">${panels.map(([k,title,copy,actions],i)=>`<section class="station" id="${stations[i][0]}" aria-labelledby="heading-${i}" data-poster="${posters[i]}"><div class="station-kicker"><i></i>${k}</div><${i?'h2':'h1'} id="heading-${i}">${title}</${i?'h2':'h1'}>${i===4?' <p id="project-line">'+esc(records[0].name)+'</p>':'<p>'+esc(copy)+'</p>'}<div class="station-actions">${actions}</div></section>`).join('')}</section><div class="route-controls"><button id="station-map" aria-label="Open station directory"><span class="map-symbol" aria-hidden="true">☷</span><span id="station-count">01 / ${String(stations.length).padStart(2,'0')}</span></button><nav aria-label="Journey stations">${stations.map(([id,label],i)=>`<a href="#${id}"><i></i><span>${label}</span></a>`).join('')}</nav><span class="travel-hint" id="travel-hint">Scroll to travel ↓</span></div><div class="journey-progress"></div><div class="world-tools"><button class="motion-setting" aria-pressed="false">Still mode</button><button class="sound-setting" aria-pressed="false">Sound off</button><a href="/portfolio/">Portfolio index ↗</a></div><div class="scene-message" role="status"></div></div>
+  const station=([id,k,title,copy,actions,study,r],i)=>{const tag=i?'h2':'h1';return `<section class="station${study?' study':''}" id="${id}" aria-labelledby="heading-${i}" data-poster="${poster(id)}"><p class="station-kicker">${k}</p><${tag} id="heading-${i}">${title}</${tag}>${study?`<p class="study-status">${esc(r.status||r.type)}</p>`:''}<p class="station-copy">${esc(copy)}</p>${study?`<div class="lab-console" data-study="${study}">${reading(study,config.lab)}</div>`:''}<div class="station-actions">${actions}</div></section>`;};
+  const projectList=u.chambers.map(c=>`<section><h3>${esc(c.name)}</h3><ul class="sheet-list">${c.exhibits.map(id=>`<li><a href="/doom/#${id}">${esc(names[id])}</a><span>${esc(u.exhibits[id].line)}</span></li>`).join('')}</ul></section>`).join('');
+  const title=t=>`<h2 id="sheet-title">${t}</h2>`,sheet=(name,html)=>`<template id="sheet-${name}">${html}</template>`;
+  return `<div id="journey"><div class="world-stage" id="world"><div class="world-poster"></div><div class="world-scrim"></div></div><section class="journey-ui" aria-label="Workshop journey">${panels.map(station).join('')}</section><div class="route-controls"><button id="station-map" aria-label="Open station directory"><span class="map-symbol" aria-hidden="true">☷</span><span id="station-count">1 / ${stations.length}</span></button><nav aria-label="Journey stations">${stations.map(([id,label])=>`<a href="#${id}"><i></i><span>${label}</span></a>`).join('')}</nav></div><div class="journey-progress"></div><div class="world-tools"><button class="motion-setting" aria-pressed="false">Still mode</button><button class="sound-setting" aria-pressed="false">Sound off</button></div><div class="scene-message" role="status"></div></div>
   <dialog class="sheet" id="notes" aria-labelledby="sheet-title"><div class="sheet-header"><span>Workshop records</span><button class="sheet-close" aria-label="Close record">×</button></div><div class="sheet-content"></div></dialog>
-  <template id="sheet-directory"><h2 id="sheet-title">Station directory</h2><div class="station-directory">${stations.map(([id,name],i)=>link('#'+id,'0'+(i+1)+'　'+name+' ↗')).join('')}${link('/doom/','The D.O.O.M. fortress ↗')}</div></template>
-  <template id="sheet-identity"><h2 id="sheet-title">Professional timeline</h2><p>${esc(d.biography.medium)}</p>${safeRows(d.timeline).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(x=>`<section><small>${esc(x.date)}</small><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p></section>`).join('')}${link('/background/','Education, experience and CV ↗')}<p><small>Helmet model: “Iron Man Helmet” by Ashwani-Tyagi, modified, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. <a href="https://sketchfab.com/3d-models/iron-man-helmet-4cb973027cfb430d8d815531dfad65fd">Source ↗</a></small></p></template>
-  <template id="sheet-purpose"><h2 id="sheet-title">From question to prototype</h2><p>My work moves between research, engineering and teaching. In White Lies I helped turn a statistical question into a reproducible analysis. At RoboTech I help students take their own prototypes through technical milestones.</p><h3>Entrepreneurship</h3><p>${esc(d.entrepreneurship[0].summary)}</p><h3>Next questions</h3><p>${esc(d.profile.availability)}</p>${link('/projects/agrosmart/','AgroSmart venture profile ↗')}</template>
-  <template id="sheet-capabilities"><h2 id="sheet-title">Engineering notes</h2>${[['Baseline and candidate','doom','Compare supervised and clustering models through shared contracts and reproducible experiments.'],['Spiking networks','tei-snn','Test event encoding against statistical and same-input neural controls.'],['Sampling and inference','white-lies','Trace a weighted estimate through validation, uncertainty and sensitivity checks.'],['AI application engineering','graft','Connect an evidence-based onboarding interface to the team platform.'],['Data and language','uniassist','Prepare an English-language university corpus for retrieval and NLP experiments.']].map(([n,s,t])=>`<section><h3>${n}</h3><p>${t}</p>${link('/projects/'+s+'/', 'View the implementation ↗')}</section>`).join('')}</template>
-  <template id="sheet-awards"><h2 id="sheet-title">Recognition</h2>${safeRows(d.achievements).map(x=>`<section>${x.date?`<small>${esc(x.date.replace('/',' to '))}</small>`:''}<h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p></section>`).join('')}${link('/portfolio/#archive','Archive ↗')}</template>
-  <template id="sheet-research"><h2 id="sheet-title">Research instruments</h2><label for="experiment">Experiment</label><select id="experiment">${d.projects.find(p=>p.slug==='tei-snn').benchmark.horizons.map(h=>`<option value="${h.id}">TEI-SNN · ${esc(h.label.toLowerCase())}</option>`).join('')}<option value="white">White Lies · expected score</option></select><div id="experiment-result" aria-live="polite"></div></template>
-  ${records.map(x=>{const p=d.projects.find(q=>q.slug===x.slug);return `<template id="sheet-project-${x.slug}"><h2 id="sheet-title">${esc(x.name)}</h2><p>${esc(x.summary)}</p>${[['Contribution',x.role],['Approach',x.method],['Architecture',p?.architecture?.[0]],['Tools',p?.technologies?.join(' · ')],['Project result',p?.metrics?.[0]?p.metrics[0].label+' · '+p.metrics[0].display+'. '+p.metrics[0].context:x.result],['Status',x.status],['Limitations',x.limitation]].filter(a=>a[1]).map(([k,v])=>`<h3>${k}</h3><p>${esc(v)}</p>`).join('')}${x.slug==='doom'?'<p>'+link('/doom/','Enter the fortress ↗')+'</p>':''}${link('/projects/'+x.slug+'/','Full case study and sources ↗')}</template>`}).join('')}
-  <script type="application/json" id="journey-config">${JSON.stringify(journeyConfig(d)).replaceAll('<','\\u003c')}</script>`;
+  ${sheet('directory',title('Station directory')+`<div class="station-directory">${stations.map(([id,name])=>go(id,name)+(id==='research'?`<div class="sub">${studies.map(([s,at])=>go(at,esc(short(paper(d,s))))).join('')}</div>`:'')).join('')}${link('/doom/','Doom Universe, all projects')}${link('/research/','Research index')}</div>`)}
+  ${sheet('identity',title('Professional timeline')+`<p>${esc(d.biography.medium)}</p>${safeRows(d.timeline).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(t=>`<section><small>${esc(t.date)}</small><h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p></section>`).join('')}${link('/background/','Education, experience and CV')}<p><small>Helmet model: “Iron Man Helmet” by Ashwani-Tyagi, modified, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. <a href="https://sketchfab.com/3d-models/iron-man-helmet-4cb973027cfb430d8d815531dfad65fd">Source</a>. ${esc(u.disclaimer)}</small></p>`)}
+  ${sheet('purpose',title('From question to prototype')+`<p>My work moves between research, engineering and teaching. In White Lies I helped turn a statistical question into a reproducible analysis. At RoboTech I help students take their own prototypes through technical milestones.</p><h3>Entrepreneurship</h3><p>${esc(d.entrepreneurship[0].summary)}</p><h3>Next questions</h3><p>${esc(d.profile.availability)}</p>${link('/projects/agrosmart/','AgroSmart venture profile')}`)}
+  ${sheet('capabilities',title('Engineering notes')+[['Baseline and candidate','doom','Compare supervised and clustering models through shared contracts and reproducible experiments.'],['Spiking networks','tei-snn','Test event encoding against statistical and same-input neural controls.'],['Sampling and inference','white-lies','Trace a weighted estimate through validation, uncertainty and sensitivity checks.'],['AI application engineering','graft','Connect an evidence-based onboarding interface to the team platform.'],['Data and language','uniassist','Prepare an English-language university corpus for retrieval and NLP experiments.']].map(([n,s,t])=>`<section><h3>${n}</h3><p>${t}</p>${link('/doom/#'+s,'Open the exhibit')}</section>`).join('')+`<h3>Skills</h3>${safeRows(d.skills).map(s=>`<p><b>${esc(s.title)}.</b> ${esc(s.items.map(i=>i.name).join(', '))}</p>`).join('')}`)}
+  ${sheet('awards',title('Recognition')+safeRows(d.achievements).map(a=>`<section>${a.date?`<small>${esc(a.date.replace('/',' to '))}</small>`:''}<h3>${esc(a.title)}</h3><p>${esc(a.summary)}</p></section>`).join('')+link('/portfolio/#archive','Archive'))}
+  ${sheet('projects',title('Projects')+`<p>Every project has an exhibit in the Doom Universe. Choose one to go straight to it.</p>${projectList}${link('/portfolio/','Read the project index instead')}<p><small>The mask is re-sculpted from “Dr doom avengers doomsday armor” by Madhesh03, modified, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://sketchfab.com/3d-models/dr-doom-avengers-doomsday-armor-9a0e2d05229e4d9cb8a090908667c519">Source</a>. ${esc(u.disclaimer)}</small></p>`)}
+  ${studies.map(([id])=>{const r=paper(d,id);return sheet(id,title(esc(r.title))+record(r)+link('/research/','All research'));}).join('')}
+  <script type="application/json" id="journey-config">${JSON.stringify(config).replaceAll('<','\\u003c')}</script>`;
 }
 export function indexPage(d){return work(d)+archive(d);}

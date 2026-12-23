@@ -147,7 +147,7 @@ def r_uniassist(k):
     for i in(4,9):cbox(k,'gold',(-.02+i*.004,-.012+i*.0034-.004,z+.056),(.016,.0012,.008),.0003)
     rod(k,'gold',(.085,-.05,b),(.085,-.05,b+.20),.004,10);rod(k,'gold',(.085,-.05,b+.195),(.02,-.045,b+.215),.003,8);torus(k,'gold',(-.018,-.045,b+.222),.046,.0045,48,10,rx=pi/2-.35)
     with k.at(-.018,-.045,b+.222,rx=pi/2-.35):revolve(k,'clear',[(0,-.007),(.025,-.005),(.043,0),(.025,.005),(0,.007)],40)
-def r_paradigmcart(k):
+def r_paradigmcart(k,shaft=True):
     b=base(k,.17,.035);cbox(k,'iron',(0,0,b+.020),(.26,.13,.040),.006);cbox(k,'steel',(0,0,b+.043),(.27,.14,.008),.002)
     for i,x in enumerate((-.096,-.032,.032,.096)):
         z=b+.047
@@ -161,7 +161,7 @@ def r_paradigmcart(k):
         if i==3:                                              # functional: nested cones, nothing stored
             for q in range(5):revolve(k,'copper' if q%2 else 'steel',[(.024,q*.020),(.010,q*.020+.026),(.008,q*.020+.026),(.021,q*.020)],28,(x,0,z))
         rod(k,'steel',(x,0,z+.112),(x,0,z+.150),.0045,8);torus(k,'gold',(x,0,z+.145),.010,.003,20,6,rx=pi/2)
-    rod(k,'steel',(-.135,0,b+.192),(.135,0,b+.192),.007,14);gear(k,'gold',(.150,0,b+.192),.040,24,.006,.012,ry=pi/2);gear(k,'steel',(-.150,0,b+.192),.030,18,.005,.012,ry=pi/2)
+    if shaft:rod(k,'steel',(-.135,0,b+.192),(.135,0,b+.192),.007,14);gear(k,'gold',(.150,0,b+.192),.040,24,.006,.012,ry=pi/2);gear(k,'steel',(-.150,0,b+.192),.030,18,.005,.012,ry=pi/2)
     cbox(k,'steel',(0,-.086,b+.020),(.17,.040,.006),.002)
     for i in range(4):cbox(k,'enamel',(-.057+i*.038,-.086,b+.031),(.026,.026,.016),.002)
 def r_whitelies(k):

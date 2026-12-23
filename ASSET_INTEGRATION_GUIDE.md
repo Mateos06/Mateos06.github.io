@@ -2,7 +2,7 @@
 
 ## Live portfolio integration
 
-The implemented site selects 26 catalog files for runtime use. The homepage loads AUREL first, KESTREL and ATRIUM on exhibit changes, workspace modules on explicit tour entry, the LUMEN widget on guide open and three gear meshes near contact. The asset registry lists the frontend subset and the independently generated presentation media. The renderer, scene controls and chapter behavior live in web/scene.mjs and web/app.mjs. See [the choreography](EXPERIENCE_CHOREOGRAPHY.md) and [integrated QA](QA_REPORT.md).
+The workshop loads `assets/environments/laboratory/` (three rooms with baked light, and the mask), the helmet, the AUREL engine, the KESTREL arm and the LUMEN widget. The hall, the reactor and the helmet come first; the other rooms and machines stream in while the visitor looks around. The fortress loads `assets/models/doom/` only when it is entered. `ASSET_REGISTRY.json` lists every shipped file. The earlier workshop rooms in `assets/environments/workshop/`, ATRIUM and the mechanical library stay in the repository as source assets and are no longer part of the home page.
 
 
 The audited set is ready for frontend development. Public release still needs a deployed-site check on physical mobile devices and Safari. The supplied Iron Man helmet rebuild is held outside the public package. The asset audit did not change the production site.
@@ -37,7 +37,3 @@ Use an application wrapper for global placement, scroll or cursor rotation. Rayc
 | Mechanical library | Use `components.json` for dimensions, local pivots and physics shapes. `mechanical-kit.mjs` accepts `tier: 'mobile'`. Attach compound shapes to the authored pivot, instance repeated opaque pieces, and avoid using the visual mesh for collisions. |
 
 Package-level contracts and downloadable previews are indexed in [the asset index](assets/models/README.md). AUREL, LUMEN, KESTREL and ATRIUM each use its own authored exhibit scale. Preserve nested transforms and use the registry size plus the workshop anchors for placement.
-
-### Live project content
-
-The ATRIUM hero and south gallery instance load the ParadigmCart screen capture on demand into Screen_Surface. The runtime uses an sRGB texture with flipY disabled and shares its material across those two instances. If the media request fails, the authored surface remains available. The case study renders the same source-linked capture as accessible HTML. The GLBs remain reusable for other projects.

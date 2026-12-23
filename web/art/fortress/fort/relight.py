@@ -11,11 +11,23 @@ for n,q in plan.A.items():
 obs=k.objects(mats);lights(sc);import looks;plan.A['lights']=[[round(float(v),3) for v in q] for q in looks.LIGHTS];json.dump(plan.A,open(here+'/anchors.json','w'))
 fig=doomstand.merged(here+'/../doom',1,9000,'figure');zmin=min(v.co.z for v in fig.data.vertices);fig.scale=(1.06,)*3;p=plan.A['doom']['p'];fig.location=(p[0],p[1],p[2]-zmin*1.06)
 DYN={'glass','conduit','glasspipe','led','ledgold','lamp','ember','clear'}
-avg={'wall':.115,'stone':.13,'web':.10,'floor':.045,'steel':.22,'gunmetal':.09,'iron':.05,'gold':.24,'velvet':(.010,.05,.028),'wood':.035,'leather':.03,'bookdark':.02,'bookred':(.05,.015,.013),'dark':.005,'rubber':.012}
+avg={'wall':.115,'stone':.13,'web':.10,'floor':.045,'steel':.22,'gunmetal':.09,'iron':.05,'gold':.24,'velvet':(.010,.05,.028),'wood':.035,'leather':.03,'bookdark':.02,'bookred':(.05,.015,.013),'dark':.005,'rubber':.012,'ivory':(.50,.44,.33),'ebony':.018,'copper':(.40,.20,.11),'enamel':(.008,.06,.035),'soil':.022,'stem':(.09,.15,.05),'leaf':(.04,.13,.035)}
 fl={}
 for n,c in avg.items():
     m=bpy.data.materials.new('flat_'+n);m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=(*(c if isinstance(c,tuple) else(c,c,c*.98)),1);b.inputs['Roughness'].default_value=1;b.inputs['Specular IOR Level'].default_value=0;fl[n]=m
 fig.data.materials.append(fl['iron'])
+# the centrepieces only cast their shadows and bounce light here; they are drawn live on the site
+import exhibits
+ex=exhibits.build();parts={}
+for (r,m),ps in ex.parts.items():
+    if m in DYN|{'clear','greenglass'}:continue
+    parts.setdefault(r,[]).extend(ps)
+for slug,nodes in exhibits.CAST.items():
+    q=plan.A['ex_'+slug]
+    for node,z in nodes:
+        V=[];F=[];n=0
+        for v,f in parts[node]:V.append(v);F+=[tuple(i+n for i in t) for t in f];n+=len(v)
+        me=bpy.data.meshes.new('cast');me.from_pydata(np.concatenate(V).tolist(),[],F);o=bpy.data.objects.new('cast',me);sc.collection.objects.link(o);me.materials.append(fl['gunmetal']);o.location=(q['p'][0],q['p'][1],q['p'][2]+z);o.rotation_euler[2]=math.atan2(q['f'][0],-q['f'][1])
 regs={'nave':('nave','dais')}.get(region,(region,));tgt=[]
 for (r,m),o in obs.items():
     if m in DYN:

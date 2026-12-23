@@ -51,10 +51,20 @@ def render(data):
 
     research = '# Research and publications\n\nGenerated from `content/portfolio.json`. Project metrics, methodology and contribution detail resolve from the linked case study.\n\n'
     for r in data['research']:
-        p = projects[r['projectId']]
-        research += f"## {r['title']}\n\n{r['summary']}\n\n**Type:** {r['type']}\n\n**Publication status:** {r['publicationStatus']}\n\n**Research questions:**\n\n" + bullets(r['questions'])
-        research += f"\n**Contribution:** {p['individualRole']}. See [{p['title']}](PROJECT_CASE_STUDIES.md) for individual scope, methods, results and limitations.\n\n[Research source]({r['url']})\n\n"
-    research += '## Publication policy\n\nNo peer-reviewed paper is represented as verified in this collection. A public research website, repository report or dataset is a distinct output from a journal or conference article. Add a ScholarlyArticle only after official title, author list, DOI, publisher and publication status are verified.\n'
+        p = projects.get(r.get('projectId'))
+        research += f"## {r['title']}\n\n{r['summary']}\n\n**Type:** {r['type']}\n\n**Publication status:** {r['publicationStatus']}\n\n"
+        if r.get('authors'):
+            research += f"**Authors:** {', '.join(r['authors'])}\n\n"
+        for key, title in [('venue', 'Venue'), ('date', 'Date'), ('isbn', 'ISBN'), ('doi', 'DOI')]:
+            if r.get(key):
+                research += f"**{title}:** {r[key]}\n\n"
+        research += f"### Abstract\n\n{r['abstract']}\n\n### Research questions\n\n" + bullets(r['questions']) + '\n### Methodology\n\n' + bullets(r['methodology']) + '\n### Findings\n\n' + bullets(r['findings'])
+        research += f"\n### Contribution\n\n{r['contribution']}\n\n"
+        if p:
+            research += f"See [{p['title']}](PROJECT_CASE_STUDIES.md) for the wider scope and limitations.\n\n"
+        if r['links']:
+            research += '**Sources:** ' + ' · '.join(f"[{title}]({url})" for title, url in r['links']) + '\n\n'
+    research += '## Publication policy\n\nOne conference paper is listed. Its title, authors and session were checked in the official Book of Abstracts and agenda; no DOI was found, so none is given. Everything else here is a report, a public research website, a repository or an unpublished manuscript, and is labelled that way. Add a DOI, publisher or journal only after it has been verified at its source.\n'
 
     inventory = '# Content inventory\n\nGenerated from `content/portfolio.json`. All listed public records are approved for content integration; this does not imply deployment.\n\n| Collection | Records | Integration |\n| --- | ---: | --- |\n'
     for key in ['projects', 'research', 'education', 'experience', 'entrepreneurship', 'achievements', 'skills', 'certifications', 'community', 'timeline', 'currentWork', 'articles', 'assets']:
@@ -93,16 +103,21 @@ def validate(data):
         for item in collection:
             refs = item.get('projectIds', []) + ([item['projectId']] if 'projectId' in item else [])
             assert all(ref in project_ids for ref in refs), f"Broken relation: {item['id']}"
+    ventures = {v['id'] for v in data['entrepreneurship']}
+    for r in data['research']:
+        assert ('projectId' in r) != ('ventureId' in r), f"{r['id']}: needs one project or one venture"
+        assert r.get('ventureId', 'venture-agrosmart') in ventures, f"{r['id']}: unknown venture"
+        for key in ['title', 'type', 'status', 'publicationStatus', 'questions', 'abstract', 'methodology', 'findings', 'contribution']:
+            assert r.get(key), f"{r['id']}: missing {key}"
+        assert not r.get('authors') or 'Mateos Sharka' in r['authors'], f"{r['id']}: check the author list"
+        assert all(len(link) == 2 and link[1].startswith('https://') for link in r['links']), f"{r['id']}: broken link"
+        assert not r.get('doi') or r['doi'].startswith('10.'), f"{r['id']}: a DOI must be a real identifier"
     for group in data['skills']:
         for skill in group['items']:
             assert all(ref in project_ids for ref in skill['projectIds']), 'Broken skill evidence'
     for asset in data['assets']:
         assert all(ref in all_ids for ref in asset['relatedIds']), f"Broken asset relation: {asset['id']}"
     assert all(ref in project_ids for ref in data['home']['featuredProjectIds'])
-    # The ATRIUM gallery holds up to eight chambers; AgroSmart and VROYT resolve to their venture and collaboration records.
-    gallery = data['home']['galleryOrder']
-    assert 1 <= len(gallery) <= 8 and len(gallery) == len(set(gallery)), 'Gallery needs one to eight unique entries'
-    assert all(s in {p['slug'] for p in data['projects']} | {'agrosmart', 'vroyt'} for s in gallery), 'Unknown gallery entry'
     assert all(ref in all_ids for ref in data['home']['researchIds'])
     p = next(p for p in data['projects'] if p['id'] == 'white-lies')
     assert {'Data Science', 'Research'}.issubset(p['categories'])
@@ -127,6 +142,24 @@ def validate(data):
     assert data['resume']['downloadUrl'] is None, 'Sanitized CV must be supplied before linking'
 
 
+def validate_universe(data):
+    universe = json.loads((ROOT / 'content/universe.json').read_text(encoding='utf-8'))
+    demos = json.loads((ROOT / 'content/demos.json').read_text(encoding='utf-8'))
+    order = [e for c in universe['chambers'] for e in c['exhibits']]
+    slugs = {p['slug'] for p in data['projects']} | {'agrosmart', 'vroyt'}
+    assert len(order) == len(set(order)) and set(order) == slugs == set(universe['exhibits']), 'Every project needs exactly one exhibit'
+    assert all(1 <= len(c['exhibits']) <= 2 for c in universe['chambers']), 'One or two projects per chamber'
+    for slug, x in universe['exhibits'].items():
+        for key in ['name', 'line', 'object', 'architecture', 'contribution', 'results', 'demo']:
+            assert x.get(key), f'{slug}: missing {key}'
+    # The exhibits take their figures from the same records as the case studies.
+    white = {m['id']: m for m in next(p for p in data['projects'] if p['id'] == 'white-lies')['metrics']}
+    assert round(demos['white-lies']['score'] * 100, 3) == white['white-score']['value']
+    assert [round(x * 100, 3) for x in demos['white-lies']['ci']] == white['white-score']['confidenceInterval']
+    # Conference 2026 second place belongs to the KrestonAlbania CRM and to nothing else.
+    assert 'Tech Trek' not in json.dumps(universe), 'CIT Tech Trek does not belong to an exhibit'
+
+
 def main():
     parser = argparse.ArgumentParser()
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -135,6 +168,7 @@ def main():
     args = parser.parse_args()
     data = json.loads((ROOT / 'content/portfolio.json').read_text(encoding='utf-8'))
     validate(data)
+    validate_universe(data)
     views = render(data)
     for name, content in views.items():
         path = ROOT / name

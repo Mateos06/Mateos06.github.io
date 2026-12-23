@@ -9,13 +9,16 @@
     "test": "node web/qa.mjs && node web/qa-fortress.mjs",
     "test:fortress": "node web/qa-fortress.mjs",
     "test:worker": "node --test worker/test.mjs",
+    "test:demos": "node --test web/demos.test.mjs",
     "audit": "node web/audit-dist.mjs",
-    "check": "python scripts/content.py --check && npm run test:worker && npm run build && npm run audit"
+    "check": "python scripts/content.py --check && npm run test:worker && npm run test:demos && npm run build && npm run audit"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.0",
     "@fontsource-variable/grenze-gotisch": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
     "@fontsource/instrument-serif": "^5.2.0",
+    "@fontsource/marcellus": "^5.3.1",
     "three": "0.187.0"
   },
   "devDependencies": {

@@ -3,7 +3,7 @@
 Generated from `content/portfolio.json`. Month and year precision are retained; collection dates and data dates are distinct.
 
 - **2021-09** — High school studies: Began at Zyber Sharka High School.
-- **2022** — English qualification: Cambridge English First, B2, supplied by Mateos.
+- **2022** — English qualification: Cambridge English First, B2.
 - **2024-06** — School completion and volunteering: Graduated high school; began Albanian Red Cross volunteering.
 - **2024-10** — AI undergraduate studies: Began BSc in Artificial Intelligence at Metropolitan University of Tirana.
 - **2025-01** — Robotics mentorship: Began mentoring RoboTech student engineering teams.
@@ -12,6 +12,7 @@ Generated from `content/portfolio.json`. Month and year precision are retained; 
 - **2026-04** — AgroSmart recognition: Student StartUp Competition First Place / Best Idea & Implementation.
 - **2026-05/2026-06** — Professional learning: Completed the supplied LinkedIn Learning certification series.
 - **2026-06** — Migration analysis: Repository contribution to Albania’s Brain Drain research write-up.
+- **2026-06-04/2026-06-05** — AgroSmart conference paper: Co-authored paper at the 6th ICITTBT, Canadian Institute of Technology, Tirana.
 - **2026-10** — Machine Learning specialization: Began Holberton specialization with AADF National Scholarship.
 - **2026-10** — Construction technology recognition: Kantora won Innovation Bootcamp Albania, Gener 2 challenge.
 - **2026-11-07/2026-11-15** — White Lies contributions: Project organization, statistical implementation, notebook, reporting and publication tooling; games studied date to March 2025.

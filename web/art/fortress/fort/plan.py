@@ -1,4 +1,4 @@
-"""The fortress: nave, four machine chambers, throne dais and crypt. Blender axes, metres. y=-15 is the gate, y=+15 the throne wall."""
+"""The fortress: a great hall, four project chambers beside it, three more in the crypt, and the throne. Blender axes, metres. y=-15 is the gate, y=+15 the throne wall."""
 import json,random
 from forge import *
 A={}                                                    # anchors the site needs: screens, plates, relic seats
@@ -165,103 +165,136 @@ def shell(k,s,y0,y1,name):
     for z,r in((6.05,.10),(5.80,.055),(.32,.07)):
         tube(k,'steel',[(s*(x1-.22),y0+.3,z),(s*(x1-.22),y1-.3,z)],r,12)
         for y in np.arange(y0+.9,y1-.2,1.6):torus(k,'gunmetal',(s*(x1-.22),y,z),r+.012,.018,18,6,rx=pi/2)
-def data_chamber(k):
-    k.region='west';x=-8.25
-    for i,y in enumerate((-9.05,-8.05,-6.72,-3.28,-1.95,-.95)):rack(k,-11.0,y,-pi/2 if False else pi/2,seed=i)
-    for i,xx in enumerate((-10.2,-9.2)):rack(k,xx,-9.32,pi,seed=20+i) if False else rack(k,xx,-9.32,pi,seed=20+i)
-    for s in(-1,1):cbox(k,'steel',(x+s*.33,-4.95,1.02),(.07,7.9,.10),.014);cbox(k,'gold',(x+s*.33,-4.95,1.075),(.018,7.86,.014),.003)
-    for y in np.arange(-8.6,-1.0,.36):cbox(k,'gunmetal',(x,y,.985),(.62,.05,.035),.008)
-    for y in(-8.3,-6.6,-3.3,-1.6):
-        for s in(-1,1):cbox(k,'iron',(x+s*.33,y,.5),(.09,.09,1.0),.014);cbox(k,'iron',(x+s*.33,y,.03),(.24,.24,.06),.014)
-        cbox(k,'iron',(x,y,.42),(.6,.05,.05),.01)
-    # ingest throat: the CSV enters here
-    revolve(k,'steel',[(.36,0),(.36,.10),(.42,.14),(.42,.22),(.50,.42),(.66,.62),(.70,.66),(.66,.70),(.60,.64),(.44,.44),(.34,.22),(.34,0)],44,(x,-9.78,1.38),rx=-pi/2);bolts(k,'gunmetal',(x,-9.58,1.38),.40,16,.022,.03,rx=-pi/2);torus(k,'gold',(x,-9.12,1.38),.685,.018,48,8,rx=pi/2)
-    revolve(k,'dark',[(0,.02),(.35,.02)],32,(x,-9.76,1.38),rx=-pi/2)
-    # reader ring and profiler gate
-    for y,R,t in((-7.35,.62,.055),(-4.95,.98,.085)):
-        torus(k,'steel',(x,y,1.22),R,t,64,12,rx=pi/2);torus(k,'gold',(x,y-t*1.02,1.22),R,.014,64,6,rx=pi/2);torus(k,'gunmetal',(x,y,1.22),R+t*1.5,t*.6,64,8,rx=pi/2);bolts(k,'gunmetal',(x,y+t*.8,1.22),R,18,.02,.03,rx=-pi/2)
-        cbox(k,'iron',(x,y,.14),(R*1.5,.42,.28),.03)
-        for s in(-1,1):cbox(k,'steel',(x+s*(R+.16),y,.66),(.16,.26,1.3),.03);cbox(k,'iron',(x+s*(R+.16),y,.10),(.34,.46,.20),.03)
-    for i in range(12):
-        b=i/12*2*pi+pi/12;cbox(k,'gunmetal',(x+1.16*cos(b),-4.95,1.22+1.16*sin(b)),(.20,.20,.13),.02,ry=-b)
-    # sorting trays
-    for s,m in((-1,'steel'),(1,'gold')):
-        cbox(k,'iron',(x+s*.62,-1.35,.34),(.95,1.35,.68),.03);cbox(k,m,(x+s*.62,-1.35,.70),(1.0,1.4,.05),.012)
+# ---- seats: every project stands on its own plinth, facing the place a visitor stops
+SEATS={'doom':(-8.85,-7.5,'west'),'oncologic':(-8.85,-2.5,'west'),'agrosmart':(8.85,-2.5,'east'),'kantora':(8.85,-7.5,'east'),'white-lies':(-8.85,2.5,'west'),'brain-drain':(-8.85,7.5,'west'),'vroyt':(8.85,7.5,'east'),'energyshield':(8.85,2.5,'east'),
+  'graft':(-5.2,21.35,'crypt'),'smart-ambulance':(-5.2,27.05,'crypt'),'uniassist':(0,27.05,'crypt'),'paradigmcart':(0,20.75,'crypt'),'tei-snn':(5.2,20.75,'crypt'),'tipping-point':(5.2,27.05,'crypt')}
+FACE={'graft':(0,-1),'smart-ambulance':(0,-1),'uniassist':(0,-1),'paradigmcart':(0,1),'tei-snn':(0,1),'tipping-point':(0,-1)}
+def plinth(k,slug):
+    x,y,reg=SEATS[slug];k.region=reg;fx,fy=FACE.get(slug,(-1 if x>0 else 1,0));rz=math.atan2(fx,-fy);r=1.02;h=.46
+    with k.at(x,y,0,rz=rz):                              # local -y looks at the visitor
+        revolve(k,'stone',[(0,0),(r*1.32,0),(r*1.32,.09),(r*1.26,.13),(r*1.14,.135),(r*1.14,.19),(r*1.08,.23),(r,.235)],8,ph=pi/8);revolve(k,'iron',[(r*.98,.23),(r*.98,h-.07),(r*1.03,h-.05),(r*1.03,h-.012),(r*.99,h),(0,h)],64)
+        revolve(k,'gold',[(r*1.034,h-.040),(r*1.046,h-.030),(r*1.034,h-.020)],64);revolve(k,'conduit',[(r*.90,h+.004),(r*.935,h+.004)],64);revolve(k,'steel',[(r*.94,h+.001),(r*.94,h+.012),(r*.985,h+.012),(r*.99,h)],64)
+        for i in range(16):
+            b=(i+.5)/16*2*pi
+            if abs(math.atan2(sin(b+pi/2),cos(b+pi/2)))>.42:cbox(k,'gunmetal',(r*.985*cos(b),r*.985*sin(b),.31),(.05,.10,.13),.014,rz=b)
+        cbox(k,'iron',(0,-r*1.10,.27),(1.02,.16,.30),.03,rx=.0);cbox(k,'steel',(0,-r*1.19,.335),(1.06,.05,.31),.014,rx=-.62)
+    n=np.array([fx*cos(.62)*1.,fy*cos(.62),sin(.62)]);c=np.array([x+fx*r*1.19,y+fy*r*1.19,.335])+n*.030;anchor('plate_'+slug,c,n,w=.96,h=.25);anchor('ex_'+slug,(x,y,h),(fx,fy,0),r=r)
+def atlas(k):
+    """round table in the hall with the fortress plan cut into its top"""
+    k.region='nave';y=-8.0
+    revolve(k,'stone',[(0,0),(1.30,0),(1.30,.10),(1.22,.15),(1.12,.16),(1.12,.22),(0,.22)],8,(0,y,0),ph=pi/8);revolve(k,'iron',[(.86,.22),(.86,.30),(.50,.40),(.34,.52),(.32,.62),(.50,.74),(1.05,.80),(1.12,.82)],48,(0,y,0))
+    for i in range(8):b=i/8*2*pi+pi/8;k.add('steel',*fin(0,y,b))
+    revolve(k,'gunmetal',[(1.12,.80),(1.20,.83),(1.20,.90),(1.15,.93),(1.06,.93),(1.04,.905),(0,.905)],72,(0,y,0));revolve(k,'gold',[(1.202,.85),(1.216,.865),(1.202,.88)],72,(0,y,0))
+    q=.030;cy=lambda v:y+(v-7.2)*q*1.0;W=[(-5,-15,-5,15),(5,-15,5,15),(-11.5,-10,-11.5,10),(11.5,-10,11.5,10),(-5,-15,5,-15),(-5,15,5,15),(-11.5,0,-5,0),(5,0,11.5,0),(-11.5,-10,-5,-10),(5,-10,11.5,-10),(-11.5,10,-5,10),(5,10,11.5,10),(-7.5,17,7.5,17),(-7.5,30,7.5,30),(-7.5,17,-7.5,30),(7.5,17,7.5,30),(-2.5,17,-2.5,20.6),(2.5,17,2.5,20.6),(-2.5,26.3,-2.5,30),(2.5,26.3,2.5,30)]
+    for a,b,c,d in W:cbox(k,'steel',((a+c)/2*q,(cy(b)+cy(d))/2,.925),(abs(c-a)*q+.014,abs(cy(d)-cy(b))+.014,.045),.004)
+    anchor('atlas',(0,y,.93),(0,-1,0),q=q,mid=7.2)
+def bookcase(k,x,y,rz,L,seed,h=2.7,shelves=5,both=False):
+    R0=random.Random(seed)
+    with k.at(x,y,0,rz=rz):
+        cbox(k,'wood',(0,0,.09),(L,.50,.18),.02);cbox(k,'wood',(0,0,h+.02),(L+.12,.56,.11),.03);cbox(k,'dark',(0,0 if both else .20,h/2+.1),(L-.1,.03,h-.2),.008)
+        cols=max(1,round(L/1.15))
+        for s in range(cols+1):cbox(k,'wood',(-L/2+.05+s*(L-.1)/cols,0,h/2+.08),(.08,.48,h-.1),.014)
+        for sh in range(shelves):
+            z=.18+sh*(h-.2)/shelves;cbox(k,'wood',(0,0,z),(L-.12,.45,.042),.010)
+            for side in((1,-1) if both else(1,)):
+                for col in range(cols):
+                    a=-L/2+.13+col*(L-.1)/cols;xe=a+(L-.1)/cols-.20
+                    while a<xe:
+                        t=R0.uniform(.030,.078);bh=R0.uniform(.60,.86)*(h-.2)/shelves;d=R0.uniform(.15,.20) if both else R0.uniform(.22,.32)
+                        if R0.random()<.07:a+=R0.uniform(.05,.16);continue
+                        m=R0.choice(['leather','leather','velvet','bookdark','bookdark','bookred']);cy=side*(-.215+d/2);pbox(k,m,(a+t/2,cy,z+.022+bh/2),(t,d,bh),('-z',))
+                        if R0.random()<.7:
+                            for f in(.2,.8):pbox(k,'gold',(a+t/2,side*-.217,z+.022+bh*f),(t*.9,.004,.007),('-x','+x','-z','+z'))
+                        a+=t+.004
+def king(k,mat,x,y,s):
+    revolve(k,mat,[(0,0),(.052*s,0),(.052*s,.012*s),(.047*s,.018*s),(.049*s,.026*s),(.040*s,.034*s),(.028*s,.046*s),(.021*s,.075*s),(.018*s,.115*s),(.020*s,.135*s),(.031*s,.140*s),(.031*s,.146*s),(.022*s,.150*s),(.024*s,.156*s),(.033*s,.196*s),(.029*s,.203*s),(.010*s,.212*s),(0,.213*s)],40,(x,y,0));cbox(k,mat,(x,y,.232*s),(.010*s,.010*s,.042*s),.002*s);cbox(k,mat,(x,y,.236*s),(.030*s,.010*s,.010*s),.002*s)
+def dial(k,x,y,z,R,face,ticks=24,hand=.7,mat='steel'):
+    """instrument face on a wall; face is the outward direction"""
+    rz=math.atan2(face[0],-face[1])
+    with k.at(x,y,z,rz=rz):
+        torus(k,mat,(0,-.05,0),R,.045,44,8,rx=pi/2);revolve(k,'dark',[(R*.98,0),(0,0)],40,(0,-.02,0),rx=pi/2);torus(k,'gold',(0,-.075,0),R*.93,.010,44,6,rx=pi/2)
+        for i in range(ticks):b=i/ticks*2*pi;L=.12 if i%6==0 else .06;cbox(k,'gold' if i%6==0 else 'steel',(R*(.86-L/2)*cos(b),-.045,R*(.86-L/2)*sin(b)),(R*L,.012,.016 if i%6==0 else .008),.002,ry=-b)
+        cbox(k,'gold',(R*.36*cos(hand),-.060,R*.36*sin(hand)),(R*.78,.012,.024),.003,ry=-hand);revolve(k,'gold',[(0,.03),(.05,.02),(.055,0)],20,(0,-.05,0),rx=pi/2)
+def intelligence(k):
+    k.region='west'
+    for i,y in enumerate((-9.35,-8.75,-6.25,-5.65,-4.35,-3.75,-1.25,-.65)):rack(k,-11.08,y,pi/2,seed=i)
     for i in range(7):
-        y=-9+i*1.35;tube(k,'rubber',[(-10.6,y,2.85),(-10.4,y,3.6+.1*(i%3)),(-9.9,y+.1,4.4),(-9.2,y+.3,5.0+.12*(i%2)),(-8.6,y+.4,5.9)],.026,7)
-    anchor('data',(x,-4.95,1.22),(1,0,0));anchor('plate_data',(-6.35,-8.45,1.25),(1,0,0));anchor('track',(x,-9.1,1.12),(0,1,0),length=7.4)
-def lab(k):
-    k.region='east';x,y=8.55,-4.95
-    cbox(k,'iron',(x,y,.10),(2.7,6.2,.20),.03);cbox(k,'gunmetal',(x,y,.43),(2.42,5.9,.52),.03);cbox(k,'steel',(x,y,.735),(2.62,6.1,.09),.02);cbox(k,'dark',(x,y,.785),(2.26,5.76,.02),.004)
-    for s in(-1,1):cbox(k,'gold',(x+s*1.17,y,.79),(.022,5.84,.018),.004);cbox(k,'gold',(x,y+s*2.91,.79),(2.36,.022,.018),.004)
-    for i in range(9):
-        for s in(-1,1):cbox(k,'steel',(x+s*1.22,y-2.6+i*.65,.43),(.05,.10,.50),.012)
-    for s in(-1,1):
-        cbox(k,'steel',(x+s*1.36,y,.80),(.09,6.2,.07),.014);cbox(k,'gold',(x+s*1.36,y,.838),(.022,6.16,.012),.003)
-        for q in np.linspace(-2.7,2.7,7):cbox(k,'iron',(x+s*1.33,y+q,.70),(.10,.10,.16),.014)
-    for i,(yy,zz,R,t,m) in enumerate(((-7.9,2.0,.78,22,'steel'),(-6.35,1.62,.56,16,'gunmetal'),(-2.1,1.9,.82,23,'steel'),(-3.6,1.6,.55,16,'gunmetal'))):gear(k,m,(11.22,yy,zz),R,t,.08,.12,ry=pi/2)
-    for i,yy in enumerate((-9.05,-8.35,-7.65)):bell(k,6.75+i*.0,yy,.95)
-    cbox(k,'iron',(6.75,-8.35,.45),(.62,2.3,.90),.03);cbox(k,'steel',(6.75,-8.35,.92),(.70,2.4,.05),.012)
-    for i,yy in enumerate((-1.7,-1.0)):rack(k,11.0,yy,-pi/2,seed=40+i)
-    anchor('lab',(x,y,.80),(-1,0,0));anchor('plate_lab',(6.32,-1.15,1.25),(-1,0,0))
+        y=-9.2+i*1.35;tube(k,'rubber',[(-10.9,y,2.32),(-10.7,y,3.0+.1*(i%3)),(-10.3,y+.1,3.9),(-9.9,y+.3,4.6+.12*(i%2)),(-9.6,y+.4,5.4)],.028,7)
+    for y in(-7.5,-2.5):
+        torus(k,'steel',(-8.85,y,4.45),.86,.05,56,10);torus(k,'gold',(-8.85,y,4.38),.86,.012,56,6);torus(k,'conduit',(-8.85,y,4.392),.78,.016,56,6)
+        for i in range(6):b=i/6*2*pi;rod(k,'iron',(-8.85+.86*cos(b),y+.86*sin(b),4.48),(-8.85+.30*cos(b),y+.30*sin(b),6.2),.014,6)
+    for y,h in((-9.55,1),(-.45,-1)):gear(k,'gunmetal',(-7.6,y,2.3),.62,18,.08,.12,rx=pi/2);gear(k,'steel',(-8.75,y,2.95),.46,14,.07,.12,rx=pi/2)
+    cbox(k,'iron',(-9.75,-5.0,.45),(1.5,.62,.90),.03);cbox(k,'steel',(-9.75,-5.0,.92),(1.6,.70,.05),.012)
+    for i in range(3):revolve(k,'gunmetal',[(.10,0),(.10,.02),(.03,.05),(.025,.20),(.05,.24),(.05,.28),(0,.29)],20,(-10.2+i*.45,-5.0,.945));revolve(k,'led',[(.034,.285),(.034,.30),(0,.305)],16,(-10.2+i*.45,-5.0,.945))
+def innovation(k):
+    k.region='east';R=random.Random(3)
+    for y in(-9.0,-5.0,-1.0):                              # planted troughs under the windows
+        cbox(k,'wood',(11.05,y,.30),(.62,1.55 if y==-5 else 1.3,.60),.03);cbox(k,'iron',(11.05,y,.61),(.68,1.62 if y==-5 else 1.36,.05),.012);cbox(k,'soil',(11.05,y,.625),(.54,1.46 if y==-5 else 1.2,.04),.02)
+        for i in range(11):
+            px,py=11.05+R.uniform(-.2,.2),y+R.uniform(-.55,.55);h=R.uniform(.45,1.05);b=R.uniform(0,6.28);tube(k,'stem',[(px,py,.62),(px+.04*cos(b),py+.04*sin(b),.62+h*.5),(px+.12*cos(b),py+.12*sin(b),.62+h)],.008,5)
+            for j in range(6):q=j/6;c=b+j*2.4;leafy(k,(px+.10*q*cos(b),py+.10*q*sin(b),.70+h*(.25+.72*q)),(cos(c),sin(c),.55),.24*(1.15-q*.6),.10)
+    # drafting table with a rolled plan and a model crane arm on the wall
+    cbox(k,'wood',(9.6,-5.0,.93),(1.7,.86,.05),.012,ry=0,rx=.0)
+    for sx in(-1,1):
+        for sy in(-1,1):cbox(k,'iron',(9.6+sx*.74,-5.0+sy*.34,.46),(.06,.06,.92),.01)
+    cbox(k,'ivory',(9.55,-5.0,.960),(1.15,.62,.006),.002);revolve(k,'ivory',[(0,-.36),(.035,-.36),(.035,.36),(0,.36)],16,(10.22,-5.0,.99),rx=pi/2)
+    for i in range(4):cbox(k,'steel',(9.18+i*.24,-4.95,.99+.03*i),(.12,.20,.06+.06*i),.006)
+    for y0 in(-9.62,-.38):
+        s=1 if y0<-5 else -1
+        for z in(1.2,2.3,3.4):rod(k,'gold',(6.7,y0+s*.18,z),(10.4,y0+s*.18,z),.024,8)
+        for x in(6.9,8.1,9.3,10.3):rod(k,'gold',(x,y0+s*.18,.02),(x,y0+s*.18,3.75),.026,8)
+        for a,b in((6.9,8.1),(9.3,10.3)):rod(k,'gold',(a,y0+s*.18,1.2),(b,y0+s*.18,2.3),.016,6)
+        cbox(k,'wood',(8.6,y0+s*.30,2.36),(3.6,.36,.045),.008)
+def leafy(k,p,d,L,w):
+    p=np.array(p,float);d=np.array(d,float);d/=np.linalg.norm(d);s=np.cross(d,(0,0,1.));s/=np.linalg.norm(s)+1e-9;u=np.cross(s,d);V=[];F=[];n=5
+    for i in range(n+1):
+        t=i/n;q=w*sin(pi*t**.8)*.5;c=p+d*L*t-u*L*.22*t*t
+        for e,z in((-1,.2),(0,0),(1,.2)):V.append(c+s*q*e+u*q*z)
+    for i in range(n):
+        for j in(0,1):a=i*3+j;F.append((a,a+1,a+4,a+3))
+    k.add('leaf',V,F);k.add('leaf',[v-u*.002 for v in V],[tuple(reversed(f)) for f in F])
+def strategy(k):
+    k.region='west'
+    # chequered court let into the floor, with two tall kings
+    for y0 in(2.5,7.5):
+        for i in range(8):
+            for j in range(8):
+                x,y=-8.85+(i-3.5)*.56,y0+(j-3.5)*.56
+                if math.hypot(x+8.85,y-y0)<1.42 or x<-11.1:continue
+                pbox(k,'ivory' if (i+j)%2 else 'ebony',(x,y,.004),(.552,.552,.010),('-z','-x','+x','-y','+y'))
+    for y,m in((.95,'ivory'),(9.05,'ebony')):revolve(k,'stone',[(0,0),(.42,0),(.42,.30),(.36,.34),(0,.34)],8,(-10.75,y,0),ph=pi/8);kk=k.at(0,0,.34);kk.__enter__();king(k,m,-10.75,y,7.2);kk.__exit__()
+    # campaign map on the far wall
+    cbox(k,'iron',(-11.36,5.0,2.0),(.10,3.1,2.05),.03);cbox(k,'ivory',(-11.30,5.0,2.0),(.02,2.84,1.80),.004)
+    for q in(-1,1):cbox(k,'gold',(-11.29,5.0+q*1.46,2.0),(.05,.05,1.9),.01);cbox(k,'gold',(-11.29,5.0,2.0+q*.94),(.05,2.96,.05),.01)
+    # the border, simplified from longitude and latitude
+    B=[(20.02,39.69),(20.00,39.80),(19.85,40.04),(19.42,40.26),(19.30,40.42),(19.48,40.45),(19.33,40.65),(19.38,40.92),(19.50,41.25),(19.44,41.40),(19.52,41.58),(19.60,41.76),(19.37,41.86),(19.45,42.02),(19.28,42.18),(19.48,42.45),(19.66,42.62),(19.80,42.47),(20.07,42.56),(20.20,42.34),(20.52,42.21),(20.59,41.88),(20.46,41.55),(20.54,41.40),(20.50,41.23),(20.70,40.92),(20.98,40.86),(21.06,40.67),(20.95,40.46),(20.76,40.40),(20.66,40.10),(20.40,40.05),(20.30,39.80),(20.20,39.64)]
+    P=[(-(a-20.15)*.755*.56,(b-41.1)*.56) for a,b in B];tube(k,'bookred',[(-11.285,5.0+a,2.0+b) for a,b in P],.011,6,(1,0,0),True)
+    for a,b in((.14,.13),(.24,.55),(.26,-.36),(.02,-.29)):revolve(k,'gold',[(0,.03),(.02,.02),(.024,0)],12,(-11.29,5.0+a,2.0+b),ry=pi/2)
+    cbox(k,'wood',(-10.55,5.0,.42),(.9,1.9,.84),.03);cbox(k,'velvet',(-10.55,5.0,.86),(.98,2.0,.05),.015)
+    for i in range(5):king(k,'ivory' if i%2 else 'ebony',-10.55,4.35+i*.32,1.25) if False else revolve(k,'ivory' if i%2 else 'ebony',[(0,0),(.06,0),(.06,.02),(.03,.05),(.022,.14),(.045,.16),(.03,.18),(.042,.23),(0,.27)],20,(-10.55,4.35+i*.32,.885))
+def environment(k):
+    k.region='east'
+    for y,z,R,h in((1.0,2.05,.44,2.0),(5.0,2.35,.66,.9),(9.0,2.05,.44,-.4)):dial(k,11.34,y,z,R,(-1,0),24,h)
+    for y in(.62,9.38):                                    # flues with collars
+        for x in(9.4,10.2):
+            revolve(k,'gunmetal',[(.24,0),(.24,.10),(.17,.16),(.17,5.6)],24,(x,y,0))
+            for z in(1.0,2.4,3.8):torus(k,'steel',(x,y,z),.18,.022,24,6)
+        revolve(k,'ember',[(0,.0),(.11,.0)],16,(9.4,y+(.176 if y<5 else -.176),.62),rx=(-pi/2 if y<5 else pi/2));torus(k,'steel',(9.4,y+(.17 if y<5 else -.17),.62),.12,.022,20,6,rx=pi/2)
+    # core samples and weather mast
+    cbox(k,'iron',(10.7,5.0,.38),(.7,2.2,.76),.03);cbox(k,'steel',(10.7,5.0,.785),(.78,2.3,.05),.012)
+    for i in range(5):
+        yy=4.15+i*.42
+        for j,(m,h) in enumerate((('soil',.10),('stone',.12),('gold' if i==2 else 'stone',.05),('stone',.16),('gunmetal',.10))):revolve(k,m,[(.055,0),(.055,h),(0,h)],18,(10.7,yy,.81+sum((.10,.12,.05,.16,.10)[:j])))
+        revolve(k,'clear',[(.068,0),(.068,.60),(0,.60)],20,(10.7,yy,.81));revolve(k,'steel',[(.075,.59),(.075,.63),(0,.64)],20,(10.7,yy,.81))
+    for y in(2.5,7.5):
+        torus(k,'steel',(8.85,y,4.35),.98,.045,56,10);torus(k,'conduit',(8.85,y,4.30),.90,.014,56,6)
+        for i in range(4):b=i/4*2*pi+pi/4;chain(k,'iron',(8.85+.98*cos(b),y+.98*sin(b),4.4),(8.85+.2*cos(b),y+.2*sin(b),6.1),.15,.010)
 def bell(k,x,y,z):
     revolve(k,'gold',[(0,0),(.20,0),(.20,.025),(.17,.045),(0,.045)],28,(x,y,z));revolve(k,'clear',[(.155,.045),(.155,.26),(.14,.34),(.09,.41),(.02,.44),(0,.44)],24,(x,y,z));revolve(k,'steel',[(0,.43),(.018,.44),(.028,.47),(0,.495)],12,(x,y,z))
     gear(k,'steel',(x,y,z+.17),.075,12,.014,.02,rx=pi/2);rod(k,'steel',(x,y,z+.04),(x,y,z+.17),.010,8)
-def core(k):
-    k.region='west';x,y=-8.75,5.0
-    revolve(k,'iron',[(0,0),(1.95,0),(1.95,.12),(1.86,.18),(1.74,.20),(1.74,.36),(1.80,.42),(1.80,.52),(1.70,.58),(.62,.58),(.58,.66),(.44,.70)],64,(x,y,0));revolve(k,'gold',[(1.81,.44),(1.83,.47),(1.81,.50)],64,(x,y,0));bolts(k,'gunmetal',(x,y,.58),1.58,30,.028,.03)
-    revolve(k,'steel',[(.44,4.30),(.60,4.34),(.66,4.44),(1.55,4.48),(1.66,4.56),(1.66,4.78),(1.55,4.88),(1.0,5.0),(.72,5.35),(.60,5.9),(.60,6.7)],64,(x,y,0));bolts(k,'gunmetal',(x,y,4.88),1.44,24,.028,.04)
-    for r in(.46,):
-        for z in(.72,1.6,2.5,3.4,4.28):torus(k,'steel',(x,y,z),.46,.028,44,8)
-    for i in range(5):
-        b=i/5*2*pi+pi/10;cx,cy=x+1.18*cos(b),y+1.18*sin(b)
-        revolve(k,'steel',[(.23,.58),(.23,.70),(.19,.76),(.165,.76)],24,(cx,cy,0));revolve(k,'steel',[(.165,4.05),(.20,4.05),(.24,4.12),(.24,4.48)],24,(cx,cy,0));revolve(k,'clear',[(.15,.76),(.15,4.05)],20,(cx,cy,0));torus(k,'gold',(cx,cy,.765),.175,.010,24,6);torus(k,'gunmetal',(cx,cy,2.4),.162,.018,24,6)
-        for q in range(3):bb=b+q*2*pi/3;rod(k,'steel',(cx+.2*cos(bb),cy+.2*sin(bb),.7),(cx+.2*cos(bb),cy+.2*sin(bb),4.1),.014,6)
-        A.setdefault('folds',[]).append([round(cx,4),round(cy,4)])
-    for i,yy in enumerate((3.35,5.0,6.65)):
-        xx=-6.55;cbox(k,'iron',(xx,yy,.10),(.62,.62,.20),.03);cbox(k,'gunmetal',(xx,yy,.42),(.46,.46,.46),.03);revolve(k,'steel',[(.21,.64),(.21,.70),(.17,.74),(.12,.74)],28,(xx,yy,0))
-        for q in range(4):bb=pi/4+q*pi/2;rod(k,'steel',(xx+.19*cos(bb),yy+.19*sin(bb),.68),(xx+.19*cos(bb),yy+.19*sin(bb),1.92),.012,6)
-        revolve(k,'steel',[(.235,1.92),(.235,1.96),(.20,1.98),(.0,1.98)],28,(xx,yy,0));A.setdefault('pistons',[]).append([xx,yy,.74])
-    # holdout vault on the far wall
-    vx,vy,vz=-8.75,9.72,1.75;torus(k,'steel',(vx,vy,vz),1.12,.13,64,12,rx=pi/2);torus(k,'gunmetal',(vx,vy+.02,vz),1.32,.09,64,10,rx=pi/2);bolts(k,'gunmetal',(vx,vy-.12,vz),1.12,20,.035,.05,rx=pi/2);revolve(k,'dark',[(0,0),(1.05,0)],48,(vx,vy+.01,vz),rx=pi/2);anchor('vault',(vx,vy-.06,vz),(0,-1,0),r=1.0)
-    for i,yy in enumerate((.95,1.95,8.05,9.05)):rack(k,-11.0,yy,pi/2,seed=60+i)
-    for a in(-1,1):tube(k,'steel',[(-11.2,y+a*1.9,.6),(-10.7,y+a*1.9,.6),(-10.4,y+a*1.6,.4),(-10.1,y+a*1.1,.34)],.09,12);tube(k,'rubber',[(-11.2,y+a*1.2,4.6),(-10.6,y+a*1.0,4.7),(-10.3,y+a*.6,4.68)],.06,10)
-    anchor('core',(x,y,2.3),(1,0,0));anchor('plate_core',(-6.35,1.15,1.25),(1,0,0))
-def control(k):
-    k.region='east';x=11.18
-    cbox(k,'iron',(x+.12,5,2.36),(.18,7.7,2.9),.04);cbox(k,'steel',(x+.03,5,3.84),(.16,7.9,.14),.03);cbox(k,'steel',(x+.03,5,.88),(.16,7.9,.14),.03)
-    for q in(-1,1):cbox(k,'steel',(x+.03,5+q*3.88,2.36),(.16,.14,3.1),.03);cbox(k,'iron',(x-.05,5+q*3.88,.42),(.34,.34,.84),.03)
-    for i in range(7):cbox(k,'gunmetal',(x+.02,5-3.3+i*1.1,2.36),(.03,.03,2.75),.006)
-    for z in(1.3,2.36,3.42):cbox(k,'gunmetal',(x+.02,5,z),(.03,7.5,.03),.006)
-    anchor('board',(x,5,2.36),(-1,0,0),w=7.4,h=2.7)
-    # curved console
-    c=(10.2,5);n=9
-    for i in range(n):
-        b=pi+(i-(n-1)/2)*.235;px,py=c[0]+2.05*cos(b),c[1]+2.05*sin(b)
-        with k.at(px,py,0,rz=b-pi):
-            cbox(k,'iron',(0,0,.42),(.40,.50,.84),.02);cbox(k,'gunmetal',(.02,0,.90),(.54,.49,.07),.015,ry=-.32);cbox(k,'steel',(-.24,0,.80),(.05,.49,.08),.012)
-            for q in range(4):revolve(k,'gold' if q==1 else 'steel',[(.022,0),(.022,.02),(.014,.028),(0,.03)],12,(-.02,-.16+q*.105,.93),ry=-.32)
-            if i%2==0:cbox(k,'led',(.14,0,.985),(.03,.30,.008),.002,ry=-.32)
-    # the confirmation lever stands alone
-    lx,ly=7.05,5.0;revolve(k,'iron',[(0,0),(.26,0),(.26,.06),(.20,.10),(.12,.14),(.10,.80),(.16,.86),(.19,.90),(.19,1.0),(.16,1.03),(0,1.03)],28,(lx,ly,0));torus(k,'gold',(lx,ly,.95),.192,.010,32,6);anchor('lever',(lx,ly,1.03),(-1,0,0))
-    for i,yy in enumerate((.98,9.02)):rack(k,10.2,yy-.0,0 if i else pi,seed=80+i) if False else None
-    anchor('control',(x,5,2.36),(-1,0,0));anchor('plate_control',(6.32,8.85,1.25),(-1,0,0))
-def terminal(k):
-    k.region='nave';y=-8.0
-    revolve(k,'stone',[(0,0),(1.18,0),(1.18,.10),(1.10,.15),(1.02,.16),(1.02,.22),(0,.22)],8,(0,y,0),ph=pi/8);revolve(k,'iron',[(.86,.22),(.86,.30),(.50,.40),(.36,.52),(.32,.80),(.44,.90),(.60,.94),(.60,.98),(0,.98)],40,(0,y,0))
-    for i in range(8):b=i/8*2*pi+pi/8;k.add('steel',*fin(0,y,b));
-    revolve(k,'steel',[(.58,.96),(.64,.97),(.66,1.0),(.62,1.03),(.46,1.03),(.44,1.0),(0,1.0)],64,(0,y,0));revolve(k,'gold',[(.655,.99),(.672,1.0),(.655,1.01)],64,(0,y,0))
-    for i,b in enumerate((-.86,0,.86)):
-        px,py=sin(b)*.86,y-cos(b)*.86
-        with k.at(px,py,.94,rz=b):
-            cbox(k,'iron',(0,.10,-.07),(.74,.44,.10),.02,rx=.50);cbox(k,'gunmetal',(0,0,.0),(.80,.52,.05),.016,rx=.50);cbox(k,'steel',(0,.02,-.32),(.10,.10,.55),.02)
-            for s in(-1,1):cbox(k,'steel',(s*.39,0,.018),(.03,.52,.04),.010,rx=.50)
-        nrm=(sin(b)*-sin(.5)*-1,-cos(b)*sin(.5),cos(.5));anchor(f'screen{i}',(px+nrm[0]*.032,py+nrm[1]*.032,.94+nrm[2]*.032),nrm,rz=b,w=.70,h=.42)
-        for q in range(3):revolve(k,'gold' if q==1 else 'steel',[(.018,0),(.018,.018),(.010,.024),(0,.025)],10,(sin(b)*1.12+cos(b)*(q-1)*.12,y-cos(b)*1.12+sin(b)*(q-1)*.12,.815))
-    anchor('terminal',(0,y,1.03),(0,-1,0))
 def fin(x,y,b):
     c,s=cos(b),sin(b);t=.022;pr=[(.32,.44),(.80,.27),(.86,.30),(.52,.56),(.40,.80),(.52,.92),(.36,.90),(.32,.80)];n=len(pr);V=[(x+r*c-q*t*s,y+r*s+q*t*c,z) for q in(-1,1) for r,z in pr];F=[tuple(range(n)),tuple(reversed(range(n,2*n)))]+[(i,i+n,(i+1)%n+n,(i+1)%n) for i in range(n)];return V,F
-def crypt(k,relics):
+def crypt(k):
     k.region='crypt';X=[-7.5,-2.5,2.5,7.5];Y=[17.0,21.3333,25.6667,30.0];sp,H=2.75,2.45
     for i in range(3):
         for j in range(3):vault(k,'web','stone',X[i],X[i+1],Y[j],Y[j+1],sp,H,11,.075,boss='gold' if i==1 and j==1 else 'steel')
@@ -281,54 +314,36 @@ def crypt(k,relics):
     k.add('wall',[(8.42,17,0),(8.42,30,0),(8.42,30,5.6),(8.42,17,5.6)],[(3,2,1,0)])
     N=lambda s,z,d:(s,30+d,z)
     for i in range(3):archwall(k,'wall',X[i],X[i+1],(X[i]+X[i+1])/2,2.2 if i==1 else 1.0,2.6,1.4 if i==1 else .9,0,5.6,0,.6,N,sill=.95,reveal='stone',back=False);lancet(k,(X[i]+X[i+1])/2,N,2.2 if i==1 else 1.0,.95,2.6,1.4 if i==1 else .9,.4,i==1)
-    # archives: three bookcases, a slanted reading desk
-    R0=random.Random(7)
-    for j in range(3):
-        yc=(Y[j]+Y[j+1])/2;L=3.7
-        with k.at(-7.12,yc,0,rz=pi/2):
-            cbox(k,'wood',(0,-.0,.10),(L,.52,.20),.02);cbox(k,'wood',(0,.02,2.82),(L+.12,.58,.12),.03);cbox(k,'dark',(0,.22,1.45),(L-.1,.04,2.6),.01)
-            for s in(-1,-.333,.333,1):cbox(k,'wood',(s*(L/2-.05),0,1.45),(.09,.50,2.65),.014)
-            for sh in range(5):
-                z=.22+sh*.52;cbox(k,'wood',(0,0,z),(L-.12,.46,.045),.010)
-                for col in range(3):
-                    x=-L/2+.13+col*(L-.1)/3;xe=x+(L-.1)/3-.20
-                    while x<xe:
-                        t=R0.uniform(.028,.075);h=R0.uniform(.27,.42);d=R0.uniform(.22,.32)
-                        if R0.random()<.06:x+=R0.uniform(.05,.16);continue
-                        m=R0.choice(['leather','leather','velvet','bookdark','bookdark','bookred']);pbox(k,m,(x+t/2,-.19+d/2-.02,z+.025+h/2),(t,d,h),('+y','-z'))
-                        if R0.random()<.7:
-                            for f in(.2,.8):pbox(k,'gold',(x+t/2,-.19-.021,z+.025+h*f),(t*.9,.004,.007),('+y','-x','+x','-z','+z'))
-                        x+=t+.004
-    dx=-4.95
-    for i in range(5):
-        y=19.1+i*2.15
-        cbox(k,'wood',(dx,y,.42),(.10,.62,.84),.02);cbox(k,'wood',(dx,y,.04),(.62,.66,.08),.02);cbox(k,'wood',(dx,y,.98),(.68,1.0,.05),.014,ry=.42);cbox(k,'gold',(dx+.315,y,.862),(.03,1.0,.035),.006,ry=.42)
-        rod(k,'iron',(dx-.24,y+.42,1.08),(dx-.24,y+.42,1.62),.010,6);rod(k,'iron',(dx-.24,y+.42,1.62),(dx+.02,y+.30,1.66),.010,6);revolve(k,'iron',[(0,.05),(.05,.03),(.085,-.03),(.08,-.035)],14,(dx+.02,y+.30,1.63));revolve(k,'lamp',[(0,-.03),(.05,-.028)],12,(dx+.02,y+.30,1.63))
-        relics.append(('paper',i,(dx+.02,y,1.018),(1,0,0)))
-    anchor('archives',(dx,23.4,1.0),(1,0,0));anchor('plate_archive',(-6.9,17.12,2.2),(0,1,0))
-    # reliquary: a ring of pedestals around a raised altar
-    revolve(k,'floor',[(0,.24),(1.02,.24),(1.05,.22),(1.05,.12),(1.40,.12),(1.43,.10),(1.43,0)],64,(0,23.5,0));revolve(k,'gold',[(1.056,.20),(1.066,.21),(1.056,.22)],64,(0,23.5,0));pedestal(k,0,23.5,1.42,.34,'steel');relics.append(('altar',0,(0,23.5,1.42),(0,-1,0)))
-    for i in range(7):
-        b=-pi/2+(i+1)*2*pi/8;x,y=2.95*cos(b) if False else 1.0*cos(b)*2.05,23.5+sin(b)*2.05*1.0
-        pedestal(k,x*1.0,y);relics.append(('ring',i,(x,y,1.05),(cos(b)*1.0,sin(b)*1.0,0)))
-    for i,(x,y) in enumerate(((-3.55,28.35),(-1.8,28.75),(0,28.9),(1.8,28.75),(3.55,28.35))):pedestal(k,x,y);relics.append(('apse',i,(x,y,1.05),(0,-1,0)))
-    # award ledges inside the three east alcoves
-    q=0
-    for j in range(3):
-        yc=(Y[j]+Y[j+1])/2;cbox(k,'stone',(8.05,yc,.42),(.72,3.2,.84),.03);cbox(k,'steel',(8.03,yc,.87),(.78,3.24,.06),.014);cbox(k,'gold',(7.655,yc,.87),(.02,3.2,.02),.004);cbox(k,'stone',(8.25,yc,1.10),(.34,2.9,.42),.03);cbox(k,'steel',(8.23,yc,1.335),(.40,2.94,.05),.012)
-        for dy,x,z in((-.95,7.86,.90),(0,7.86,.90),(.95,7.86,.90),(-.52,8.22,1.36),(.52,8.22,1.36)):
-            relics.append(('award',q,(x,yc+dy,z),(-1,0,0)));q+=1
-        lamp(k,7.75,yc,2.75,3.6,.10)
-    # codex: nine plates hinged on a post
-    cx,cy=5.0,19.3;revolve(k,'iron',[(0,0),(.46,0),(.46,.05),(.38,.10),(.10,.16),(.06,.22),(.06,.80)],32,(cx,cy,0));revolve(k,'steel',[(.06,.80),(.13,.82),(.13,.87),(.05,.89),(.045,1.72),(.12,1.74),(.12,1.79),(.05,1.83),(.02,1.92),(0,1.95)],24,(cx,cy,0));anchor('codex',(cx,cy,1.30),(0,1,0),plates=9)
-    # emblem wheel on the south wall between the passages
-    gear(k,'iron',(0,17.16,2.05),1.55,40,.10,.14,hub=.16,spokes=6,rx=pi/2);torus(k,'steel',(0,17.24,2.05),1.18,.05,72,10,rx=pi/2);torus(k,'gold',(0,17.27,2.05),1.40,.018,72,8,rx=pi/2);gear(k,'gold',(0,17.27,2.05),.34,16,.05,.10,rx=pi/2)
-    for i in range(6):
-        b=pi/2+i*pi/3+pi/6;x,z=1.0*cos(b),2.05+1.0*sin(b);torus(k,'steel',(x,17.27,z),.275,.028,40,8,rx=pi/2);revolve(k,'gunmetal',[(0,0),(.27,0)],32,(x,17.25,z),rx=-pi/2);relics.append(('emblem',i,(x,17.30,z),(0,1,0)))
-    for x,y in((-5,19.2),(-5,23.5),(-5,27.8),(0,19.4),(5,23.5),(5,27.8)):lamp(k,x,y,2.72,sp+H-.25)
-    anchor('reliquary',(0,23.5,1.4),(0,-1,0));anchor('awards',(7.9,23.5,1.1),(-1,0,0));anchor('emblems',(0,17.3,2.05),(0,1,0))
+    # double-sided bookcases divide the crypt into three aisles and leave the crossing open
+    for x in(-2.5,2.5):
+        for y,sd in((18.95,1),(28.15,2)):bookcase(k,x,y,pi/2,3.0,int(sd*10+x),2.45,5,True)
+    for i,x in enumerate((-1.62,1.62)):cbox(k,'wood',(x,29.55,.55),(.62,.56,1.1),.02);[cbox(k,'steel',(x,29.262,.16+q*.17),(.52,.012,.14),.004) for q in range(6)];[cbox(k,'gold',(x,29.250,.16+q*.17),(.09,.016,.03),.004) for q in range(6)]
+    # engineering: benches, clockwork and hanging tools
+    for i,(yy,zz,Rr,t,m) in enumerate(((19.2,2.0,.72,22,'steel'),(20.55,1.55,.50,16,'gunmetal'),(24.6,2.05,.80,24,'steel'),(23.25,1.55,.52,16,'gunmetal'),(26.0,1.6,.48,15,'gunmetal'),(28.6,2.0,.66,20,'steel'))):gear(k,m,(-7.36,yy,zz),Rr,t,.08,.12,ry=pi/2)
+    cbox(k,'wood',(-7.0,23.95,.86),(.72,2.6,.07),.016)
+    for q in(-1,1):cbox(k,'iron',(-7.0,23.95+q*1.12,.42),(.60,.10,.84),.02)
+    for q in range(5):
+        y=23.0+q*.46;gear(k,'gold' if q%2 else 'steel',(-6.98,y,.93),.10+.02*(q%3),12,.016,.03);rod(k,'steel',(-7.14,y+.18,.92),(-6.80,y+.24,.92),.012,8)
+    # forecasting: clocks and an hourglass in the east alcoves
+    for j,(R1,h1) in enumerate(((.80,2.2),(1.02,.6),(.80,-.8))):yc=(Y[j]+Y[j+1])/2;dial(k,8.36,yc,1.95,R1,(-1,0),24,h1);cbox(k,'stone',(8.0,yc,.30),(.80,2.9,.60),.03);cbox(k,'steel',(7.99,yc,.625),(.84,2.94,.05),.012)
+    for j in(0,1,2):
+        yc=(Y[j]+Y[j+1])/2
+        for q in(-.9,.9):
+            revolve(k,'gold',[(0,0),(.17,0),(.17,.03),(0,.03)],24,(7.92,yc+q,.65));revolve(k,'gold',[(0,.62),(.17,.62),(.17,.65),(0,.65)],24,(7.92,yc+q,.65));revolve(k,'clear',[(.13,.03),(.14,.12),(.10,.24),(.018,.325),(.10,.41),(.14,.53),(.13,.62)],24,(7.92,yc+q,.65));revolve(k,'gold',[(.128,.035),(.135,.10),(.06,.19),(0,.22)],24,(7.92,yc+q,.65))
+            for b in range(3):c=b*2*pi/3;rod(k,'steel',(7.92+.155*cos(c),yc+q+.155*sin(c),.68),(7.92+.155*cos(c),yc+q+.155*sin(c),1.28),.008,6)
+    # the clockwork wheel on the south wall
+    gear(k,'iron',(0,17.16,2.25),1.35,40,.10,.14,hub=.16,spokes=6,rx=pi/2);torus(k,'steel',(0,17.24,2.25),1.02,.05,72,10,rx=pi/2);torus(k,'gold',(0,17.27,2.25),1.20,.018,72,8,rx=pi/2);gear(k,'gold',(0,17.27,2.25),.34,16,.05,.10,rx=pi/2)
+    for x,y in((-5,23.6),(0,23.6),(5,23.6),(-3.4,18.2),(3.4,18.2)):lamp(k,x,y,2.95,sp+H-.25)
 def build():
-    k=Kit();relics=[];nave(k);throne(k);terminal(k)
-    for s,a,b,n in((-1,-10,0,'data'),(1,-10,0,'lab'),(-1,0,10,'core'),(1,0,10,'control')):shell(k,s,a,b,n)
-    data_chamber(k);lab(k);core(k);control(k);crypt(k,relics)
-    A['relics']=[dict(kind=q[0],i=q[1],p=[round(float(v),4) for v in q[2]],f=[round(float(v),4) for v in q[3]]) for q in relics];return k
+    k=Kit();nave(k);throne(k);atlas(k)
+    for s,a,b,n in((-1,-10,0,'west'),(1,-10,0,'east'),(-1,0,10,'west'),(1,0,10,'east')):shell(k,s,a,b,n)
+    intelligence(k);innovation(k);strategy(k);environment(k);crypt(k)
+    for q in SEATS:plinth(k,q)
+    k.region='nave'
+    for q in('doom','oncologic','agrosmart','kantora','white-lies','brain-drain','vroyt','energyshield'):      # a board on chains in every arch
+        x,y,_=SEATS[q];s=-1 if x<0 else 1;cbox(k,'iron',(s*5.06,y,3.62),(.06,1.98,.50),.014);cbox(k,'gold',(s*5.06,y,3.62),(.066,1.90,.42),.004)
+        for e in(-1,1):chain(k,'iron',(s*5.06,y+e*.72,3.87),(s*5.06,y+e*.42,5.05),.09,.007)
+        anchor('sign_'+q,(s*5.02,y,3.62),(-s,0,0),w=1.88,h=.40)
+    k.region='nave'
+    for n,x in(('engineering',-1),('forecasting',1)):anchor('sign_'+n,(x*3.5,14.80,3.95),(0,-1,0),w=1.35,h=.34);cbox(k,'iron',(x*3.5,14.86,3.95),(1.46,.05,.44),.012)
+    return k

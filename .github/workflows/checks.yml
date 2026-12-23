@@ -19,6 +19,8 @@ jobs:
         run: python3 scripts/content.py --check
       - name: JARVIS Worker tests
         run: npm run test:worker
+      - name: Exhibit demonstrations
+        run: npm run test:demos
       - name: Production build
         run: npm run build
         env:

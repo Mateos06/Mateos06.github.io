@@ -158,7 +158,7 @@ The repository documents data ingestion and cleaning, weather context, expected-
 
 ### Mateos’s role
 
-Solo Developer, confirmed by Mateos
+Solo Developer
 
 ### Individual contributions
 
@@ -260,14 +260,18 @@ Independent Researcher
 
 - Eurostat arrivals are a mobility proxy, not an exact count of everyone emigrating from Albania.
 - Correlation does not establish migration causes; forecasts are conditional scenarios.
-- The supplied approximately 23% decline figure is excluded until its source, calculation and reference period are verified.
+- World Bank figures give a population of 3,089,027 in 2000 and 2,377,128 in 2024, a fall of 23.0%. This counts births and deaths as well as migration.
 - Independent portfolio research, not a peer-reviewed publication.
+
+### Project-level results
+
+- **Population change, 2000 to 2024: −23.0%** — World Bank total population: 3,089,027 in 2000 and 2,377,128 in 2024. It includes births and deaths as well as migration.
 
 **Technologies:** Python, pandas, NumPy, SciPy, Statsmodels, scikit-learn, PostgreSQL, SQL, Power BI, Jupyter Notebook
 
 [Repository](https://github.com/Mateos06/albania-brain-drain-analysis)
 
-**Evidence:** [brain-drain-readme](https://github.com/Mateos06/albania-brain-drain-analysis/blob/main/README.md), [brain-drain-contribution](https://github.com/Mateos06/albania-brain-drain-analysis/commit/75aab9cd225baaf9d4c3b4a73291b19041aab3c3)
+**Evidence:** [brain-drain-readme](https://github.com/Mateos06/albania-brain-drain-analysis/blob/main/README.md), [brain-drain-contribution](https://github.com/Mateos06/albania-brain-drain-analysis/commit/75aab9cd225baaf9d4c3b4a73291b19041aab3c3), [worldbank-population](https://data.worldbank.org/indicator/SP.POP.TOTL?locations=AL)
 
 ## OncoLogic — Beat the Baseline
 
@@ -525,4 +529,55 @@ Development folds only. Rankings vary by period and horizon. The independent pro
 [Repository](https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark)
 
 **Evidence:** [tei-report](https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark/blob/0fd5ea347ee0b0cbe02a816649eff945ae6b2033/reports/v04/research_report.md), [tei-decision](https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark/blob/0fd5ea347ee0b0cbe02a816649eff945ae6b2033/reports/v04/decision_memo.md)
+
+## Smart Ambulance Route Optimizer
+
+**ID:** `smart-ambulance` · **Categories:** Software Engineering, Algorithms · **Status:** Completed course project; public repository
+
+A 3D emergency-dispatch simulator in Java that routes ambulances through a weighted city graph and compares Dijkstra with A*.
+
+### Problem and objective
+
+Which ambulance should answer a call, and which route costs least when roads carry different travel costs?
+
+### Approach and implementation
+
+The city is an undirected weighted graph stored as an adjacency list. The program picks the ambulance with the cheapest path, animates the trip to the patient and back to hospital, and reports how many intersections each algorithm visited.
+
+### Mateos’s role
+
+Author of the public repository
+
+### Individual contributions
+
+- Published the Java 21 and JavaFX implementation: graph model, BFS, DFS, Dijkstra and A*, nearest-ambulance selection and the 3D city view.
+- Corrected the A* heuristic. Raw coordinate distance overestimated the road costs, so it is now scaled by the smallest cost per unit of distance in the graph.
+- Prepared the repository with a Maven build, JUnit tests for the graph algorithms and an MIT licence.
+
+### Team contributions
+
+- The project began as university coursework in Data Structures and Algorithms. The repository names no other contributors.
+
+### Technical architecture
+
+- Model: 15 places and 28 roads with travel costs from 1 to 20.
+- Algorithms: BFS, DFS, Dijkstra and A*, each recording the order in which it visits places.
+- Graphics: a JavaFX 3D city with roads, hospitals, ambulances and a camera controller.
+- Interface: a control panel, a dashboard and live route statistics.
+
+### Methodology and evaluation
+
+- Dijkstra is the reference for the cheapest path.
+- A* uses straight-line distance multiplied by a safe scale, so it never overestimates and returns the same cost.
+
+### Limitations
+
+- The road network is a demonstration graph with invented travel costs. It is not real map or traffic data.
+- It is an algorithms exercise and has not been used in emergency dispatch.
+
+**Technologies:** Java 21, JavaFX 3D, Maven, JUnit
+
+[Repository](https://github.com/Mateos06/smart-ambulance-route-optimizer)
+
+**Evidence:** [ambulance-readme](https://github.com/Mateos06/smart-ambulance-route-optimizer/blob/64a86f6059a3d33c7755171ca7b8c78a1921907f/README.md), [ambulance-graph](https://github.com/Mateos06/smart-ambulance-route-optimizer/blob/64a86f6059a3d33c7755171ca7b8c78a1921907f/src/main/java/utils/GraphGenerator.java), [ambulance-notes](https://github.com/Mateos06/smart-ambulance-route-optimizer/blob/64a86f6059a3d33c7755171ca7b8c78a1921907f/docs/PROJECT_NOTES.md)
 

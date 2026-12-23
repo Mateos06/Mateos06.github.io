@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "profile": {
     "name": "Mateos Sharka",
     "headline": "AI & Machine Learning Engineer",
@@ -36,16 +36,6 @@
     "extended": "I’m Mateos Sharka, an emerging AI and Machine Learning Engineer based in Tirana, Albania. I study Artificial Intelligence at Metropolitan University of Tirana and am completing a nine-month Machine Learning specialization at Holberton School Albania through an AADF National Scholarship. My work spans applied machine learning, statistical research, AI application development and technical mentoring. In White Lies, I contributed statistical analysis, validation, an executable research pipeline and publication tooling to a team investigation of chess outcomes. In Graft, my role focused on the AI experience interface and API integration within a wider team platform. My independent and academic work also explores migration analytics, classification, NLP and software architecture. Alongside engineering, I contribute to AgroSmart Albania as a co-founder and AI developer and to Kantora as an AI engineer. At RoboTech, I progressed from mentoring student projects to coordinating mentors, workshops and technical milestones. I aim to make systems and research understandable, reproducible and useful, while stating clearly what the evidence establishes. I’m interested in AI/ML internships, graduate positions and relevant full-time roles, as well as research and technical collaboration."
   },
   "home": {
-    "galleryOrder": [
-      "agrosmart",
-      "doom",
-      "tei-snn",
-      "white-lies",
-      "vroyt",
-      "graft",
-      "energyshield",
-      "kantora"
-    ],
     "introduction": "I’m Mateos Sharka, an AI undergraduate, AADF scholar and emerging AI and Machine Learning Engineer based in Albania. I combine applied research, software development and technical mentorship to turn data into practical systems.",
     "featuredProjectIds": [
       "energyshield",
@@ -53,8 +43,9 @@
       "white-lies"
     ],
     "researchIds": [
+      "research-agrosmart-paper",
       "research-white-lies",
-      "research-brain-drain"
+      "research-tei"
     ],
     "callsToAction": [
       "Explore projects",
@@ -73,7 +64,7 @@
     {
       "id": "education-umt",
       "title": "BSc in Artificial Intelligence — Metropolitan University of Tirana",
-      "summary": "Faculty of Information Technology; October 2024–June 2027, expected. Third-year undergraduate; GPA 8.9/10, supplied by Mateos.",
+      "summary": "Faculty of Information Technology; October 2024–June 2027, expected. Third-year undergraduate; GPA 8.9/10.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -107,7 +98,7 @@
     {
       "id": "education-school",
       "title": "Zyber Sharka High School",
-      "summary": "Lushnje, Albania; September 2021–June 2024. Graduated top of class, GPA 10/10, supplied by Mateos.",
+      "summary": "Lushnje, Albania; September 2021–June 2024. Graduated top of class, GPA 10/10.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -467,7 +458,7 @@
         "Energy Analytics",
         "Anomaly Detection"
       ],
-      "individualRole": "Solo Developer, confirmed by Mateos",
+      "individualRole": "Solo Developer",
       "individualContributions": [
         "Developed the smart-meter analysis, feature engineering, model and risk-prioritization prototype.",
         "Built role-based Streamlit dashboards and an optional Gemini operations assistant prototype."
@@ -559,7 +550,8 @@
       "sources": [
         "mateos-brief",
         "brain-drain-readme",
-        "brain-drain-contribution"
+        "brain-drain-contribution",
+        "worldbank-population"
       ],
       "slug": "brain-drain",
       "categories": [
@@ -598,8 +590,22 @@
       "limitations": [
         "Eurostat arrivals are a mobility proxy, not an exact count of everyone emigrating from Albania.",
         "Correlation does not establish migration causes; forecasts are conditional scenarios.",
-        "The supplied approximately 23% decline figure is excluded until its source, calculation and reference period are verified.",
+        "World Bank figures give a population of 3,089,027 in 2000 and 2,377,128 in 2024, a fall of 23.0%. This counts births and deaths as well as migration.",
         "Independent portfolio research, not a peer-reviewed publication."
+      ],
+      "metrics": [
+        {
+          "id": "population-change",
+          "label": "Population change, 2000 to 2024",
+          "display": "−23.0%",
+          "value": -23.05,
+          "unit": "percent",
+          "context": "World Bank total population: 3,089,027 in 2000 and 2,377,128 in 2024. It includes births and deaths as well as migration.",
+          "sources": [
+            "worldbank-population",
+            "brain-drain-readme"
+          ]
+        }
       ]
     },
     {
@@ -878,13 +884,31 @@
         "unit": "ALL",
         "scope": "Development folds only. Rankings vary by period and horizon. The independent prospective test remained unscored in v0.4.",
         "horizons": [
-          {"id": "h5", "label": "Five observations"},
-          {"id": "h20", "label": "Twenty observations"}
+          {
+            "id": "h5",
+            "label": "Five observations"
+          },
+          {
+            "id": "h20",
+            "label": "Twenty observations"
+          }
         ],
         "models": [
-          {"name": "AR(2)", "h5": 0.19481, "h20": 0.46345},
-          {"name": "Binary LIF", "h5": 0.18772, "h20": 0.45104},
-          {"name": "Hybrid LIF", "h5": 0.18710, "h20": 0.47510}
+          {
+            "name": "AR(2)",
+            "h5": 0.19481,
+            "h20": 0.46345
+          },
+          {
+            "name": "Binary LIF",
+            "h5": 0.18772,
+            "h20": 0.45104
+          },
+          {
+            "name": "Hybrid LIF",
+            "h5": 0.1871,
+            "h20": 0.4751
+          }
         ],
         "sources": [
           "tei-report"
@@ -900,9 +924,169 @@
       ],
       "publicationApproval": "approved",
       "verificationStatus": "Reviewed against the public project repository"
+    },
+    {
+      "id": "smart-ambulance",
+      "title": "Smart Ambulance Route Optimizer",
+      "summary": "A 3D emergency-dispatch simulator in Java that routes ambulances through a weighted city graph and compares Dijkstra with A*.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Checked against the public repository on 23 December 2026",
+      "sources": [
+        "ambulance-readme",
+        "ambulance-graph",
+        "ambulance-notes"
+      ],
+      "slug": "smart-ambulance",
+      "categories": [
+        "Software Engineering",
+        "Algorithms"
+      ],
+      "individualRole": "Author of the public repository",
+      "individualContributions": [
+        "Published the Java 21 and JavaFX implementation: graph model, BFS, DFS, Dijkstra and A*, nearest-ambulance selection and the 3D city view.",
+        "Corrected the A* heuristic. Raw coordinate distance overestimated the road costs, so it is now scaled by the smallest cost per unit of distance in the graph.",
+        "Prepared the repository with a Maven build, JUnit tests for the graph algorithms and an MIT licence."
+      ],
+      "teamContributions": [
+        "The project began as university coursework in Data Structures and Algorithms. The repository names no other contributors."
+      ],
+      "technologies": [
+        "Java 21",
+        "JavaFX 3D",
+        "Maven",
+        "JUnit"
+      ],
+      "repositoryUrl": "https://github.com/Mateos06/smart-ambulance-route-optimizer",
+      "status": "Completed course project; public repository",
+      "featured": false,
+      "problem": "Which ambulance should answer a call, and which route costs least when roads carry different travel costs?",
+      "description": "The city is an undirected weighted graph stored as an adjacency list. The program picks the ambulance with the cheapest path, animates the trip to the patient and back to hospital, and reports how many intersections each algorithm visited.",
+      "architecture": [
+        "Model: 15 places and 28 roads with travel costs from 1 to 20.",
+        "Algorithms: BFS, DFS, Dijkstra and A*, each recording the order in which it visits places.",
+        "Graphics: a JavaFX 3D city with roads, hospitals, ambulances and a camera controller.",
+        "Interface: a control panel, a dashboard and live route statistics."
+      ],
+      "methodology": [
+        "Dijkstra is the reference for the cheapest path.",
+        "A* uses straight-line distance multiplied by a safe scale, so it never overestimates and returns the same cost."
+      ],
+      "limitations": [
+        "The road network is a demonstration graph with invented travel costs. It is not real map or traffic data.",
+        "It is an algorithms exercise and has not been used in emergency dispatch."
+      ]
     }
   ],
   "research": [
+    {
+      "id": "research-agrosmart-paper",
+      "title": "AgroSmart: Leveraging AI and Geospatial Technology for Advanced Agricultural Practices",
+      "shortTitle": "AgroSmart conference paper",
+      "summary": "A conference paper on one platform for crop diagnosis, supplier sourcing and VAT refund processing.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Title, authors, session and abstract checked in the official Book of Abstracts and agenda on 23 December 2026",
+      "sources": [
+        "icittbt-abstracts",
+        "icittbt-agenda",
+        "icittbt-page",
+        "upgrade-brief"
+      ],
+      "ventureId": "venture-agrosmart",
+      "type": "Conference paper",
+      "status": "Conference paper, abstract published",
+      "publicationStatus": "In the programme of the 6th ICITTBT 2026. The abstract is published in the Book of Abstracts, page 26, ISBN 9789928468017. The agenda lists it under a slightly shorter title. No DOI was found on 23 December 2026.",
+      "questions": [
+        "Can one platform carry a farmer from a photographed symptom to a supplier and the paperwork that follows?"
+      ],
+      "authors": [
+        "Luis Lamani",
+        "Elva Leka",
+        "Arsen Hamzaj",
+        "Bajram Haxhiu",
+        "Mateos Sharka"
+      ],
+      "authorList": "Luis Lamani, Elva Leka, Arsen Hamzaj, Bajram Haxhiu, Mateos Sharka",
+      "venue": "6th International Conference on Innovation in Technology and Business Transformation (ICITTBT), Canadian Institute of Technology, Tirana",
+      "date": "2026-06-04/2026-06-05",
+      "isbn": "9789928468017",
+      "doi": null,
+      "journal": null,
+      "abstract": "Many farming tools solve one problem at a time. The paper presents AgroSmart as a single workflow: it helps diagnose crop disease with AI, ranks nearby suppliers and prepares value-added tax refunds. A prototype shows that the parts can work together, with a chatbot to guide the farmer.",
+      "methodology": [
+        "Probabilistic grouping of diseases from an uploaded photograph.",
+        "A multicriteria function ranks suppliers by relevance, availability and distance.",
+        "Cloud-based, modular, service-oriented architecture.",
+        "A prototype used to show that the approach is feasible."
+      ],
+      "findings": [
+        "The prototype demonstrates that the combined workflow is feasible.",
+        "The abstract reports no accuracy figures, so none are given here."
+      ],
+      "contribution": "Co-author and research contributor: research design, literature review, the three-layer service architecture, the plant diagnosis and supplier recommendation workflow, and the chatbot.",
+      "url": "https://cit.edu.al/wp-content/uploads/2026/06/2026-Book-of-Abstract-isbn.pdf",
+      "links": [
+        [
+          "Book of Abstracts, page 26",
+          "https://cit.edu.al/wp-content/uploads/2026/06/2026-Book-of-Abstract-isbn.pdf"
+        ],
+        [
+          "Conference agenda",
+          "https://cit.edu.al/wp-content/uploads/2026/06/agenda-6th-conference.pdf"
+        ],
+        [
+          "Conference page",
+          "https://cit.edu.al/6th-icittbt-2026-conference/"
+        ]
+      ]
+    },
+    {
+      "id": "research-tei",
+      "title": "TEI-SNN — Albanian FX Benchmark",
+      "summary": "A reproducible study of whether technical events improve spiking-network forecasts of EUR/ALL and USD/ALL exchange rates.",
+      "projectId": "tei-snn",
+      "type": "Time-series forecasting study",
+      "publicationStatus": "Public research report",
+      "questions": [
+        "Does an event-based spiking forecaster add predictive information under matched historical conditions?"
+      ],
+      "url": "https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark/blob/0fd5ea347ee0b0cbe02a816649eff945ae6b2033/reports/v04/research_report.md",
+      "sources": [
+        "tei-report",
+        "tei-decision"
+      ],
+      "publicationApproval": "approved",
+      "status": "Public research report",
+      "date": "2026-11",
+      "authors": null,
+      "venue": "Research report v0.4, public repository",
+      "verificationStatus": "Checked against report v0.4 at the pinned commit",
+      "doi": null,
+      "journal": null,
+      "authorList": null,
+      "abstract": "A benchmark of spiking neural networks for the Albanian lek. Leaky integrate-and-fire models read event-coded technical features and forecast EUR/ALL and USD/ALL, against statistical baselines and a recurrent network with the same inputs.",
+      "methodology": [
+        "Causal features only, encoded as binary or hybrid events.",
+        "Historical folds for 2024 and January to July 2026, pooled by mean absolute error.",
+        "A prospective test was locked before the target dates and had not been scored in v0.4."
+      ],
+      "findings": [
+        "Five steps ahead, the hybrid spiking model had an error of 0.18710 ALL, against 0.19481 for AR(2).",
+        "Twenty steps ahead, the binary spiking model had 0.45104, against 0.46345 for AR(2).",
+        "The ranking changes with seed, fold and horizon. No general advantage, speed gain or energy saving is claimed.",
+        "Adding European Central Bank data made the euro forecasts worse."
+      ],
+      "contribution": "Author of the public repository: the experiment code, the evaluation protocol and the decision records.",
+      "links": [
+        [
+          "Research report",
+          "https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark/blob/0fd5ea347ee0b0cbe02a816649eff945ae6b2033/reports/v04/research_report.md"
+        ],
+        [
+          "Repository",
+          "https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark"
+        ]
+      ]
+    },
     {
       "id": "research-white-lies",
       "title": "White Lies — Is the First-Move Advantage Real?",
@@ -937,7 +1121,33 @@
       "url": "https://blevis.github.io/White_Lies-Is_the_First-Move_Advantage_Real/",
       "doi": null,
       "journal": null,
-      "authorList": null
+      "authorList": null,
+      "status": "Public report",
+      "date": "2026-11",
+      "authors": null,
+      "venue": "Public research website and repository",
+      "abstract": "A study of whether White’s first move brings a measurable advantage. It draws a stratified sample of 836,070 rated games from 97.5 million Lichess records of March 2025, weights each game by its chance of being sampled, and then asks how outcomes differ across Black’s immediate replies.",
+      "methodology": [
+        "Stratified sampling with recorded inclusion probabilities, checked against a manifest before analysis.",
+        "Expected score estimated with inverse-probability weights and 10,000 bootstrap replicates.",
+        "Reply comparisons corrected with the Benjamini–Hochberg procedure."
+      ],
+      "findings": [
+        "White’s weighted expected score was 51.776% (95% interval 51.653 to 51.899%).",
+        "Score differed across Black’s replies in 14 of 35 eligible cells.",
+        "The study is observational. It does not show that moving first causes the difference."
+      ],
+      "contribution": "Statistical analysis, the reproducible pipeline and its tests, the notebook, the final figures and the research website tooling. The study is shared work with Blevis Allushi, Shpëtim Shabanaj and Sarita Koci.",
+      "links": [
+        [
+          "Research website",
+          "https://blevis.github.io/White_Lies-Is_the_First-Move_Advantage_Real/"
+        ],
+        [
+          "Repository",
+          "https://github.com/Blevis/White_Lies-Is_the_First-Move_Advantage_Real"
+        ]
+      ]
     },
     {
       "id": "research-brain-drain",
@@ -960,7 +1170,33 @@
       "url": "https://github.com/Mateos06/albania-brain-drain-analysis",
       "doi": null,
       "journal": null,
-      "authorList": null
+      "authorList": null,
+      "status": "Repository analysis",
+      "date": "2026-06",
+      "authors": null,
+      "venue": "Public repository",
+      "abstract": "An independent analysis of migration, employment, economic development and demographic change in Albania. Public series are cleaned, organised in PostgreSQL, tested for association and extended to 2035 as conditional scenarios.",
+      "methodology": [
+        "Python ETL with a data quality audit of World Bank, Eurostat and INSTAT series.",
+        "Pearson and Spearman association, regression and ARIMA forecasts.",
+        "Power BI reporting on the prepared tables."
+      ],
+      "findings": [
+        "Total population fell from 3,089,027 in 2000 to 2,377,128 in 2024, or 23.0% (World Bank).",
+        "Recorded net migration was negative in every year of that period.",
+        "Association between the series does not establish why people left."
+      ],
+      "contribution": "Sole author: data preparation, database, statistical analysis, forecasts, dashboard and write-up.",
+      "links": [
+        [
+          "Repository",
+          "https://github.com/Mateos06/albania-brain-drain-analysis"
+        ],
+        [
+          "World Bank series",
+          "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=AL"
+        ]
+      ]
     },
     {
       "id": "research-tipping",
@@ -982,7 +1218,33 @@
       "url": "https://github.com/Mateos06/my-ml-project",
       "doi": null,
       "journal": null,
-      "authorList": null
+      "authorList": null,
+      "status": "Team study",
+      "date": "2026",
+      "authors": null,
+      "venue": "Public repository and research page",
+      "abstract": "A study of whether trip information known before payment can predict a card tip of at least 25% of the fare. Models are trained on May 2026, tuned on June and judged once on July.",
+      "methodology": [
+        "Months are kept apart: train on May, choose on June, evaluate on July.",
+        "Tip amount and total charge are excluded from the inputs.",
+        "Average precision is compared with a constant-score baseline."
+      ],
+      "findings": [
+        "July average precision was 0.747, against 0.585 for the baseline.",
+        "At the chosen threshold of 0.32, precision was 71.4% and recall 95.0% over 119,811 trips.",
+        "Cash tips are not recorded, so the result covers card payments only."
+      ],
+      "contribution": "The research paper with its build script and figures, the source data and its checksums. Model results belong to the team.",
+      "links": [
+        [
+          "Repository",
+          "https://github.com/Mateos06/my-ml-project"
+        ],
+        [
+          "Live project",
+          "https://nyc-taxi-tip-lab-mateo.violetnashi2.chatgpt.site/"
+        ]
+      ]
     },
     {
       "id": "research-oncologic",
@@ -1004,27 +1266,87 @@
       "url": "https://github.com/Mateos06/OncoLogic",
       "doi": null,
       "journal": null,
-      "authorList": null
+      "authorList": null,
+      "status": "Course experiment",
+      "date": "2026",
+      "authors": null,
+      "venue": "Public repository",
+      "abstract": "A comparison between a one-measurement rule and multivariate models for finding malignant cases in the Wisconsin Diagnostic Breast Cancer data. The question is how many more cancers a model finds, and at what cost in false alarms.",
+      "methodology": [
+        "Stratified 80/20 split with five-fold comparison inside the training part.",
+        "Model settings and threshold chosen on training data, then frozen.",
+        "One comparison on 114 held-out cases."
+      ],
+      "findings": [
+        "Logistic regression found 41 of 42 malignant cases, with 5 false alarms.",
+        "The perimeter rule found 30 of 42, with 2 false alarms.",
+        "There is no clinical validation. The result is educational."
+      ],
+      "contribution": "The notebook, the reproducible poster script and the data files. Results are reported for the team.",
+      "links": [
+        [
+          "Repository",
+          "https://github.com/Mateos06/OncoLogic"
+        ]
+      ]
     },
     {
-      "id": "research-tei",
-      "title": "TEI-SNN — Albanian FX Benchmark",
-      "summary": "A reproducible study of whether technical events improve spiking-network forecasts of EUR/ALL and USD/ALL exchange rates.",
-      "projectId": "tei-snn",
-      "type": "Time-series forecasting study",
-      "publicationStatus": "Public research report",
-      "questions": [
-        "Does an event-based spiking forecaster add predictive information under matched historical conditions?"
-      ],
-      "url": "https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark/blob/0fd5ea347ee0b0cbe02a816649eff945ae6b2033/reports/v04/research_report.md",
+      "id": "research-agrosmart-journal",
+      "title": "AgroSmart: Extended AI Research and System Architecture",
+      "shortTitle": "AgroSmart journal manuscript",
+      "summary": "An extended manuscript that builds on the conference paper.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Stated by Mateos; no submission or publication record is claimed",
       "sources": [
-        "tei-report",
-        "tei-decision"
+        "upgrade-brief"
       ],
-      "publicationApproval": "approved"
+      "ventureId": "venture-agrosmart",
+      "type": "Journal manuscript",
+      "status": "In preparation",
+      "publicationStatus": "Manuscript in preparation. It has not been submitted, reviewed or published.",
+      "questions": [
+        "How should diagnosis, supplier ranking and assistance be designed so that each part can be evaluated on its own?"
+      ],
+      "authors": null,
+      "authorList": null,
+      "venue": null,
+      "date": null,
+      "doi": null,
+      "journal": null,
+      "abstract": "The manuscript extends the conference paper with a fuller account of the system architecture and the AI components. Its evaluation is still being prepared, so it reports no results yet.",
+      "methodology": [
+        "Image-based plant diagnosis with structured outputs.",
+        "Supplier recommendation using great-circle distance.",
+        "A streaming assistant and the fiscal workflow."
+      ],
+      "findings": [
+        "No findings are reported. Methods named here are proposed and have not been validated."
+      ],
+      "contribution": "Research contributor: architecture, AI components and draft writing.",
+      "url": "https://agrosmartalbania.com",
+      "links": [
+        [
+          "AgroSmart website",
+          "https://agrosmartalbania.com"
+        ]
+      ]
     }
   ],
-  "publications": [],
+  "publications": [
+    {
+      "id": "publication-agrosmart-2026",
+      "title": "AgroSmart: Leveraging AI and Geospatial Technology for Advanced Agricultural Practices",
+      "summary": "Abstract in the Book of Abstracts of the 6th ICITTBT 2026, page 26.",
+      "publicationApproval": "approved",
+      "sources": [
+        "icittbt-abstracts",
+        "icittbt-agenda"
+      ],
+      "researchId": "research-agrosmart-paper",
+      "isbn": "9789928468017",
+      "doi": null
+    }
+  ],
   "entrepreneurship": [
     {
       "id": "venture-agrosmart",
@@ -1033,12 +1355,15 @@
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
-        "mateos-brief"
+        "mateos-brief",
+        "icittbt-abstracts",
+        "upgrade-brief"
       ],
       "details": [
-        "Product direction includes image-based crop diagnostics, contextual AI assistance, supplier discovery and agricultural administration.",
-        "Target users include farmers and agricultural service providers. Feature-level implementation and external research publication claims require separate verification before a technical case study is published.",
-        "Supplied recognition: Student StartUp Competition 2026 First Place / Best Idea & Implementation, and Startup City 8 Highest Growth Potential Award."
+        "Seven tools are in development: observation notes, AI-assisted symptom review, questions for a specialist, product comparison, supplier discovery, farm documents and an assistant.",
+        "Built for farmers and agricultural supply centres. The platform is still being developed.",
+        "Recognition: first place, Best Idea & Implementation, at the Student StartUp Competition 2026, and the Highest Growth Potential Award at Startup City 8.",
+        "A conference paper on the system was in the programme of the 6th ICITTBT in June 2026."
       ],
       "websiteUrl": "https://agrosmartalbania.com",
       "prototypeUrl": "https://agrosmart-market.lovable.app/"
@@ -1094,7 +1419,7 @@
     {
       "id": "award-kantora-startup",
       "title": "Startup City 8 — Third Place",
-      "summary": "Kantora; Metropolitan University of Tirana; exact date not supplied.",
+      "summary": "Kantora; Metropolitan University of Tirana.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -1108,7 +1433,7 @@
     {
       "id": "award-energyshield",
       "title": "JunctionX Tirana — Finalist",
-      "summary": "EnergyShield AI; solo developer. Unverified participant/team counts omitted.",
+      "summary": "EnergyShield AI; solo developer.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -1553,6 +1878,20 @@
             "white-lies"
           ],
           "evidenceLevel": "Demonstrated project implementation"
+        },
+        {
+          "name": "Java",
+          "projectIds": [
+            "smart-ambulance"
+          ],
+          "evidenceLevel": "Demonstrated project implementation"
+        },
+        {
+          "name": "Graph algorithms",
+          "projectIds": [
+            "smart-ambulance"
+          ],
+          "evidenceLevel": "Demonstrated project implementation"
         }
       ]
     },
@@ -1745,7 +2084,7 @@
     {
       "id": "cert-linkedin-1",
       "title": "DevOps Foundations: DevSecOps",
-      "summary": "LinkedIn Learning, 2026-06; completion supplied by Mateos.",
+      "summary": "LinkedIn Learning, 2026-06.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -1758,7 +2097,7 @@
     {
       "id": "cert-linkedin-2",
       "title": "OpenAI API and MCP Development",
-      "summary": "LinkedIn Learning, 2026-06; completion supplied by Mateos.",
+      "summary": "LinkedIn Learning, 2026-06.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -1771,7 +2110,7 @@
     {
       "id": "cert-linkedin-3",
       "title": "Power BI for Finance",
-      "summary": "LinkedIn Learning, 2026-06; completion supplied by Mateos.",
+      "summary": "LinkedIn Learning, 2026-06.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -1784,7 +2123,7 @@
     {
       "id": "cert-linkedin-4",
       "title": "SQL for Data Analysis",
-      "summary": "LinkedIn Learning, 2026-06; completion supplied by Mateos.",
+      "summary": "LinkedIn Learning, 2026-06.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -1797,7 +2136,7 @@
     {
       "id": "cert-linkedin-5",
       "title": "Learning Data Analytics: 1 Foundations",
-      "summary": "LinkedIn Learning, 2026-06; completion supplied by Mateos.",
+      "summary": "LinkedIn Learning, 2026-06.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -1810,7 +2149,7 @@
     {
       "id": "cert-linkedin-6",
       "title": "Git Essential Training",
-      "summary": "LinkedIn Learning, 2026-06; completion supplied by Mateos.",
+      "summary": "LinkedIn Learning, 2026-06.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -1823,7 +2162,7 @@
     {
       "id": "cert-linkedin-7",
       "title": "Artificial Intelligence Foundations: Neural Networks",
-      "summary": "LinkedIn Learning, 2026-05; completion supplied by Mateos.",
+      "summary": "LinkedIn Learning, 2026-05.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -1836,7 +2175,7 @@
     {
       "id": "cert-linkedin-8",
       "title": "Artificial Intelligence Foundations: Machine Learning",
-      "summary": "LinkedIn Learning, 2026-05; completion supplied by Mateos.",
+      "summary": "LinkedIn Learning, 2026-05.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -1849,7 +2188,7 @@
     {
       "id": "cert-fce",
       "title": "Cambridge English: First — FCE",
-      "summary": "Cambridge Assessment English, 2022; Level B2. Language profile: English B2, reading C1, supplied by Mateos.",
+      "summary": "Cambridge Assessment English, 2022; Level B2. Language profile: English B2, reading C1.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -1877,7 +2216,7 @@
     {
       "id": "community-icittbt",
       "title": "6th International Conference ICITTBT",
-      "summary": "Research presenter, Tirana, 2026; presented AgroSmart research, as supplied by Mateos. Conference participation does not verify a publisher article.",
+      "summary": "Research presenter, Tirana, 2026; presented the AgroSmart research.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -1931,7 +2270,7 @@
     {
       "id": "timeline-2",
       "title": "English qualification",
-      "summary": "Cambridge English First, B2, supplied by Mateos.",
+      "summary": "Cambridge English First, B2.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -2039,6 +2378,19 @@
       ]
     },
     {
+      "id": "timeline-agrosmart-paper",
+      "title": "AgroSmart conference paper",
+      "summary": "Co-authored paper at the 6th ICITTBT, Canadian Institute of Technology, Tirana.",
+      "publicationApproval": "approved",
+      "verificationStatus": "Checked in the official conference agenda",
+      "sources": [
+        "icittbt-agenda",
+        "icittbt-abstracts"
+      ],
+      "date": "2026-06-04/2026-06-05",
+      "projectIds": []
+    },
+    {
       "id": "timeline-11",
       "title": "Machine Learning specialization",
       "summary": "Began Holberton specialization with AADF National Scholarship.",
@@ -2121,7 +2473,7 @@
     {
       "id": "current-leadership",
       "title": "Robotics mentorship and coordination",
-      "summary": "Continuing the RoboTech leadership and mentoring role supplied by Mateos.",
+      "summary": "Continuing the RoboTech leadership and mentoring role.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -2600,6 +2952,53 @@
       "url": "https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark/blob/0fd5ea347ee0b0cbe02a816649eff945ae6b2033/reports/v04/decision_memo.md",
       "type": "Public project record",
       "reviewedAt": "2026-12-22"
+    },
+    "ambulance-readme": {
+      "title": "Mateos06/smart-ambulance-route-optimizer: README.md",
+      "url": "https://github.com/Mateos06/smart-ambulance-route-optimizer/blob/64a86f6059a3d33c7755171ca7b8c78a1921907f/README.md",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-23"
+    },
+    "ambulance-graph": {
+      "title": "Mateos06/smart-ambulance-route-optimizer: GraphGenerator.java",
+      "url": "https://github.com/Mateos06/smart-ambulance-route-optimizer/blob/64a86f6059a3d33c7755171ca7b8c78a1921907f/src/main/java/utils/GraphGenerator.java",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-23"
+    },
+    "ambulance-notes": {
+      "title": "Mateos06/smart-ambulance-route-optimizer: PROJECT_NOTES.md",
+      "url": "https://github.com/Mateos06/smart-ambulance-route-optimizer/blob/64a86f6059a3d33c7755171ca7b8c78a1921907f/docs/PROJECT_NOTES.md",
+      "type": "Verified through GitHub implementation",
+      "reviewedAt": "2026-12-23"
+    },
+    "icittbt-abstracts": {
+      "title": "6th ICITTBT 2026, Book of Abstracts, page 26 (ISBN 9789928468017)",
+      "url": "https://cit.edu.al/wp-content/uploads/2026/06/2026-Book-of-Abstract-isbn.pdf",
+      "type": "Official conference publication",
+      "reviewedAt": "2026-12-23"
+    },
+    "icittbt-agenda": {
+      "title": "6th ICITTBT 2026, conference agenda",
+      "url": "https://cit.edu.al/wp-content/uploads/2026/06/agenda-6th-conference.pdf",
+      "type": "Official conference programme",
+      "reviewedAt": "2026-12-23"
+    },
+    "icittbt-page": {
+      "title": "6th ICITTBT 2026, conference page",
+      "url": "https://cit.edu.al/6th-icittbt-2026-conference/",
+      "type": "Official conference page",
+      "reviewedAt": "2026-12-23"
+    },
+    "upgrade-brief": {
+      "title": "Portfolio upgrade brief supplied by Mateos",
+      "type": "Confirmed directly by Mateos",
+      "reviewedAt": "2026-12-23"
+    },
+    "worldbank-population": {
+      "title": "World Bank, Albania total population (SP.POP.TOTL)",
+      "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=AL",
+      "type": "Official statistics",
+      "reviewedAt": "2026-12-23"
     }
   },
   "seo": {

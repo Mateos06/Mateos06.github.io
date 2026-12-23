@@ -26,7 +26,7 @@ I’m Mateos Sharka, an emerging AI and Machine Learning Engineer based in Tiran
 
 ### BSc in Artificial Intelligence — Metropolitan University of Tirana
 
-Faculty of Information Technology; October 2024–June 2027, expected. Third-year undergraduate; GPA 8.9/10, supplied by Mateos.
+Faculty of Information Technology; October 2024–June 2027, expected. Third-year undergraduate; GPA 8.9/10.
 
 - The supplied curriculum spans AI, data science, probability/statistics, statistical modelling, linear algebra, calculus, OOP, algorithms, databases, computer architecture, numerical methods and web programming.
 - Machine learning, deep learning, NLP, computer vision and AI ethics are relevant curriculum areas; completed/current/upcoming status is not individually verified.
@@ -40,7 +40,7 @@ October 2026–June 2027, expected. Nine-month project-based specialization; AAD
 
 ### Zyber Sharka High School
 
-Lushnje, Albania; September 2021–June 2024. Graduated top of class, GPA 10/10, supplied by Mateos.
+Lushnje, Albania; September 2021–June 2024. Graduated top of class, GPA 10/10.
 
 ## experience
 
@@ -62,9 +62,10 @@ January–September 2025. Supported student engineering teams with robotics/AI p
 
 Co-founder & AI Developer. An agricultural technology initiative exploring AI-assisted decision-making and connections between farmers and agricultural services.
 
-- Product direction includes image-based crop diagnostics, contextual AI assistance, supplier discovery and agricultural administration.
-- Target users include farmers and agricultural service providers. Feature-level implementation and external research publication claims require separate verification before a technical case study is published.
-- Supplied recognition: Student StartUp Competition 2026 First Place / Best Idea & Implementation, and Startup City 8 Highest Growth Potential Award.
+- Seven tools are in development: observation notes, AI-assisted symptom review, questions for a specialist, product comparison, supplier discovery, farm documents and an assistant.
+- Built for farmers and agricultural supply centres. The platform is still being developed.
+- Recognition: first place, Best Idea & Implementation, at the Student StartUp Competition 2026, and the Highest Growth Potential Award at Startup City 8.
+- A conference paper on the system was in the programme of the 6th ICITTBT in June 2026.
 
 ### Kantora
 
@@ -86,11 +87,11 @@ Kantora, Team Vanguard; Gener 2 challenge, October 2026.
 
 ### Startup City 8 — Third Place
 
-Kantora; Metropolitan University of Tirana; exact date not supplied.
+Kantora; Metropolitan University of Tirana.
 
 ### JunctionX Tirana — Finalist
 
-EnergyShield AI; solo developer. Unverified participant/team counts omitted.
+EnergyShield AI; solo developer.
 
 ### Student StartUp Competition — First Place
 
@@ -120,39 +121,39 @@ CRM project for KrestonAlbania.
 
 ### DevOps Foundations: DevSecOps
 
-LinkedIn Learning, 2026-06; completion supplied by Mateos.
+LinkedIn Learning, 2026-06.
 
 ### OpenAI API and MCP Development
 
-LinkedIn Learning, 2026-06; completion supplied by Mateos.
+LinkedIn Learning, 2026-06.
 
 ### Power BI for Finance
 
-LinkedIn Learning, 2026-06; completion supplied by Mateos.
+LinkedIn Learning, 2026-06.
 
 ### SQL for Data Analysis
 
-LinkedIn Learning, 2026-06; completion supplied by Mateos.
+LinkedIn Learning, 2026-06.
 
 ### Learning Data Analytics: 1 Foundations
 
-LinkedIn Learning, 2026-06; completion supplied by Mateos.
+LinkedIn Learning, 2026-06.
 
 ### Git Essential Training
 
-LinkedIn Learning, 2026-06; completion supplied by Mateos.
+LinkedIn Learning, 2026-06.
 
 ### Artificial Intelligence Foundations: Neural Networks
 
-LinkedIn Learning, 2026-05; completion supplied by Mateos.
+LinkedIn Learning, 2026-05.
 
 ### Artificial Intelligence Foundations: Machine Learning
 
-LinkedIn Learning, 2026-05; completion supplied by Mateos.
+LinkedIn Learning, 2026-05.
 
 ### Cambridge English: First — FCE
 
-Cambridge Assessment English, 2022; Level B2. Language profile: English B2, reading C1, supplied by Mateos.
+Cambridge Assessment English, 2022; Level B2. Language profile: English B2, reading C1.
 
 ## community
 
@@ -164,7 +165,7 @@ Organizing and IT Logistics Team; May 22–23, 2025.
 
 ### 6th International Conference ICITTBT
 
-Research presenter, Tirana, 2026; presented AgroSmart research, as supplied by Mateos. Conference participation does not verify a publisher article.
+Research presenter, Tirana, 2026; presented the AgroSmart research.
 
 ### AI in Digital Marketing
 
@@ -186,7 +187,7 @@ Completing Holberton School Albania’s specialization alongside the AI undergra
 
 ### Robotics mentorship and coordination
 
-Continuing the RoboTech leadership and mentoring role supplied by Mateos.
+Continuing the RoboTech leadership and mentoring role.
 
 ### AI/ML engineering and applied research
 
@@ -245,6 +246,8 @@ Interested in reproducible experiments, intelligent applications, data pipelines
 - Git (Demonstrated project implementation)
 - GitHub (Demonstrated project implementation)
 - Automated validation (Demonstrated project implementation)
+- Java (Demonstrated project implementation)
+- Graph algorithms (Demonstrated project implementation)
 
 ### Data & Reproducibility Infrastructure
 
@@ -291,6 +294,7 @@ Interested in reproducible experiments, intelligent applications, data pipelines
 - [ParadigmCart](https://github.com/Mateos06/ParadigmCart) — Four independent JavaScript shopping-cart engines with a shared contract for comparing programming paradigms and output consistency.
 - [D.O.O.M. — Data Orchestration & Optimization Machine](https://github.com/Mateos06/D.O.O.M) — A team-built analysis workbench that takes a CSV from a question to a reproducible model comparison and report.
 - [TEI-SNN — Albanian FX Benchmark](https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark) — A reproducible study of whether technical events improve spiking-network forecasts of EUR/ALL and USD/ALL exchange rates.
+- [Smart Ambulance Route Optimizer](https://github.com/Mateos06/smart-ambulance-route-optimizer) — A 3D emergency-dispatch simulator in Java that routes ambulances through a weighted city graph and compares Dijkstra with A*.
 
 ## Contact
 

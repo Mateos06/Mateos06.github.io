@@ -1,19 +1,13 @@
 // Where a visitor may stand, and how to walk between any two places. Pure functions in metres; x across, z towards the gate.
-export const places={
-  terminal:{at:[0,1.78,10.85],to:[0,1.36,7.9],shift:.17,lift:-.18},data:{at:[-5.75,1.80,2.35],to:[-8.35,1.12,5.35]},lab:{at:[5.85,2.02,2.35],to:[8.75,.98,5.15]},
-  core:{at:[-5.45,1.72,-2.35],to:[-8.75,1.95,-5.35]},control:{at:[5.5,1.72,-2.45],to:[11,2.02,-5.75],fov:57,shift:.07},throne:{at:[0,1.62,-5.3],to:[0,2.42,-11.4]},
-  archives:{at:[-2.55,1.72,-19.1],to:[-5.2,1.02,-22.6]},reliquary:{at:[.55,1.86,-18.75],to:[.1,1.28,-23.7]},
-};
-export const order=Object.keys(places);
-const zones=[[-4.25,4.25,-8.15,14.5],[-6.6,-4,1.2,3.8],[-6.6,-4,6.2,8.8],[4,6.6,1.2,3.8],[4,6.6,6.2,8.8],[-6.6,-4,-3.8,-1.2],[-6.6,-4,-8.8,-6.2],[4,6.6,-3.8,-1.2],[4,6.6,-8.8,-6.2],
-  [-11.1,-6.1,.45,9.5],[6.1,11.1,.45,9.5],[-11.1,-6.1,-9.3,-.45],[6.1,10.9,-9.5,-.45],[-4.1,-2.95,-17.6,-7.5],[2.95,4.1,-17.6,-7.5],[-4.1,-2.6,-8.85,-7.9],[2.6,4.1,-8.85,-7.9],[-7.0,7.4,-29.2,-17.35]];
-const blocks=[['c',0,8,1.45],['c',-3.75,-7.3,.62],['c',3.75,-7.3,.62],['c',-3.75,12.4,.62],['c',3.75,12.4,.62],
-  ['b',-8.9,-7.6,1.1,9.3],['b',6.9,10.2,2.0,7.9],['c',-8.75,-5,2.05],['b',-6.95,-6.1,-7.1,-2.9],['c',7.05,-5,.5],['c',0,-23.5,.75],['b',-5.7,-4.35,-28.6,-18.3],['c',5,-19.3,.85],['b',-1.15,1.15,-17.6,-17.0],
-  ...Array.from({length:7},(_,i)=>{const a=(i+1)*Math.PI/4;return ['c',Math.sin(a)*2.05,-23.5+Math.cos(a)*2.05,.5];}),...[[-3.55,-28.35],[-1.8,-28.75],[0,-28.9],[1.8,-28.75],[3.55,-28.35]].map(([x,z])=>['c',x,z,.5])];
+const plinths=[[-8.85,7.5],[-8.85,2.5],[8.85,2.5],[8.85,7.5],[-8.85,-2.5],[-8.85,-7.5],[8.85,-7.5],[8.85,-2.5],[-5.2,-21.35],[-5.2,-27.05],[0,-27.05],[0,-20.75],[5.2,-20.75],[5.2,-27.05]];
+const zones=[[-4.25,4.25,-8.15,14.5],...[-7.5,-2.5,2.5,7.5].flatMap(z=>[[-6.6,-4,z-1.3,z+1.3],[4,6.6,z-1.3,z+1.3]]),
+  [-10.4,-6.1,.55,9.45],[6.1,10.5,.95,9.05],[-10.6,-6.1,-9.4,-.5],[6.1,10.6,-9.0,-1.0],[-4.1,-2.95,-17.6,-7.5],[2.95,4.1,-17.6,-7.5],[-4.1,-2.6,-8.85,-7.9],[2.6,4.1,-8.85,-7.9],[-6.9,7.3,-29.3,-17.35]];
+const blocks=[['c',0,8,1.55],...[[-3.75,-7.3],[3.75,-7.3],[-3.75,12.4],[3.75,12.4]].map(([x,z])=>['c',x,z,.62]),...plinths.map(([x,z])=>['c',x,z,1.62]),
+  ['b',-10.7,-8.8,4.5,5.5],['b',8.6,10.6,4.4,5.6],['b',-11.2,-9.9,-6.2,-3.8],['b',10.1,11.2,-6.3,-3.7],['c',-10.75,-.95,.62],['c',-10.75,-9.05,.62],
+  ...[-2.5,2.5].flatMap(x=>[['b',x-.46,x+.46,-20.7,-17.2],['b',x-.46,x+.46,-29.9,-26.4],['c',x,-21.33,.56],['c',x,-25.67,.56]]),['b',-7.5,-6.4,-25.5,-22.4],['b',-2.05,-1.2,-29.9,-29.0],['b',1.2,2.05,-29.9,-29.0]];
 export function free(x,z){if(!zones.some(b=>x>b[0]&&x<b[1]&&z>b[2]&&z<b[3]))return false;return !blocks.some(b=>b[0]==='c'?Math.hypot(x-b[1],z-b[2])<b[3]:x>b[1]&&x<b[2]&&z>b[3]&&z<b[4]);}
 export function step(x,z,dx,dz){if(free(x+dx,z+dz))return [x+dx,z+dz];if(free(x+dx,z))return [x+dx,z];if(free(x,z+dz))return [x,z+dz];return [x,z];}
 export const area=(x,z)=>z<-16.6?'crypt':x<-4.6?'west':x>4.6?'east':'nave';
-export function near(x,z){const a=area(x,z);if(a==='west')return z>0?'data':'core';if(a==='east')return z>0?'lab':'control';if(a==='crypt')return x<-2.4?'archives':'reliquary';return z>5?'terminal':z<-2?'throne':null;}
 // Shortest clear walk on a fine grid, then pulled straight wherever the floor between two points is open.
 const X0=-11.4,Z0=-29.6,G=.35,NX=66,NZ=127,cell=(x,z)=>[Math.round((x-X0)/G),Math.round((z-Z0)/G)],at=(i,j)=>[X0+i*G,Z0+j*G];let grid=null;
 function build(){grid=new Float32Array(NX*NZ);for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const [x,z]=at(i,j);if(!free(x,z))continue;let tight=0;for(let k=0;k<8;k++){const a=k*Math.PI/4;if(!free(x+Math.cos(a)*.34,z+Math.sin(a)*.34))tight++;}grid[j*NX+i]=1+tight*.35;}}

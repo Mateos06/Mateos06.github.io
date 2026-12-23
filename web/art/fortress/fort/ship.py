@@ -1,4 +1,4 @@
-"""Compressed exports for the site. Usage: ship.py -- <here> <out> <what...>; what = nave west east crypt figure figure-mobile relics machines"""
+"""Compressed exports for the site. Usage: ship.py -- <here> <out> <what...>; what = nave west east crypt figure figure-mobile exhibits"""
 import bpy,sys,json,math,numpy as np,os
 a=sys.argv[sys.argv.index('--')+1:];here,out=a[0],a[1];sys.path.insert(0,here);sys.path.insert(0,here+'/../doom');os.makedirs(out,exist_ok=True)
 def bare(ob):
@@ -45,19 +45,8 @@ for w in a[2:]:
             t=i/16;u=t*t*(3-2*t);R.pose(rig,u);f=1+i*5
             for pb in rig.pose.bones:pb.keyframe_insert('location',frame=f);pb.keyframe_insert('rotation_quaternion',frame=f)
         rig.animation_data.action.name='RISE';sc.frame_start=1;sc.frame_end=81;sc.frame_set(1);save('figure-mobile' if mob else 'figure',[rig,J],anim=True,color=True,pos=14,uv=13)
-    if w=='relics':
-        bpy.ops.wm.open_mainfile(filepath=here+'/relics.blend');obs=[o for o in bpy.data.objects if o.type=='MESH' and o.name.startswith('relic_')]
+    if w=='exhibits':
+        bpy.ops.wm.open_mainfile(filepath=here+'/exhibits.blend');obs=[o for o in bpy.data.objects if o.type=='MESH' and o.name.startswith('ex_')]
         for o in obs:
             o.location=(0,0,0);bare(o);me=o.data;n=len(me.loops);q=np.empty(n*4,np.float32);me.color_attributes['AO'].data.foreach_get('color',q);vi=np.empty(n,np.int32);me.loops.foreach_get('vertex_index',vi);c=q.reshape(-1,4)[:,0];nv=len(me.vertices);v=np.bincount(vi,c,nv)/np.maximum(np.bincount(vi,minlength=nv),1);me.color_attributes.remove(me.color_attributes['AO']);t=me.color_attributes.new('AO','BYTE_COLOR','POINT');t.data.foreach_set('color',np.stack([v,v,v,np.ones(nv)],1).astype(np.float32).ravel());me.color_attributes.active_color=t
-        save('relics',obs,color=True,pos=13,uv=12)
-    if w=='machines':
-        import machines;from looks import MATS;bpy.ops.wm.read_factory_settings(use_empty=True);mats=MATS(here+'/../ph/t')
-        for n,l in(('phosphor','led'),('enamel','gunmetal')):mats[n]=dict(mats[l],m=bpy.data.materials.new(n))
-        k=machines.build();g={}
-        for (r,_),o in k.objects(mats).items():g.setdefault(r,[]).append(o)
-        res=[]
-        for r,os_ in g.items():
-            bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in os_];bpy.context.view_layer.objects.active=os_[0]
-            if len(os_)>1:bpy.ops.object.join()
-            J=bpy.context.object;J.name=r;J.data.name=r;bare(J);res.append(J)
-        save('machines',res,pos=13,uv=12)
+        save('exhibits',obs,color=True,pos=14,uv=12)

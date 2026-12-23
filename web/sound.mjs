@@ -1,5 +1,5 @@
 // Optional workshop sound. Everything is synthesised, nothing is downloaded, and it only runs after the visitor turns it on.
-const places={visor:[-3.42,1.45,1.56],rings:[.51,1.31,-5.63],arm:[-6.35,1.6,-3.47],jarvis:[1.82,1.615,.48],rift:[.51,1.31,-5.63],core:[-8.75,2.3,-5],vault:[-8.75,1.75,-9.66],lever:[7.05,1.03,-5],data:[-8.25,1.22,4.95],fire:[-3.75,1.2,-7.3],fire2:[3.75,1.2,12.4]};
+const places={visor:[-3.9,1.45,8.2],rings:[0,2.6,-12.4],arm:[-5.2,1.3,-4.85],jarvis:[0,1.5,2.6],rift:[17.3,1.75,-8.6],core:[-8.75,2.3,-5],vault:[-8.75,1.75,-9.66],lever:[7.05,1.03,-5],data:[-8.25,1.22,4.95],fire:[-3.75,1.2,-7.3],fire2:[3.75,1.2,12.4]};
 const palettes={workshop:{air:[420,.10],hums:[['rings',[55,110.4,165.2],.05],['jarvis',[146.8,220.4],.022]]},
   fortress:{air:[210,.17],hums:[['core',[41.2,61.9,82.6,123.9],.10],['data',[73.4,110.3],.028]]}};
 export function createSound(ear,kind='workshop'){

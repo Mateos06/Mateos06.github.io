@@ -4,7 +4,7 @@ const V=(r,y)=>new T.Vector2(r,y);
 export function createCabinet(records,{compact,own}){
   const root=new T.Group(),hit=[],W=1.62,D=.46,shelfY=[.98,1.43],top=1.95,metal=(color,roughness,metalness=1)=>new T.MeshStandardMaterial({color,roughness,metalness});
   const graphite=metal(0x2b2c2d,.42,.8),edge=metal(0xa98955,.3),finish={gold:metal(0xc59b52,.2),silver:metal(0xb9bcbd,.19),bronze:metal(0x9a6440,.26),plain:metal(0x63313a,.3,.75)},stone=metal(0x161718,.24,.1);
-  const lamp=new T.MeshBasicMaterial({color:new T.Color(2.1,1.7,1.15)}),glass=new T.MeshStandardMaterial({color:0xdfe8e6,transparent:true,opacity:.07,roughness:.03,metalness:0,depthWrite:false,envMapIntensity:1.8});
+  const lamp=new T.MeshBasicMaterial({color:new T.Color(2.1,1.7,1.15)}),glass=new T.MeshStandardMaterial({color:0xdfe8e6,transparent:true,opacity:.045,roughness:.03,metalness:0,depthWrite:false,envMapIntensity:.45});
   const unit=new T.BoxGeometry(1,1,1);
   function box(x,y,z,w,h,d,m){const o=new T.Mesh(unit,m);o.position.set(x,y,z);o.scale.set(w,h,d);o.castShadow=o.receiveShadow=!compact&&m!==glass&&m!==lamp;root.add(o);return o;}
   box(0,.44,0,W,.80,D,graphite);box(0,.03,0,W-.08,.06,D-.08,stone);box(0,.853,0,W+.03,.026,D+.03,edge);box(0,top+.03,0,W+.03,.06,D+.03,graphite);box(0,top-.004,.0,W-.08,.008,.03,lamp);

@@ -1,37 +1,23 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { build } from 'esbuild';
-import {
-  page,
-  hero,
-  about,
-  practice,
-  work,
-  lab,
-  archive,
-  contact,
-  route,
-  safeRows,
-  esc,
-} from './layout.mjs';
-import { journey, indexPage } from './journey-content.mjs';
-import { project, background } from './details.mjs';
+import { page, route, safeRows, esc } from './layout.mjs';
+import { journey, indexPage, studies, stations } from './journey-content.mjs';
+import { project, background, research } from './details.mjs';
 import { fortress } from './fortress-content.mjs';
 import {
   exhibits,
-  interiors,
   assistant,
   drawerModel,
-  sculptureParts,
-  roomFiles,
-  workshop,
 } from './design.mjs';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 process.chdir(root);
 const output = process.env.OUT_DIR || 'dist',
   data = JSON.parse(await fs.readFile('content/portfolio.json', 'utf8')),
-  doom = JSON.parse(await fs.readFile('content/doom.json', 'utf8'));
+  doom = JSON.parse(await fs.readFile('content/doom.json', 'utf8')),
+  universe = JSON.parse(await fs.readFile('content/universe.json', 'utf8')),
+  demoData = JSON.parse(await fs.readFile('content/demos.json', 'utf8'));
 const registry = JSON.parse(await fs.readFile('ASSET_REGISTRY.json', 'utf8'));
 const pub = new Set(registry.publication.allowlist);
 const expected = new Set();
@@ -46,36 +32,30 @@ async function copy(from, to) {
 const art = [
   ...new Set([
     ...exhibits.flatMap((x) => [x.image, x.mobile, x.desktop]),
-    ...interiors,
-    workshop+'backgrounds/entrance.webp', workshop+'backgrounds/invention-gallery.webp',
     ...['helmet.glb','helmet-mobile.glb','helmet.webp'].map(x=>'/assets/models/mechanical-helmet/'+x),
-    ...roomFiles,
-    ...roomFiles.map(url=>url.includes('exterior.glb')?url:url.replace('/modules/','/lit/')),
-    workshop + 'workshop-layout.json',
+    // the workshop building: three rooms, their light, and the mask
+    ...['hall.glb','vault.glb','lab.glb','mask.glb',...['','m/'].flatMap(m=>[...['hall','vault','lab'].map(r=>'light/'+m+r+'.webp'),...['wall','floor'].flatMap(n=>['diff','nor','arm'].map(k=>'tex/'+m+n+'-'+k+'.webp'))])].map(f=>'/assets/environments/laboratory/'+f),
     drawerModel,
     assistant + 'thumb-hero.webp',
     '/assets/models/intelligence-engine/thumb-exploded.webp',
     '/assets/models/mechanical-library/library-preview.webp',
-    ...sculptureParts,
   ]),
 ].filter((x) => x.startsWith('/assets/'));
 // The fortress is a separate world: nothing here is requested until a visitor enters it.
 const doomRoot='/assets/models/doom/',rooms=['nave','west','east','crypt'],sets=['wall','stone','floor','metal','cloth'].flatMap(n=>['diff','nor','arm'].map(k=>n+'-'+k)).concat(['albedo','orm','normal'].map(k=>'figure-'+k));
-art.push(...[...rooms.map(r=>'fortress-'+r+'.glb'),'figure.glb','figure-mobile.glb','machines.glb','relics.glb',...['','m/'].flatMap(m=>[...rooms.map(r=>'light/'+m+r+'.webp'),...sets.map(t=>'tex/'+m+t+'.webp')])].map(x=>doomRoot+x));
+art.push(...[...rooms.map(r=>'fortress-'+r+'.glb'),'figure.glb','figure-mobile.glb','exhibits.glb',...['','m/'].flatMap(m=>[...rooms.map(r=>'light/'+m+r+'.webp'),...sets.map(t=>'tex/'+m+t+'.webp')])].map(x=>doomRoot+x));
 for (const url of art) {
   if (!pub.has(url.slice(1))) throw Error('Unapproved runtime asset ' + url);
   await copy(url.slice(1), url);
 }
 for (const f of [
   'aurel.webp',
-  'aurel-small.webp',
   'white-lies.webp',
   'paradigmcart-engine.webp',
   'social.jpg',
-  'workshop-horizon.webp',
-  'concrete-detail.webp',
   'mark.svg',
-  ...doom.stations.map((s) => 'fortress-' + s.id + '.webp'),
+  ...['hall', ...universe.chambers.flatMap((c) => c.exhibits), 'throne'].map((id) => 'fortress-' + id + '.webp'),
+  ...[...stations.map(([id]) => id), ...studies.map(([, id]) => id)].filter((id, i, a) => a.indexOf(id) === i).map((id) => 'workshop-' + id + '.webp'),
   'mateos-sharka-portfolio-cv.pdf',
 ])
   await copy('web/media/' + f, '/media/' + f);
@@ -83,6 +63,8 @@ for (const [dir, f, out] of [
   ['@fontsource-variable/dm-sans', 'dm-sans-latin-wght-normal', 'dm'],
   ['@fontsource/instrument-serif', 'instrument-serif-latin-400-italic', 'instrument'],
   ['@fontsource-variable/grenze-gotisch', 'grenze-gotisch-latin-wght-normal', 'grenze'],
+  ['@fontsource/marcellus', 'marcellus-latin-400-normal', 'marcellus'],
+  ['@fontsource-variable/manrope', 'manrope-latin-wght-normal', 'manrope'],
 ]) {
   await copy('node_modules/' + dir + '/files/' + f + '.woff2', '/fonts/' + out + '.woff2');
   await copy('node_modules/' + dir + '/LICENSE', '/licenses/' + out + '.txt');
@@ -137,7 +119,7 @@ await html(
   '/',
   'Mateos Sharka — The Workshop',
   data.biography.short,
-  journey(data),
+  journey(data, universe, demoData),
   {
     '@type': 'Person',
     name: 'Mateos Sharka',
@@ -146,7 +128,7 @@ await html(
   },
   true,
 );
-await html('/doom/','D.O.O.M. — Mateos Sharka',doom.stations[0].lead,fortress(data,doom),{'@type':'CreativeWork',name:'D.O.O.M. — '+doom.expansion,description:doom.stations[0].lead,contributor:doom.team.map(t=>({'@type':'Person',name:t.name})),codeRepository:doom.repository},false,true);
+await html('/doom/','Doom Universe: projects — Mateos Sharka',universe.lead,fortress(data,doom,universe,demoData),{'@type':'CollectionPage',name:'Doom Universe: the projects of Mateos Sharka',description:universe.lead,hasPart:universe.chambers.flatMap(c=>c.exhibits).map(id=>({'@type':'CreativeWork',name:universe.exhibits[id].name}))},false,true);
 await html('/portfolio/', 'Portfolio index — Mateos Sharka', data.biography.short,indexPage(data),{'@type':'CollectionPage',name:'Portfolio index'});
 for (const [i, p] of projects.entries())
   await html(
@@ -190,7 +172,7 @@ for (const note of [
   },
 ]) {
   const body =
-    '<article class="detail"><a class="back" href="/#work">← Selected work</a><div class="label">VENTURES & COLLABORATIONS</div><h1>' +
+    '<article class="detail"><a class="back" href="/#work">← The workshop</a><div class="label">VENTURES & COLLABORATIONS</div><h1>' +
     esc(note.title) +
     '</h1><p class="lead">' +
     esc(note.summary) +
@@ -202,7 +184,9 @@ for (const note of [
     (note.slug === 'vroyt' ? 'Team' : 'Product direction') +
     '</h2><p>' +
     esc(note.detail) +
-    '</p></section><div class="social"><a class="line-link" href="' +
+    '</p></section><div class="social"><a class="line-link" href="/doom/#' +
+    note.slug +
+    '">Open its exhibit in the Doom Universe</a><a class="line-link" href="' +
     esc(note.url) +
     '">' +
     esc(note.source) +
@@ -225,8 +209,8 @@ await html(
 await html(
   '/research/',
   'Research — Mateos Sharka',
-  data.research[0].summary,
-  lab(data).replace('<h2>', '<h1>').replace('</h2>', '</h1>'),
+  'Papers, reports and studies by Mateos Sharka, each with its status, method, findings and individual contribution.',
+  research(data, Object.fromEntries(studies)),
   { '@type': 'CollectionPage', name: 'Research' },
 );
 await write(
@@ -289,6 +273,12 @@ const knowledge = [
       .join(' · '),
   ],
   // Achievements, experience and education keep the offline JARVIS search useful without the Worker.
+  ...safeRows(data.research).map((r) => [
+    r.shortTitle || r.title,
+    r.title + ' research paper study publication ' + r.type,
+    '/research/',
+    r.summary + ' ' + r.publicationStatus,
+  ]),
   ...['achievements', 'experience', 'education'].flatMap((collection) =>
     safeRows(data[collection]).map((x) => [
       x.title,
@@ -329,7 +319,7 @@ async function verifyOutput(dir) {
       continue;
     }
     if (expected.has(relative)) continue;
-    if (/^js\/(?:chunk|scene|world|portal|sound|fortress|fortress-ui)-[A-Z0-9]{8}\.js$/.test(relative)) {
+    if (/^js\/[a-z-]+-[A-Z0-9]{8}\.js$/.test(relative)) {
       await fs.unlink(filename);
       continue;
     }

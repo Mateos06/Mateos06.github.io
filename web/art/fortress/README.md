@@ -12,7 +12,7 @@ blender -b --factory-startup -P <script>.py -- <folder of that script> [argument
 | 2 | `doom/sdf0.py`, `doom/mask.py`, `doom/hand.py` | head volume, re-sculpted mask, armoured hand |
 | 3 | `doom/char1.py`, `char2.py`, `char3.py`, `look.py` | assembled figure, low-poly cage, rig (`rig.py`) with the `RISE` clip, baked surfaces |
 | 4 | `fort/relight.py -- <folder> <textures> <room> <size> <samples>` | each room (`plan.py`, `forge.py`, `looks.py`), its baked light and export |
-| 5 | `fort/denoise.py`, `fort/relics_go.py`, `fort/ship.py` | denoised light, artifacts (`relics.py`), compressed GLBs |
+| 5 | `fort/denoise.py`, `fort/exhibits_go.py`, `fort/ship.py` | denoised light, project exhibits (`exhibits.py`, `relics.py`), compressed GLBs |
 
 `texpack.mjs` resizes textures to WebP. `figures.mjs` turns one run of the D.O.O.M. engine into the `run` block of `content/doom.json`.
 

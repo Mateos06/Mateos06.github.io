@@ -1,0 +1,117 @@
+{
+ "date": "2026-12-23T12:39:20.471Z",
+ "runs": [
+  {
+   "tag": "fortress-1440",
+   "readyMs": 2936,
+   "bytes": 12917074,
+   "fps": [
+    [
+     "hall",
+     60.1,
+     "0"
+    ],
+    [
+     "oncologic",
+     60,
+     "0"
+    ],
+    [
+     "throne",
+     60.2,
+     "0"
+    ]
+   ]
+  },
+  {
+   "tag": "fortress-390",
+   "readyMs": 6052,
+   "bytes": 8570767,
+   "engine": "three.js r187",
+   "renderer": "fortress",
+   "frames": "4404",
+   "station": "white-lies",
+   "presence": "1.00",
+   "rail": "0.3634",
+   "zone": "west",
+   "camera": "-5.35,1.70,-3.05",
+   "calls": "72",
+   "triangles": "372633",
+   "geometries": "332",
+   "textures": "52",
+   "travelling": "false",
+   "inspecting": "white-lies",
+   "turn": "0.00",
+   "rise": "0.05",
+   "fps": "48",
+   "dpr": "1.6",
+   "level": "0",
+   "effects": "false",
+   "mirror": "false",
+   "complete": "true"
+  },
+  {
+   "tag": "crossing",
+   "enterMs": 5947,
+   "leaveMs": 2899
+  }
+ ],
+ "accessibility": [
+  {
+   "tag": "fortress",
+   "violations": []
+  },
+  {
+   "tag": "fortress-map",
+   "violations": []
+  },
+  {
+   "tag": "fortress-record-doom",
+   "violations": []
+  },
+  {
+   "tag": "fortress-record-white-lies",
+   "violations": []
+  },
+  {
+   "tag": "fortress-phone",
+   "violations": []
+  },
+  {
+   "tag": "fortress-phone-demo",
+   "violations": []
+  },
+  {
+   "tag": "fortress-phone-record",
+   "violations": []
+  },
+  {
+   "tag": "fortress-slow-page",
+   "violations": []
+  },
+  {
+   "tag": "fortress-page",
+   "violations": []
+  },
+  {
+   "tag": "fortress-tablet",
+   "violations": []
+  }
+ ],
+ "checks": [
+  "16 stops by wheel, button, keys, map and history",
+  "14 projects: records complete, demonstrations respond, links are their own",
+  "Phone: every stop fits, swipe to walk, demonstration and record sheets",
+  "Workshop to universe and back by button, Back, Forward, the return control and a project link, one canvas throughout, then four more round trips",
+  "Direct entry returns to the mask; older addresses still work",
+  "Slow network: written projects offered 11731 ms after the crossing starts; live universe on a direct visit in 33129 ms",
+  "Reduced motion: still views, no continuous drawing, instant crossing",
+  "WebGL unavailable: every project is a readable page with working demonstrations",
+  "Readable without JavaScript",
+  "Missing exhibit models: the universe stays live and the records still open",
+  "WebGL context loss rebuilds the universe at the same exhibit",
+  "WebKit 27.2: live mode",
+  "Tablet portrait"
+ ],
+ "errors": []
+}

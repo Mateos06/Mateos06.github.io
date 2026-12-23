@@ -1,10 +1,22 @@
 # Design system
 
-The Workshop pairs a warm editorial page with tactile engineering exhibits. DM Sans sets the interface and the first line of the headline. Instrument Serif italic carries the second line, section accents and figure values. Both fonts are served locally as Latin WOFF2. Notices ship under /licenses/.
+Three surfaces share one structure: short titles, plain sentences, visible controls.
 
-Ivory is the reading surface, graphite the text and dark-room surround. Burgundy marks primary action, the monogram and selected measurement points. Champagne appears in the actual model finishes and the research confidence interval. The hero uses an optically warmer paper color behind a sparse registration drawing. The grid has two independent columns on desktop and puts the introduction before the specimen on phones. Negative space and ruled dividers separate projects without repeated card chrome.
+| Surface | Type | Colour |
+| --- | --- | --- |
+| Workshop | DM Sans for interface and headings, Instrument Serif italic for the second half of a heading | Concrete, black steel and brass at dusk. Cyan light belongs to machines and displays, green light only to the mask and its arch |
+| Doom Universe | Marcellus for headings, Manrope for descriptions, labels and navigation. Grenze Gotisch appears only in the opening title | Dark stone, aged metal and green light. Text is off-white on a dark ground, never green on black |
+| Written pages | DM Sans and Instrument Serif | Ivory paper, graphite text, burgundy for primary actions |
 
-The AUREL poster was rendered from the editable model with transparent film. The White Lies chess illustration was modeled and rendered for this site; the 95% interval in the laboratory comes from the project's verified statistics. No project UI or personal photograph was synthesized. Flexible text, visible focus rings, named form controls, native disclosure elements and semantic project pages keep the editorial content available without WebGL.
+All fonts are served locally as Latin WOFF2, and their notices ship under `/licenses/`.
+
+## Rules
+
+- Decorative lettering is limited to one short cinematic title. Anything a visitor has to read uses Marcellus or Manrope.
+- A caption belongs to the place the camera has reached. Only one is visible at a time.
+- Displays in the 3D world show real records or computed values, never decoration that looks like data.
+- Every control in the 3D world is an ordinary HTML button, slider or link with a visible focus ring. Phone targets are at least 40 pixels high.
+- Contrast meets WCAG AA over the darkest and the brightest view of each place.
 
 ## Reference review
 

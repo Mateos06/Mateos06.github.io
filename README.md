@@ -1,8 +1,11 @@
 # The Workshop · Mateos Sharka
 
-The portfolio site for [mateossharka.me](https://mateossharka.me). Every professional page is static HTML. On the home page, a single Three.js world takes the visitor through nine scroll-driven stations: Entrance, the helmet (identity), AUREL (purpose), KESTREL (capabilities), ATRIUM (projects), the research laboratory, the recognition cabinet, JARVIS and Contact. JARVIS is a portfolio assistant that answers from approved records, through a Cloudflare Worker backed by Google Gemini. When that service is unavailable, it falls back to an offline search of the same records.
+The portfolio site for [mateossharka.me](https://mateossharka.me): one portfolio told in two connected 3D places.
 
-The D.O.O.M. chamber opens onto a second world at `/doom/`: a fortress laboratory with eight stations and 44 artifacts that can be picked up and turned. Its code and models load only when a visitor enters.
+- **The workshop** (`/`) is about Mateos Sharka: identity, skills, research and recognition. Scrolling walks the visitor through one continuous building on a lake at dusk, past a helmet, a reactor, a robotic arm, a research laboratory with seven instruments, a recognition cabinet and JARVIS.
+- **The Doom Universe** (`/doom/`) is the project portfolio: a fortress with seven chambers and fourteen projects, each with its own exhibit, a demonstration that visitors can operate, and a full record. Visitors reach it through the mask in the workshop. Its code and models load only then. Doctor Doom is the visual theme of the portfolio; D.O.O.M. (Data Orchestration & Optimization Machine) is one of the fourteen projects.
+
+Every professional page is also static HTML, and both places can be read without scripts or WebGL. JARVIS is a portfolio assistant that answers from approved records, through a Cloudflare Worker backed by Google Gemini. When that service is unavailable, it falls back to an offline search of the same records.
 
 ## Run locally
 
@@ -10,32 +13,40 @@ Use Node 24 and Python 3 from the repository root.
 
 ```sh
 npm ci
-npm run check      # content validation, Worker tests, production build and built-site audit
+npm run check      # content validation, Worker and exhibit tests, production build and built-site audit
 npm run preview    # serves dist/ at http://127.0.0.1:4173
 npm test           # both browser suites, in a second terminal; needs desktop Chrome
 ```
 
-`npm test` prints its evidence directory. Set `QA_OUTPUT` to choose another location, `QA_PART` to run one slice (`desktop`, `phone`, `engines`, `faults`, `conditions` or `throttle`; run `throttle` alone), `QA_QUICK=1` to skip the 820-pixel Chrome run and the WebKit run. For the fortress alone, use `npm run test:fortress`; its slices are `stations`, `relics`, `phone`, `crossing`, `direct`, `slow`, `faults` and `engines`. Set `QA_LIVE_JARVIS=1` to include a real conversation with the deployed Worker, which spends Gemini quota.
+`npm test` prints its evidence directory. Set `QA_OUTPUT` to choose another location and `QA_PART` to run one slice.
+
+| Suite | Slices |
+| --- | --- |
+| `node web/qa.mjs` (workshop) | `walk`, `exhibits`, `laboratory`, `phone`, `engines`, `faults`, `conditions`, `throttle` (run alone) |
+| `node web/qa-fortress.mjs` (Doom Universe and the crossing) | `walk`, `exhibits`, `phone`, `crossing`, `direct`, `slow`, `faults`, `engines` |
+
+`QA_PATIENCE=3` triples every waiting time for a computer that is saving power. `QA_LIVE_JARVIS=1` adds a real conversation with the deployed Worker, which spends Gemini quota.
 
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
-| `content/portfolio.json` | Authoritative professional content, including the gallery order (`home.galleryOrder`) and research figures. Validate with `python scripts/content.py --check`. After edits, run `--write` to regenerate the derived Markdown views. |
+| `content/portfolio.json` | Authoritative professional content. Validate with `python scripts/content.py --check`. After edits, run `--write` to regenerate the derived Markdown views. |
+| `content/universe.json` | The Doom Universe: chambers, the fourteen exhibits, and what each one explains. |
+| `content/demos.json`, `content/doom.json` | Measured data behind the demonstrations, and the D.O.O.M. project's team, status and engine results. |
 | `web/build.mjs` | Builds the static routes and bundles. It checks media against `ASSET_REGISTRY.json` and writes `jarvis-config.json` and the offline `knowledge.json`. |
-| `web/journey-content.mjs` | Home-page stations and record sheets. Emits the `#journey-config` block that the runtime reads. |
-| `web/app.mjs` | Scroll, navigation, Still mode, record sheets, and world lifecycle (failure notices, context restoration). |
-| `web/world.mjs` | The Three.js world: camera rail, exhibits, lighting and post-processing, streaming, adaptive quality and idle throttling. |
-| `content/doom.json` | Everything the fortress says about D.O.O.M.: project status, team, stations, artifacts and engine results, read from its repository at the commit named in the file. |
-| `web/fortress-content.mjs` | The `/doom/` page. Complete without scripts or WebGL. |
-| `web/fortress-ui.mjs`, `web/fortress.css` | Fortress navigation, address bar, keyboard, record panel, Still mode. |
-| `web/fortress.mjs` | The fortress world: loading order, camera, lights, reflections, adaptive quality. Uses `fortress-look` (materials), `fortress-machines` (the working exhibits), `fortress-paths` (walkable floor) and `fortress-plan.json` (positions). |
-| `web/portal.mjs` | The tunnel and aperture that both worlds draw during the crossing. |
-| `web/art/fortress/` | Blender scripts that built the fortress assets. |
-| `web/trophies.mjs`, `web/panels.mjs` | The recognition cabinet and the glass record panels, both generated from approved content records. |
-| `web/sound.mjs` | Optional synthesized spatial sound. Off until the visitor turns it on. |
-| `web/jarvis.mjs` | JARVIS dialog: streaming client and offline record search. |
-| `worker/` | JARVIS Cloudflare Worker: retrieval, Gemini or OpenAI call, grounding check, rate limits. |
+| `web/journey-content.mjs`, `web/journey.mjs`, `web/journey.css` | The workshop page: stops, captions, record sheets, scrolling, Still mode, failure notices and the crossing. |
+| `web/world.mjs` | The workshop in 3D: rooms, machines, light, reflections, streaming and adaptive quality. |
+| `web/workshop-tour.mjs`, `web/rail.mjs` | Where a visitor stands at each stop, and the walk between stops. The fortress uses the same rail. |
+| `web/lab-instruments.mjs`, `web/lab-figures.mjs` | The seven laboratory instruments: their arithmetic, charts and table models. |
+| `web/hologram.mjs`, `web/sky.mjs`, `web/mirror.mjs`, `web/trophies.mjs` | Holographic displays, the lake at dusk, floor reflections and the recognition cabinet. |
+| `web/fortress-content.mjs`, `web/fortress-ui.mjs`, `web/fortress.css` | The `/doom/` page: written record, navigation, keyboard, panels. |
+| `web/fortress.mjs`, `web/fortress-tour.mjs`, `web/fortress-exhibits.mjs` | The fortress in 3D, its walk and its fourteen exhibits. |
+| `web/fortress-demos.mjs`, `web/fortress-console.mjs` | What each demonstration computes, and its controls. Tested by `npm run test:demos`. |
+| `web/fortress-look.mjs` | Surface shader for baked light, shared by both places. |
+| `web/portal.mjs`, `web/sound.mjs` | The tunnel between the two places, and optional synthesized sound. |
+| `web/art/` | Blender scripts that built [the workshop](web/art/workshop/README.md) and [the fortress](web/art/fortress/README.md). |
+| `web/jarvis.mjs`, `worker/` | JARVIS dialog with offline search, and its Cloudflare Worker: retrieval, model call, grounding check, rate limits. |
 | `web/qa.mjs`, `web/qa-fortress.mjs`, `web/audit-dist.mjs` | Browser suites and built-site audit. |
 
 ## Review builds
@@ -50,4 +61,4 @@ npm test           # both browser suites, in a second terminal; needs desktop Ch
 
 Asset documents refer to the JARVIS model by its asset codename, LUMEN.
 
-Generate the public CV and social image with `node web/art/print.mjs`, then rebuild. The deployment artifact is `dist/`. Source models, raw media, QA captures and private records stay outside it.
+After changing a room or an exhibit, retake its still pictures with `node web/art/stills.mjs workshop` or `node web/art/stills.mjs fortress` while the preview runs. Generate the public CV and social image with `node web/art/print.mjs`, then rebuild. The deployment artifact is `dist/`. Source models, raw media, QA captures and private records stay outside it.

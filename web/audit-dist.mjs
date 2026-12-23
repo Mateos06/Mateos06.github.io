@@ -58,19 +58,49 @@ if (files.some((f) => /mechanical-helmet/.test(rel(f)))) {
   for (const need of ['Ashwani-Tyagi', 'modified', 'creativecommons.org/licenses/by-nc/4.0', 'sketchfab.com/3d-models/iron-man-helmet']) if (!home.includes(need)) fail('Helmet attribution missing: ' + need);
 }
 
-// The fortress figure's licence requires credit, a link and a note of changes. The team's work must stay theirs, and no award may be tied to D.O.O.M.
-if (files.some((f) => /models\/doom\//.test(rel(f)))) {
+// The Doom Universe: licence credit, every project with a complete record, the D.O.O.M. team credited, and no award tied to D.O.O.M.
+const read = async (f) => JSON.parse(await fs.readFile(f, 'utf8')), embedded = (html, id) => JSON.parse(html.match(new RegExp(`id="${id}"[^>]*>([\\s\\S]*?)</script>`))?.[1] || '{}');
+const portfolio = await read('content/portfolio.json'), universe = await read('content/universe.json'), doom = await read('content/doom.json');
+const approved = (rows) => rows.filter((x) => x.publicationApproval === 'approved'), exhibits = universe.chambers.flatMap((c) => c.exhibits);
+{
   const page = await fs.readFile(path.join(dist, 'doom/index.html'), 'utf8').catch(() => '');
   for (const need of ['Madhesh03', 'Re-sculpted', 'creativecommons.org/licenses/by/4.0', 'sketchfab.com/3d-models/dr-doom-avengers-doomsday-armor', 'not affiliated with or endorsed by Marvel']) if (!page.includes(need)) fail('Fortress attribution missing: ' + need);
-  for (const name of ['Reina Qose', 'Blevis Allushi']) if (page.split(name).length < 3) fail(`${name} is not credited in both the team list and the contribution record`);
-  const doom = JSON.parse(await fs.readFile('content/doom.json', 'utf8')), people = Object.fromEntries(doom.team.map((t) => [t.name, t.work]));
-  if (/orchestrator|profiling|app shell/i.test(people['Mateos Sharka'])) fail('A teammate\'s work is listed under Mateos');
-  const fortress = JSON.parse(page.match(/id="fortress-data"[^>]*>([\s\S]*?)<\/script>/)?.[1] || '{"relics":[]}');
-  if (fortress.relics.length < 30) fail('Fortress collection is incomplete');
-  for (const r of fortress.relics) if (['award', 'certificate'].includes(r.kind) && /D\.O\.O\.M/.test(JSON.stringify(r))) fail(`${r.id} is tied to D.O.O.M.`);
-  // Each station needs its own still, not a copy of another picture.
-  const stills = files.filter((f) => /media\/fortress-[a-z]+\.webp$/.test(rel(f))), sizes = new Set(await Promise.all(stills.map(async (f) => (await fs.stat(f)).size)));
-  if (stills.length !== 8 || sizes.size !== 8) fail('Fortress stills are missing or duplicated');
+  for (const p of approved(portfolio.projects)) if (!exhibits.includes(p.slug)) fail(p.slug + ' has no exhibit');
+  for (const c of universe.chambers) if (c.exhibits.length < 1 || c.exhibits.length > 2) fail(c.id + ' must hold one or two projects');
+  if (new Set(exhibits).size !== exhibits.length) fail('A project appears twice');
+  for (const id of exhibits) {
+    const x = universe.exhibits[id], stop = page.includes(`id="${id}"`), section = page.split(`id="notes-${id}"`)[1]?.split('</section>')[0] || '';
+    if (!x?.architecture?.length || !x.contribution || !x.results?.length || !x.demo) fail(id + ' has an incomplete record');
+    if (!stop) fail(id + ' has no stop in the universe');
+    for (const need of ['How it works', 'What I did', 'Results', 'href="']) if (!section.includes(need)) fail(`${id} page record lacks ${need}`);
+    if (id !== 'doom' && /D\.O\.O\.M/.test(JSON.stringify(x))) fail(id + ' is described through D.O.O.M.');
+  }
+  for (const name of ['Reina Qose', 'Blevis Allushi']) if (!page.includes(name)) fail(name + ' is not credited');
+  const people = Object.fromEntries(doom.team.map((t) => [t.name, t.work]));
+  if (/orchestrator|profiling|app shell/i.test(people['Mateos Sharka'])) fail("A teammate's work is listed under Mateos");
+  if (Object.keys(embedded(page, 'fortress-data').names || {}).length !== exhibits.length) fail('The 3D world and the page list different projects');
+}
+// The mask in the workshop comes from the same source figure, so its credit belongs there too.
+{
+  const home = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+  for (const need of ['Madhesh03', 'creativecommons.org/licenses/by/4.0', 'sketchfab.com/3d-models/dr-doom-avengers-doomsday-armor']) if (!home.includes(need)) fail('Mask attribution missing: ' + need);
+}
+// The laboratory: one instrument and one complete record for every approved research entry, and a DOI only where the content has one.
+{
+  const page = await fs.readFile(path.join(dist, 'index.html'), 'utf8'), studies = embedded(page, 'journey-config').studies || {};
+  for (const r of approved(portfolio.research)) {
+    if (!studies[r.id]) fail(r.id + ' has no instrument in the laboratory');
+    for (const k of ['abstract', 'methodology', 'findings', 'contribution', 'publicationStatus']) if (!r[k]?.length) fail(`${r.id} lacks ${k}`);
+    if (!page.includes(`id="sheet-${r.id}"`)) fail(r.id + ' has no record sheet');
+    if (r.doi && !/^10\.\d{4,}\//.test(r.doi)) fail(r.id + ' has a malformed DOI');
+  }
+  const known = approved(portfolio.research).map((r) => r.doi).filter(Boolean);
+  for (const f of files.filter((f) => /\.(html|json)$/.test(f))) for (const [doi] of (await fs.readFile(f, 'utf8')).matchAll(/\b10\.\d{4,}\/[^\s"'<>)]+/g)) if (!known.includes(doi)) fail(`${rel(f)} shows a DOI that no research record holds: ${doi}`);
+}
+// Each view needs its own still, not a copy of another picture.
+for (const [name, n] of [['fortress', exhibits.length + 2], ['workshop', 15]]) {
+  const stills = files.filter((f) => rel(f).startsWith(`/media/${name}-`) && f.endsWith('.webp')), sizes = new Set(await Promise.all(stills.map(async (f) => (await fs.stat(f)).size)));
+  if (stills.length !== n || sizes.size !== n) fail(`${name} stills are missing or duplicated: ${stills.length} of ${n}`);
 }
 
 // 4. Content rules from the brief, checked against published text.

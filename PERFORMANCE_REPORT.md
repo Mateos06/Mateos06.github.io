@@ -2,69 +2,75 @@
 
 ## Integrated website — 23 December 2026
 
-The deployment has 155 files totaling 29.87 MB, including every optional model, poster, decoder and font. The fortress models account for 13.83 MB of that and load only when a visitor enters. The initial entry `app.js` is 16,399 bytes (6,841 gzipped). Live 3D shares one Three.js bundle of 636,769 bytes (160,110 gzipped). The workshop scene adds 94,438 bytes (31,413 gzipped) and the fortress scene adds 69,008 bytes (27,494 gzipped). The entrance poster is 64,068 bytes, so the page has readable content before the renderer exists.
+The deployment has 178 files totaling 29.4 MB, including every optional model, picture, decoder and font. A visitor downloads only part of it: about 10.3 MB for the whole workshop on a desktop and 6.2 MB on a phone view. The fortress loads only when a visitor enters it. Text and a still picture are on screen before any 3D exists, and the entry script `app.js` is 6 KB.
 
-Chrome 159 on the local workstation (RTX 3050 laptop GPU, ANGLE/D3D11) over loopback, in a fresh context per viewport. "Ready" runs from navigation to the first live frame. The display was at 60 Hz, which caps the frame rate. Calls and triangles count every pass: shadows, ambient occlusion, reflections and the main view on desktop, the main view alone on phones.
+Measured in Chrome 159 on one laptop (RTX 3050 laptop GPU, ANGLE/D3D11, mains power) over loopback, with nothing else running. The display runs at 60 Hz, which caps the normal frame rate. The uncapped columns lift that limit to show the headroom. Calls and triangles count every pass, including floor reflections and shadows.
+
+### Loading
+
+| Journey | 3D live (s) | Everything loaded (s) | Transfer (MB) |
+| --- | ---: | ---: | ---: |
+| Workshop, desktop | 3.7 | 4.5 | 10.32 |
+| Workshop, phone view | 3.8 | 5.4 | 6.15 |
+| Direct visit to the fortress, desktop | 3.6 | 5.0 | 12.90 |
+| Direct visit to the fortress, phone view | 4.1 | 6.0 | 8.57 |
+| Workshop to fortress, first time, including the transition | 5.9 | | |
+| Fortress to workshop, including the transition | 2.9 | | |
+
+In the browser suite, the largest text or picture appeared after 0.8 s and the layout shift was 0.
 
 ### Workshop
 
-| Viewport | Ready (ms) | LCP (ms) | CLS | Frame rate (fps) | Transfer (MB) |
+| Stop | Desktop 1440 × 900 (fps) | 1920 × 1080 at DPR 1.5, uncapped (fps) | Phone view, uncapped (fps) | Desktop calls / triangles | Phone calls / triangles |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Chrome 1440 × 900 | 3242 | 940 | 0 | 60.2 (display-capped) | 9.07 |
-| Chrome 390 × 844 | 3467 | 740 | 0 | 60.4 (display-capped) | 7.49 |
-| Chrome 820 × 1180 * | 5318 | 832 | 0.0011 | 42.8 | 8.89 |
-| WebKit 390 × 844 * | 8367 | 860 | 0 | 50.8 | 7.13 |
-
-\* Measured while three other 3D browsers shared the GPU, so these rows show function, not speed. In the two earlier runs of the day the 820-pixel view held 60 fps.
-
-| Station | Desktop calls / triangles | Phone calls / triangles |
-| --- | ---: | ---: |
-| Entrance | 352 / 199k | 113 / 53k |
-| Helmet | 275 / 284k | 78 / 46k |
-| AUREL | 1290 / 764k | 139 / 60k |
-| KESTREL | 497 / 453k | 93 / 54k |
-| ATRIUM | 385 / 173k | 114 / 69k |
-| Research | 110 / 27k | 29 / 13k |
-| Recognition | 335 / 401k | 74 / 20k |
-| JARVIS | 334 / 111k | 100 / 37k |
-| Contact | 503 / 892k | 72 / 101k |
-
-Visited exhibits stay resident as merged far-distance proxies, so geometry count rises to 565 (desktop) and 441 (phone) by Contact. Texture count stays at or below 58 and 32.
+| Entrance | 60 | 100 | 379 | 839 / 733k | 255 / 194k |
+| Helmet | 60 | 126 | 709 | 172 / 288k | 59 / 99k |
+| Reactor | 60 | 133 | 573 | 270 / 247k | 134 / 121k |
+| Robotic arm | 60 | 110 | 586 | 222 / 326k | 92 / 110k |
+| Doctor Doom mask | 60 | 233 | 676 | 77 / 788k | 33 / 425k |
+| Laboratory, first desk | 60 | 138 | 689 | 97 / 692k | 48 / 356k |
+| Recognition | 60 | 138 | 600 | 146 / 722k | 81 / 357k |
+| JARVIS | 60 | 111 | 510 | 489 / 451k | 130 / 127k |
+| Terrace | 60 | 211 | 924 | 43 / 142k | 16 / 69k |
 
 ### Fortress
 
-Nothing else was running. The display-capped column is what a visitor sees at 60 Hz. The uncapped column lifts the browser's limit to show the headroom.
-
-| Station | Desktop 1440 × 900, capped / uncapped (fps) | 1920 × 1080 at DPR 1.5, uncapped (fps) | Phone 390 × 844 at DPR 1.6, capped / uncapped (fps) | Desktop calls / triangles | Phone calls / triangles |
+| Stop | Desktop 1440 × 900 (fps) | 1920 × 1080 at DPR 1.5, uncapped (fps) | Phone view, uncapped (fps) | Desktop calls / triangles | Phone calls / triangles |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Command terminal | 61 / 175 | 166 | 61 / 421 | 295 / 1027k | 67 / 413k |
-| Data chamber | 60 / 284 | 181 | 61 / 507 | 123 / 876k | 50 / 354k |
-| Intelligence laboratory | 61 / 251 | 206 | 61 / 475 | 122 / 819k | 47 / 325k |
-| Computational core | 61 / 236 | 191 | 61 / 468 | 158 / 885k | 63 / 358k |
-| Control room | 60 / 250 | 207 | 61 / 521 | 178 / 837k | 78 / 336k |
-| Throne | 61 / 226 | 162 | 61 / 490 | 120 / 905k | 56 / 398k |
-| Research archives | 61 / 289 | 199 | 61 / 645 | 103 / 479k | 38 / 234k |
-| Reliquary | 61 / 221 | 201 | 60 / 495 | 212 / 612k | 69 / 283k |
+| Hall | 60 | 157 | 535 | 305 / 1156k | 75 / 429k |
+| D.O.O.M. | 60 | 178 | 552 | 163 / 1128k | 61 / 364k |
+| White Lies | 60 | 200 | 493 | 186 / 1160k | 72 / 373k |
+| EnergyShield AI | 60 | 199 | 490 | 196 / 1189k | 81 / 360k |
+| ParadigmCart | 60 | 152 | 487 | 152 / 762k | 75 / 368k |
+| Throne | 60 | 159 | 499 | 167 / 970k | 83 / 341k |
 
-"Phone" is a phone-sized window on the workstation. It says nothing about a phone's own processor. With the processor slowed 6×, the phone view held 58–60 fps. With it slowed 4×, the desktop view ran at 41–54 fps until the quality control dropped the floor reflection, then at 59–60 fps.
+The other ten exhibits lie between these values.
 
-| Journey | Time (ms) | Transfer (MB) |
-| --- | ---: | ---: |
-| Direct visit to `/doom/`, desktop | 3187 to live, 5353 to the last wing | 13.50 |
-| Direct visit to `/doom/`, phone view | 3268 to live, 5754 to the last wing | 9.05 |
-| Enter from the workshop, first time | 7091, including the transition | |
-| Enter again in the same visit | about 1,400 | |
-| Return to the workshop | 3937, including the transition | |
+### While walking
 
-**Slow network.** At about 1.6 Mbps and 300 ms latency on a phone viewport, the workshop station was readable and its records opened at 2.3 s, and live 3D was ready at 30.7 s. A direct visit to the fortress was live at 28.5 s. Its written records are readable from the start on a direct visit and offered by a button 13.3 s into a crossing.
+Nine seconds of scrolling through each world at 1440 × 900 ran at 60 fps. In the workshop, 99% of frames took 18 ms or less and the longest took 34 ms. In the fortress the figures were 19 ms and 23 ms.
+
+### Slower computers
+
+| Processor slowed by | Workshop | Fortress |
+| --- | --- | --- |
+| 4×, desktop view | 42–46 fps at the entrance, 51–61 fps elsewhere, 53–55 fps while scrolling | 44–61 fps at the stops, 36–38 fps while scrolling |
+| 6×, phone view | 40 fps at the entrance, 58–61 fps elsewhere | 55–61 fps |
+
+"Phone view" is a phone-sized window on the laptop. The slowed processor imitates a weaker one, but the graphics chip stays the same. Neither replaces a test on a real phone.
+
+**Changes made after measuring**
+- *Glass.* Two small smoked-glass lenses, on the reactor and the arm, used a material that makes three.js draw the whole room twice more per frame. They are now ordinary transparent glass and look the same. Draw calls at the entrance fell from 1,636 to 839. With a 4× slower processor, the entrance went from 26 fps to between 42 and 46.
+- *Quality steps.* The last quality step used to draw straight to the screen, which made the browser recompile every shader. On a 4× slower processor the fortress froze for 2.7 s at that moment. The step now keeps the same shaders, and the longest frame of the same walk is 59 ms.
+
+**Slow network.** At about 1.6 Mbps and 300 ms latency on a phone view, the workshop text was readable after 1.4 s and its 3D ready after 23.1 s. A direct visit to the fortress was live after 33.1 s. When entering from the workshop, the written projects are offered after 11.7 s.
 
 **Runtime controls**
-- *Adaptive quality.* On desktop, a slow device first loses the post effects (ambient occlusion and bloom), then resolution. Phones never run them. The render scale starts at min(devicePixelRatio, 1.55), or 1.35 on phones and Save-Data. A sample covers 24 drawn frames or 1.5 s, whichever comes first. The scale drops by 0.15 after two samples under 30 fps, to a floor of 0.8 (0.7 on phones), and rises by 0.1 after three samples over 55 fps. Samples are ignored while models stream, within 1.5 s of a load and until 96 frames or 6 s have passed. Under 40× CPU throttling quality dropped within 9.9 s and recovered 1.3 s after the throttle was removed. The fortress samples once a second and gives up the floor reflection first, then resolution, then post effects.
-- *Idle rendering.* After 8 s with no input, and with the camera, AUREL rings, KESTREL cycle and JARVIS at rest, the scene draws at about 20 fps instead of the display rate.
-- *Streaming.* The architectural shell and the current station's neighbors load first, and other rooms stream afterwards. Exhibits preload one station ahead and behind. A failed exhibit retries at most three times, after 1.5 s, 3 s and 6 s.
-- *Hidden tab and Still mode* stop the render loop entirely.
+- *Adaptive quality.* Below 38 fps for two seconds, a device loses the floor reflections first, then some resolution, then the glow and edge smoothing, then more resolution. Reflections return once if the device then keeps up. Phones start without reflections and glow. Under 40× throttling the workshop stepped down after 8.2 s.
+- *Streaming.* The room around the visitor loads first and the others follow. A failed fortress download is retried twice.
+- *Still mode and hidden tabs* stop the render loop.
 
-[Workshop results](asset-sources/site-qa/2026-12-22/journey-qa.json) · [Fortress results](asset-sources/site-qa/2026-12-22/fortress-qa.json) · [QA report](QA_REPORT.md)
+[Workshop results](asset-sources/site-qa/2026-12-23/workshop.json) · [Fortress results](asset-sources/site-qa/2026-12-23/fortress.json) · [QA report](QA_REPORT.md)
 
 <!-- End integrated measurements -->
 

@@ -1,0 +1,149 @@
+{
+  "title": "Doom Universe",
+  "kicker": "Project universe",
+  "lead": "Fourteen projects stand in the seven chambers of this fortress. Walk up to one, run its demonstration, then read how it was built and what I did on it.",
+  "disclaimer": "Doctor Doom is a visual theme for this gallery. This is an independent fan-made design. It is not affiliated with or endorsed by Marvel.",
+  "chambers": [
+    { "id": "intelligence", "name": "Intelligence Laboratory", "line": "Machine learning that has to beat a simple baseline before it is believed.", "exhibits": ["doom", "oncologic"] },
+    { "id": "innovation", "name": "Innovation Chamber", "line": "Two products built with teams, for the field and for the building site.", "exhibits": ["agrosmart", "kantora"] },
+    { "id": "strategy", "name": "Strategic Intelligence Room", "line": "Large public records, read carefully enough to support a claim.", "exhibits": ["white-lies", "brain-drain"] },
+    { "id": "environment", "name": "Environmental Intelligence Chamber", "line": "Software that watches land and power networks for early signs of trouble.", "exhibits": ["vroyt", "energyshield"] },
+    { "id": "engineering", "name": "Engineering Chamber", "line": "Systems where the structure of the software is the point.", "exhibits": ["graft", "smart-ambulance"] },
+    { "id": "library", "name": "Library of Methods", "line": "Smaller studies of language and of programming itself.", "exhibits": ["uniassist", "paradigmcart"] },
+    { "id": "forecasting", "name": "Forecasting Chamber", "line": "Predictions judged on months the models had never seen.", "exhibits": ["tei-snn", "tipping-point"] }
+  ],
+  "exhibits": {
+    "doom": {
+      "name": "D.O.O.M.",
+      "line": "A workbench that takes a CSV and a question, then checks whether a model really beats a simple baseline.",
+      "object": "Five glass columns for the five training folds, around a sealed core that holds the test data.",
+      "architecture": ["The data engine reads the CSV, profiles it and prepares it inside every fold.", "The model engine compares candidates with a baseline that cannot be removed.", "The orchestrator turns a question into a plan and waits for confirmation.", "Shared contracts connect the engines to a Streamlit app, saved experiments and reports."],
+      "contribution": "I built the model engine: supervised and clustering experiments, baselines, charts, Model Arena, Cluster Explorer and the benchmarks.",
+      "results": [["0.971", "macro F1 on held-out Wine data"], ["0.187", "for the most-frequent baseline"], ["In development", "first release due 5 January 2027"]],
+      "demo": { "title": "Run the Wine benchmark", "note": "Saved results from the project’s own benchmark on 178 wines." }
+    },
+    "oncologic": {
+      "name": "OncoLogic",
+      "line": "A test of how many more malignant tumours a model finds than one simple measurement does.",
+      "object": "A brass microscope, with the 114 test cases laid out in order of predicted risk.",
+      "architecture": ["Thirty measurements per tumour are scaled using training data only.", "Five-fold comparison selects a logistic regression and its settings.", "The decision threshold is fixed before the test set is opened.", "The result is compared with a rule that uses tumour perimeter alone."],
+      "contribution": "I submitted the notebook, the reproducible poster script and the data files. Results belong to the team.",
+      "results": [["41 of 42", "malignant cases found by the model"], ["30 of 42", "found by the perimeter rule"], ["5", "false alarms among 72 benign cases"]],
+      "demo": { "title": "Move the threshold", "note": "The model was refitted from the public notebook. Educational data, not a medical tool." }
+    },
+    "agrosmart": {
+      "name": "AgroSmart",
+      "line": "A platform in development that links a farmer’s photograph of a sick plant to advice and a nearby supplier.",
+      "object": "A living plant under glass, ringed by supply centres that rise as they become a better match.",
+      "architecture": ["Three layers: interface, services and data.", "A vision-language model describes symptoms and returns structured output.", "Suppliers are ranked by relevance, availability and great-circle distance.", "A streaming assistant helps with questions and farm documents."],
+      "contribution": "Co-founder and AI Developer. I worked on the research design, the service architecture, plant diagnosis, supplier ranking and the assistant.",
+      "results": [["First place", "Student StartUp Competition 2026"], ["Conference paper", "6th ICITTBT, June 2026"], ["In development", "platform not yet launched"]],
+      "demo": { "title": "Rank the suppliers", "note": "Five example suppliers. The method follows the paper’s description; the data is made up." }
+    },
+    "kantora": {
+      "name": "Kantora",
+      "line": "A construction demo that keeps what a site reports apart from what a client is told.",
+      "object": "A building under a tower crane. Bronze floors are approved inside the company. Green floors are published to the client.",
+      "architecture": ["Next.js and TypeScript, with a separate view for each of eight roles.", "Evidence moves through capture, review and publication.", "Zustand keeps the demo’s records in the browser.", "Local 3D building models show planned and approved progress."],
+      "contribution": "AI Engineer on Team Vanguard. I worked on visualisation concepts, construction workflows, dashboards and the interactive demo.",
+      "results": [["First place", "Innovation Bootcamp Albania 2026"], ["Third place", "Startup City 8"], ["Synthetic", "all figures in the demo"]],
+      "demo": { "title": "Follow one report", "note": "The figures are the synthetic ones used in the project’s own demo." }
+    },
+    "white-lies": {
+      "name": "White Lies",
+      "line": "Does moving first really matter in chess? A weighted study of 836,070 games.",
+      "object": "A balance with a white king and a black king. It settles as more games are played.",
+      "architecture": ["A deterministic sample is drawn from the monthly Lichess stream.", "Validation checks source, counts and sampling odds before any test runs.", "Weighted estimates use 10,000 bootstrap replicates.", "A static website publishes the tables, figures and an explorer."],
+      "contribution": "I built the statistical analysis, the reproducible pipeline and its tests, the notebook, the final figures and the website tooling. The study is shared with three teammates.",
+      "results": [["51.776%", "White’s weighted expected score"], ["836,070", "games analysed"], ["97.5 million", "source games scanned"]],
+      "demo": { "title": "Play the games", "note": "Each game is drawn from the outcome shares measured in the study." }
+    },
+    "brain-drain": {
+      "name": "Albania’s Brain Drain",
+      "line": "Twenty-five years of population, migration and work, joined into one record.",
+      "object": "A globe inside brass rings, with one column for each year from 2000 to 2024.",
+      "architecture": ["Python cleans and audits the World Bank, Eurostat and INSTAT series.", "PostgreSQL holds the prepared tables.", "Association tests, regression and ARIMA scenarios to 2035.", "Power BI presents the result."],
+      "contribution": "Independent project. I did the data preparation, database, analysis, forecasts, dashboard and write-up.",
+      "results": [["−23.0%", "population, 2000 to 2024"], ["25 of 25", "years with negative net migration"], ["Not causal", "association does not explain why people left"]],
+      "demo": { "title": "Move through the years", "note": "World Bank population, net migration and unemployment." }
+    },
+    "vroyt": {
+      "name": "VROYT",
+      "line": "A prototype for exploring wildfire risk in Albania with weather, satellite and terrain data.",
+      "object": "A mountain relief under a passing satellite. Dry slopes facing the wind begin to glow.",
+      "architecture": ["Weather, satellite and geospatial sources are brought together.", "A map lets a user explore risk by area.", "The code is private, so only its public description is given here."],
+      "contribution": "Member of Team OFFSCRIPT, a team of seven. The public record does not split the work between members.",
+      "results": [["First place", "Sprint2Pilot 2026"], ["Seven", "team members"], ["Prototype", "built during the competition"]],
+      "demo": { "title": "Change the weather", "note": "An illustration made for this gallery. It is not the team’s model or real terrain." }
+    },
+    "energyshield": {
+      "name": "EnergyShield AI",
+      "line": "Compares each smart meter with what it should read, then decides which one to inspect first.",
+      "object": "A twelve-meter apartment block. The windows darken where a flat records less power than expected.",
+      "architecture": ["Meter files are converted to one format and joined with weather.", "A regression model predicts normal use for each customer.", "An Isolation Forest flags unusual behaviour. A Random Forest is used when labels exist.", "Streamlit dashboards show risk by customer, building and area."],
+      "contribution": "Solo developer. I built the analysis, the features and models, the risk ranking and the dashboards.",
+      "results": [["Finalist", "JunctionX Tirana 2026"], ["12", "meters in this sample building"], ["Not proof", "a high score asks for a visit"]],
+      "demo": { "title": "Plan the inspections", "note": "One building from the repository’s generated sample data." }
+    },
+    "graft": {
+      "name": "Graft",
+      "line": "Shows whether a new colleague can really work alone, with the evidence behind the answer.",
+      "object": "A tree with a grafted steel branch. Reports hang from it like leaves, and only checked ones stay.",
+      "architecture": ["Reports and emails are stored unchanged, with versions.", "A private language model extracts claims. A verifier rejects any quote that is not in the source.", "Rules find conflicts and stale reports, and open a task with an owner.", "A technical owner records the decision. The model cannot."],
+      "contribution": "I built the AI experience: the case agent panel, Ask Graft, execution traces and the accept or dismiss flow. Team K built the platform together.",
+      "results": [["First place", "Engineering Albania Student Hackathon 2026"], ["150", "backend tests in the repository"], ["Fictional", "all people in the demo"]],
+      "demo": { "title": "Review one case", "note": "The project’s own demo case, ONB-005. Every person in it is fictional." }
+    },
+    "smart-ambulance": {
+      "name": "Smart Ambulance",
+      "line": "Sends the cheapest ambulance across a city graph and compares two ways of finding the route.",
+      "object": "A small city of 15 places and 28 roads, with an ambulance that drives the route you ask for.",
+      "architecture": ["The city is an undirected weighted graph in an adjacency list.", "BFS, DFS, Dijkstra and A* record every place they visit.", "A* scales straight-line distance so that it never overestimates.", "JavaFX draws the city, the ambulances and the live statistics."],
+      "contribution": "I published and maintain the repository: the graph, the algorithms, the 3D city and the tests. I also corrected the A* estimate.",
+      "results": [["4", "graph algorithms"], ["15 and 28", "places and roads"], ["Course project", "Data Structures and Algorithms"]],
+      "demo": { "title": "Dispatch an ambulance", "note": "The project’s own graph. Road costs are invented, not real traffic." }
+    },
+    "uniassist": {
+      "name": "UniAssist",
+      "line": "Prepares university texts for search by testing how words should be cut down to their roots.",
+      "object": "An open card catalogue. The four stacks shrink as each method merges more words.",
+      "architecture": ["Twenty English documents, each with its source and a note on how fast it dates.", "Three tokenisers compared on difficult expressions.", "Porter, Snowball and Lancaster stemming against dictionary lookup.", "Search and a grounded chatbot are planned, not built."],
+      "contribution": "I wrote the initial corpus, its validation and the notebooks for the first three weeks.",
+      "results": [["1,127", "distinct words in the corpus"], ["778", "after Lancaster stemming"], ["20", "source documents"]],
+      "demo": { "title": "Cut a word to its root", "note": "Outputs saved in the project’s third notebook." }
+    },
+    "paradigmcart": {
+      "name": "ParadigmCart",
+      "line": "One shopping cart written four ways, to see whether programming styles agree.",
+      "object": "Four small engines on one shaft. Each uses a different mechanism and delivers the same total.",
+      "architecture": ["One catalogue and one contract for every engine.", "Imperative, procedural, object-oriented and functional versions.", "Prices are whole cents, so totals never drift.", "Tests check that all four return the same result."],
+      "contribution": "I wrote the four engines, the shared application, the comparison view and the tests.",
+      "results": [["4", "independent engines"], ["1", "shared contract"], ["0", "differences expected between totals"]],
+      "demo": { "title": "Fill the cart", "note": "The project’s four engines, running in your browser." }
+    },
+    "tei-snn": {
+      "name": "TEI-SNN",
+      "line": "Can a network that thinks in spikes forecast the Albanian lek?",
+      "object": "A glass neuron. It charges, fires, and sends each pulse down its axon.",
+      "architecture": ["Past prices become events: a rise, a fall, a break in volatility.", "Leaky integrate-and-fire networks read the event stream.", "The same data goes to statistical models and a matched recurrent network.", "Forecasts are archived before their target dates."],
+      "contribution": "I published and maintain the repository: experiment code, evaluation protocol and decision records.",
+      "results": [["0.18710", "hybrid spiking error, 5 steps (ALL)"], ["0.19481", "AR(2) error, 5 steps (ALL)"], ["Unscored", "independent test in v0.4"]],
+      "demo": { "title": "Drive the neuron", "note": "A live leaky integrate-and-fire neuron. Errors are from research report v0.4." }
+    },
+    "tipping-point": {
+      "name": "The Tipping Point",
+      "line": "Will a New York taxi ride end with a tip of 25% or more?",
+      "object": "A see-saw of coins. It tilts to the model’s prediction for the trip you describe.",
+      "architecture": ["Train on May 2026, choose on June, judge once on July.", "Tip amount and total charge are never shown to the model.", "The chosen model is a decision tree with eight levels.", "The tree runs in the browser on the project’s research page."],
+      "contribution": "I wrote the research paper and its build script, made the figures and added the source data with checksums. Model results belong to the team.",
+      "results": [["0.747", "average precision in July"], ["0.585", "for a constant guess"], ["119,811", "trips in the final test"]],
+      "demo": { "title": "Take a taxi", "note": "The published decision tree, with its real threshold of 0.32." }
+    }
+  },
+  "throne": {
+    "name": "Throne of Doom",
+    "title": "The whole universe",
+    "line": "Every project in the fortress is one light in the hand of its keeper. Choose one, or return to the workshop."
+  },
+  "controls": [["Travel", "Scroll, swipe up or down, or use the arrow keys"], ["Walk", "Click the floor, or use W A S D. Q and E turn."], ["Look around", "Drag"], ["Open an exhibit", "Select it, or press Enter"], ["Step back", "Escape"]]
+}

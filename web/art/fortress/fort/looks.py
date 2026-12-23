@@ -23,8 +23,12 @@ def MATS(ph):
     mk('dark',color=(.004,.005,.005),rough=(0,.5));mk('rubber',color=(.012,.013,.013),rough=(0,.55))
     mk('glass',color=(.01,.05,.03),rough=(0,.2),emit=((.10,.72,.36),1.5));mk('conduit',color=(.01,.05,.03),rough=(0,.15),emit=((.12,.85,.42),2.2));mk('glasspipe',color=(.02,.09,.05),rough=(0,.08),emit=((.12,.8,.4),.9));mk('led',color=(0,0,0),rough=(0,.4),emit=((.15,1,.5),5));mk('ledgold',color=(0,0,0),rough=(0,.4),emit=((1,.62,.2),5))
     mk('lamp',color=(1,.7,.4),rough=(0,.4),emit=((1,.56,.22),22));mk('ember',color=(.05,.02,.01),rough=(0,.9),emit=((1,.33,.07),9));mk('clear',color=(.75,.95,.85),rough=(0,.03),alpha=.2)
+    # polished and painted pieces
+    for n,c,r,q in(('ivory',(.62,.55,.42),.42,0),('ebony',(.020,.017,.015),.28,0),('copper',(.62,.30,.16),.34,1),('enamel',(.008,.085,.048),.16,0),('soil',(.030,.019,.012),.95,0),('stem',(.10,.17,.05),.55,0),('leaf',(.045,.16,.040),.5,0)):mk(n,color=c,rough=(0,r),metal=q)
     return R
 LIGHTS=[]
+# each pair of exhibits has its own light: cool for the machines, daylight for growth, ivory for strategy, ember for the hills
+TINT={(-1,False):(.66,1,.88),(1,False):(1,.92,.74),(-1,True):(1,.95,.88),(1,True):(1,.80,.58)}
 def lights(sc,scale=1):
     LIGHTS.clear()
     w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.10,.16,.15,1);w.node_tree.nodes['Background'].inputs[1].default_value=.0
@@ -43,13 +47,10 @@ def lights(sc,scale=1):
     for x,y in((-3.75,-12.4),(3.75,-12.4),(-3.75,7.3),(3.75,7.3)):point((x,y,1.62),62,(1,.45,.14),.16)
     for s in(-1,1):
         for c in(-7.5,-2.5,2.5,7.5):area((s*11.4,c,4.05),(s*7,c,.4),1.1,2.2,150,(.64,1,.82))
-        for y in(-5,5):spot((s*7.4,y,6.2),(s*8.5,y,.6),1350,(1,.87,.70),1.45,.25);point((s*6.6,y+3.6,3.6),70,W,.2)
-    point((-8.75,5,2.5),170,(.35,1,.6),.35)
-    for x,y in((-5,19.2),(-5,23.5),(-5,27.8),(0,19.4),(5,23.5),(5,27.8)):point((x,y,2.62),46,W,.10)
-    for j in range(3):point((7.75,19.17+4.333*j,2.62),30,W,.09)
+        for y in(-7.5,-2.5,2.5,7.5):spot((s*7.9,y,5.7),(s*8.85,y,1.0),1050,TINT[(s,y>0)],.92,.22)
+        for y in(-5,5):point((s*6.7,y,3.4),60,W,.2);point((s*10.6,y,2.9),46,TINT[(s,y>0)],.25)
+    for x,y in((-5,23.6),(0,23.6),(5,23.6),(-3.4,18.2),(3.4,18.2)):point((x,y,2.84),58,W,.10)
+    for x,y,f in((-5.2,21.35,-1),(-5.2,27.05,-1),(0,27.05,-1),(0,20.75,1),(5.2,20.75,1),(5.2,27.05,-1)):spot((x,y+f*1.15,4.55),(x,y,.9),340,(1,.93,.82),.95,.12)
+    for j in range(3):point((7.35,19.17+4.333*j,2.62),26,W,.09)
     area((0,29.5,2.9),(0,24,.6),2.0,2.8,95,E)
     for x in(-5,5):area((x,29.5,2.6),(x,25,.6),.9,2.0,36,E)
-    spot((0,21.2,4.9),(0,23.5,1.2),260,(1,.95,.86),.55,.12)
-    for i in range(5):spot((-3.6+1.8*i,26.9,4.6),(-3.55+1.775*i,28.6,1.1),62,(1,.94,.84),.42,.08)
-    for i in range(5):point((-4.93,19.4+2.15*i,1.58),5,W,.04)
-    spot((0,19.6,4.6),(0,17.1,2.0),130,(1,.9,.76),.95,.12)
