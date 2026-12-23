@@ -16,6 +16,7 @@ import {
 } from './layout.mjs';
 import { journey, indexPage } from './journey-content.mjs';
 import { project, background } from './details.mjs';
+import { fortress } from './fortress-content.mjs';
 import {
   exhibits,
   interiors,
@@ -28,8 +29,9 @@ import {
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 process.chdir(root);
-const output = 'dist',
-  data = JSON.parse(await fs.readFile('content/portfolio.json', 'utf8'));
+const output = process.env.OUT_DIR || 'dist',
+  data = JSON.parse(await fs.readFile('content/portfolio.json', 'utf8')),
+  doom = JSON.parse(await fs.readFile('content/doom.json', 'utf8'));
 const registry = JSON.parse(await fs.readFile('ASSET_REGISTRY.json', 'utf8'));
 const pub = new Set(registry.publication.allowlist);
 const expected = new Set();
@@ -46,7 +48,7 @@ const art = [
     ...exhibits.flatMap((x) => [x.image, x.mobile, x.desktop]),
     ...interiors,
     workshop+'backgrounds/entrance.webp', workshop+'backgrounds/invention-gallery.webp',
-    ...['vesper.glb','vesper-mobile.glb','vesper.webp'].map(x=>'/assets/models/mechanical-helmet/'+x),
+    ...['helmet.glb','helmet-mobile.glb','helmet.webp'].map(x=>'/assets/models/mechanical-helmet/'+x),
     ...roomFiles,
     ...roomFiles.map(url=>url.includes('exterior.glb')?url:url.replace('/modules/','/lit/')),
     workshop + 'workshop-layout.json',
@@ -57,6 +59,9 @@ const art = [
     ...sculptureParts,
   ]),
 ].filter((x) => x.startsWith('/assets/'));
+// The fortress is a separate world: nothing here is requested until a visitor enters it.
+const doomRoot='/assets/models/doom/',rooms=['nave','west','east','crypt'],sets=['wall','stone','floor','metal','cloth'].flatMap(n=>['diff','nor','arm'].map(k=>n+'-'+k)).concat(['albedo','orm','normal'].map(k=>'figure-'+k));
+art.push(...[...rooms.map(r=>'fortress-'+r+'.glb'),'figure.glb','figure-mobile.glb','machines.glb','relics.glb',...['','m/'].flatMap(m=>[...rooms.map(r=>'light/'+m+r+'.webp'),...sets.map(t=>'tex/'+m+t+'.webp')])].map(x=>doomRoot+x));
 for (const url of art) {
   if (!pub.has(url.slice(1))) throw Error('Unapproved runtime asset ' + url);
   await copy(url.slice(1), url);
@@ -68,13 +73,16 @@ for (const f of [
   'paradigmcart-engine.webp',
   'social.jpg',
   'workshop-horizon.webp',
+  'concrete-detail.webp',
   'mark.svg',
+  ...doom.stations.map((s) => 'fortress-' + s.id + '.webp'),
   'mateos-sharka-portfolio-cv.pdf',
 ])
   await copy('web/media/' + f, '/media/' + f);
 for (const [dir, f, out] of [
   ['@fontsource-variable/dm-sans', 'dm-sans-latin-wght-normal', 'dm'],
   ['@fontsource/instrument-serif', 'instrument-serif-latin-400-italic', 'instrument'],
+  ['@fontsource-variable/grenze-gotisch', 'grenze-gotisch-latin-wght-normal', 'grenze'],
 ]) {
   await copy('node_modules/' + dir + '/files/' + f + '.woff2', '/fonts/' + out + '.woff2');
   await copy('node_modules/' + dir + '/LICENSE', '/licenses/' + out + '.txt');
@@ -88,7 +96,9 @@ for (const f of ['draco_wasm_wrapper.js', 'draco_decoder.wasm', 'draco_decoder.j
 await copy('CNAME', '/CNAME');
 await copy('web/site.css', '/site.css');
 await copy('web/journey.css','/journey.css');
-const endpoint=process.env.JARVIS_ENDPOINT?.trim()||'';
+await copy('web/fortress.css','/fortress.css');
+// The Worker address is public, not a secret; the provider key lives only in the Worker. JARVIS_ENDPOINT can override it.
+const endpoint=process.env.JARVIS_ENDPOINT?.trim()||'https://mateos-workshop-jarvis.mateossharka.workers.dev/api/jarvis';
 if(endpoint && endpoint!=='/api/jarvis' && !/^https:\/\/[a-z0-9.-]+\/api\/jarvis$/.test(endpoint))throw Error('Invalid public JARVIS_ENDPOINT');
 await write('/jarvis-config.json',JSON.stringify({endpoint}));
 await write('/.nojekyll', '');
@@ -108,7 +118,7 @@ for (const filename of Object.keys(bundle.metafile.outputs))
   expected.add(path.relative(output, filename).split(path.sep).join('/'));
 const projects = safeRows(data.projects),
   paths = [];
-async function html(path, title, description, body, schema, home = false) {
+async function html(path, title, description, body, schema, home = false, fortressPage = false) {
   paths.push(path);
   await write(
     path + 'index.html',
@@ -118,6 +128,7 @@ async function html(path, title, description, body, schema, home = false) {
       description,
       body,
       home,
+      fortress: fortressPage,
       data: { '@context': 'https://schema.org', ...schema },
     }),
   );
@@ -135,6 +146,7 @@ await html(
   },
   true,
 );
+await html('/doom/','D.O.O.M. — Mateos Sharka',doom.stations[0].lead,fortress(data,doom),{'@type':'CreativeWork',name:'D.O.O.M. — '+doom.expansion,description:doom.stations[0].lead,contributor:doom.team.map(t=>({'@type':'Person',name:t.name})),codeRepository:doom.repository},false,true);
 await html('/portfolio/', 'Portfolio index — Mateos Sharka', data.biography.short,indexPage(data),{'@type':'CollectionPage',name:'Portfolio index'});
 for (const [i, p] of projects.entries())
   await html(
@@ -259,7 +271,7 @@ const knowledge = [
   [
     'Selected projects',
     'projects work developed built software portfolio',
-    '/#work',
+    '/portfolio/',
     projects.map((p) => p.title.split(' — ')[0]).join(', ') + '.',
   ],
   [
@@ -271,11 +283,20 @@ const knowledge = [
   [
     'Research',
     'research studies experiments data science',
-    '/#research',
+    '/research/',
     safeRows(data.research)
       .map((p) => p.title)
       .join(' · '),
   ],
+  // Achievements, experience and education keep the offline JARVIS search useful without the Worker.
+  ...['achievements', 'experience', 'education'].flatMap((collection) =>
+    safeRows(data[collection]).map((x) => [
+      x.title,
+      x.title + ' ' + collection + ' ' + (collection === 'achievements' ? 'award prize recognition competition' : collection === 'experience' ? 'work job role mentor' : 'study university degree school'),
+      collection === 'achievements' ? '/portfolio/' : '/background/',
+      [x.summary, ...(x.details || [])].filter((t) => typeof t === 'string').join(' '),
+    ]),
+  ),
   [
     'VROYT',
     'vroyt wildfire offscript sprint2pilot',
@@ -300,13 +321,15 @@ async function verifyOutput(dir) {
   for (const file of await fs.readdir(dir, { withFileTypes: true })) {
     const filename = path.join(dir, file.name),
       relative = path.relative(output, filename).split(path.sep).join('/');
-    if (file.isSymbolicLink()) throw Error('Unexpected output link ' + relative);
-    if (file.isDirectory()) {
+    // lstat, not the Dirent: OneDrive cloud-file reparse points are reported as links by readdir on Windows.
+    const info = await fs.lstat(filename);
+    if (info.isSymbolicLink()) throw Error('Unexpected output link ' + relative);
+    if (info.isDirectory()) {
       await verifyOutput(filename);
       continue;
     }
     if (expected.has(relative)) continue;
-    if (/^js\/(?:chunk|scene|world)-[A-Z0-9]{8}\.js$/.test(relative)) {
+    if (/^js\/(?:chunk|scene|world|portal|sound|fortress|fortress-ui)-[A-Z0-9]{8}\.js$/.test(relative)) {
       await fs.unlink(filename);
       continue;
     }

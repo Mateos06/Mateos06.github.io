@@ -1,0 +1,184 @@
+{
+ "date": "2026-12-23T00:19:11.862Z",
+ "slices": [
+  "stations",
+  "relics",
+  "phone",
+  "crossing",
+  "direct",
+  "slow",
+  "faults",
+  "engines"
+ ],
+ "runs": [
+  {
+   "tag": "fortress-1440",
+   "readyMs": 2916,
+   "bytes": 13496901,
+   "fps": [
+    [
+     "terminal",
+     60.1,
+     {
+      "engine": "three.js r187",
+      "renderer": "fortress",
+      "frames": "4212",
+      "station": "terminal",
+      "zone": "nave",
+      "camera": "0.00,1.78,10.85",
+      "calls": "295",
+      "triangles": "1025538",
+      "geometries": "293",
+      "textures": "70",
+      "travelling": "false",
+      "inspecting": "",
+      "turn": "0",
+      "rise": "0.01",
+      "fps": "60",
+      "dpr": "1",
+      "level": "0",
+      "effects": "true",
+      "mirror": "true",
+      "complete": "true"
+     }
+    ],
+    [
+     "throne",
+     60.1,
+     {
+      "engine": "three.js r187",
+      "renderer": "fortress",
+      "frames": "4608",
+      "station": "throne",
+      "zone": "nave",
+      "camera": "0.00,1.62,-5.30",
+      "calls": "121",
+      "triangles": "1036186",
+      "geometries": "293",
+      "textures": "70",
+      "travelling": "false",
+      "inspecting": "",
+      "turn": "0",
+      "rise": "0.99",
+      "fps": "60",
+      "dpr": "1",
+      "level": "0",
+      "effects": "true",
+      "mirror": "true",
+      "complete": "true"
+     }
+    ],
+    [
+     "reliquary",
+     60,
+     {
+      "engine": "three.js r187",
+      "renderer": "fortress",
+      "frames": "4992",
+      "station": "reliquary",
+      "zone": "crypt",
+      "camera": "0.55,1.86,-18.75",
+      "calls": "212",
+      "triangles": "611674",
+      "geometries": "345",
+      "textures": "79",
+      "travelling": "false",
+      "inspecting": "",
+      "turn": "0",
+      "rise": "0.03",
+      "fps": "60",
+      "dpr": "1",
+      "level": "0",
+      "effects": "true",
+      "mirror": "true",
+      "complete": "true"
+     }
+    ]
+   ]
+  },
+  {
+   "tag": "fortress-390",
+   "readyMs": 3207,
+   "bytes": 9053879,
+   "engine": "three.js r187",
+   "renderer": "fortress",
+   "frames": "2472",
+   "station": "reliquary",
+   "zone": "crypt",
+   "camera": "-3.55,1.29,-27.82",
+   "calls": "20",
+   "triangles": "91635",
+   "geometries": "244",
+   "textures": "54",
+   "travelling": "false",
+   "inspecting": "relic-white-lies",
+   "turn": "2.22",
+   "rise": "0.00",
+   "fps": "60",
+   "dpr": "1.6",
+   "level": "0",
+   "effects": "false",
+   "mirror": "false",
+   "complete": "true"
+  },
+  {
+   "tag": "crossing",
+   "enterMs": 7091,
+   "leaveMs": 3937
+  }
+ ],
+ "checks": [
+  "Eight stations by button, keys and history; records, vault, lever, walking and sound",
+  "44 artifacts open, rotate and zoom in 3D with their own records",
+  "Phone: stations by tap, swipe to rotate, pinch to zoom, bottom sheet",
+  "Workshop to fortress and back by Back, Forward and the return control, one canvas throughout, then six more round trips",
+  "Direct entry returns to the same chamber",
+  "Slow network: written records offered 13284 ms after the crossing starts; live fortress on a direct visit in 28527 ms",
+  "Readable without JavaScript",
+  "WebGL unavailable: the whole record is a readable page",
+  "Reduced motion: still views, no continuous drawing, instant crossing",
+  "WebGL context loss rebuilds the fortress at the same station",
+  "Missing artifact models: the fortress stays live and the records still open",
+  "WebKit 27.2: live mode",
+  "Tablet portrait"
+ ],
+ "accessibility": [
+  {
+   "tag": "fortress-terminal-panel",
+   "violations": []
+  },
+  {
+   "tag": "fortress-reliquary-panel",
+   "violations": []
+  },
+  {
+   "tag": "fortress",
+   "violations": []
+  },
+  {
+   "tag": "fortress-relic",
+   "violations": []
+  },
+  {
+   "tag": "fortress-phone",
+   "violations": []
+  },
+  {
+   "tag": "fortress-phone-relic",
+   "violations": []
+  },
+  {
+   "tag": "fortress-slow-page",
+   "violations": []
+  },
+  {
+   "tag": "fortress-page",
+   "violations": []
+  },
+  {
+   "tag": "fortress-tablet",
+   "violations": []
+  }
+ ],
+ "errors": []
+}

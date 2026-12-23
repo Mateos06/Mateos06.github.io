@@ -10,6 +10,24 @@
   font-style: italic;
   font-display: swap;
 }
+/* System fonts at the web fonts' widths, so headlines keep their line breaks when the fonts arrive. */
+@font-face {
+  font-family: 'DM Fallback';
+  src: local('Arial');
+  size-adjust: 104.66%;
+  ascent-override: 94.0%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Instrument Fallback';
+  src: local('Georgia Italic'), local('Georgia-Italic'), local('Noto Serif Italic');
+  font-style: italic;
+  size-adjust: 79.15%;
+  ascent-override: 124.3%;
+  descent-override: 39.5%;
+  line-gap-override: 0%;
+}
 :root {
   --paper: #f4f2eb;
   --ink: #201f1b;
@@ -18,9 +36,9 @@
   --mute: #605d54;
   --rule: #cfcbc0;
   --edge: clamp(22px, 5.8vw, 110px);
-  --serif: Instrument, Georgia, serif;
+  --serif: Instrument, 'Instrument Fallback', Georgia, serif;
   --mono: 'Courier New', monospace;
-  font-family: DM, Arial, sans-serif;
+  font-family: DM, 'DM Fallback', Arial, sans-serif;
   background: var(--paper);
   color: var(--ink);
   scroll-padding-top: 28px;

@@ -39,6 +39,10 @@ def render(data):
                 cases += f'### {title}\n\n' + bullets(p[key]) + '\n'
         if p.get('metrics'):
             cases += '### Project-level results\n\n' + bullets([f"**{m['label']}: {m['display']}** — {m['context']}" for m in p['metrics']]) + '\n'
+        if p.get('benchmark'):
+            b = p['benchmark']
+            cases += f"### {b['label']} ({b['unit']})\n\n| Model | " + ' | '.join(h['label'] for h in b['horizons']) + ' |\n|' + ' --- |' * (len(b['horizons']) + 1) + '\n'
+            cases += ''.join(f"| {m['name']} | " + ' | '.join(f"{m[h['id']]:.5f}" for h in b['horizons']) + ' |\n' for m in b['models']) + f"\n{b['scope']}\n\n"
         cases += '**Technologies:** ' + ', '.join(p['technologies']) + '\n\n'
         cases += f"[Repository]({p['repositoryUrl']})"
         if p.get('demoUrl'):
@@ -95,6 +99,10 @@ def validate(data):
     for asset in data['assets']:
         assert all(ref in all_ids for ref in asset['relatedIds']), f"Broken asset relation: {asset['id']}"
     assert all(ref in project_ids for ref in data['home']['featuredProjectIds'])
+    # The ATRIUM gallery holds up to eight chambers; AgroSmart and VROYT resolve to their venture and collaboration records.
+    gallery = data['home']['galleryOrder']
+    assert 1 <= len(gallery) <= 8 and len(gallery) == len(set(gallery)), 'Gallery needs one to eight unique entries'
+    assert all(s in {p['slug'] for p in data['projects']} | {'agrosmart', 'vroyt'} for s in gallery), 'Unknown gallery entry'
     assert all(ref in all_ids for ref in data['home']['researchIds'])
     p = next(p for p in data['projects'] if p['id'] == 'white-lies')
     assert {'Data Science', 'Research'}.issubset(p['categories'])
@@ -108,6 +116,14 @@ def validate(data):
     assert 'observational' in ' '.join(p['limitations']).lower()
     assert p['publicationStatus'] == 'Public reproducible research report; not peer reviewed'
     assert all(m.get('sources') and all(s in data['sources'] for s in m['sources']) for m in p['metrics'])
+    tei = next(p for p in data['projects'] if p['id'] == 'tei-snn')
+    bench = {m['name']: m for m in tei['benchmark']['models']}
+    # Values from reports/v04/research_report.md at the pinned tei-report commit.
+    assert (bench['AR(2)']['h5'], bench['AR(2)']['h20']) == (0.19481, 0.46345)
+    assert (bench['Binary LIF']['h5'], bench['Binary LIF']['h20']) == (0.18772, 0.45104)
+    assert (bench['Hybrid LIF']['h5'], bench['Hybrid LIF']['h20']) == (0.18710, 0.47510)
+    assert next(m for m in tei['metrics'] if m['id'] == 'tei-h5')['value'] == bench['Binary LIF']['h5']
+    assert all(s in data['sources'] for s in tei['benchmark']['sources'])
     assert data['resume']['downloadUrl'] is None, 'Sanitized CV must be supplied before linking'
 
 

@@ -1,0 +1,136 @@
+@font-face{font-family:'Grenze Gotisch';src:url(/fonts/grenze.woff2) format('woff2');font-weight:100 900;font-display:swap}
+.fortress{--obsidian:#0a0d0c;--titanium:#b9bdb8;--bone:#ebe6d8;--emerald:#0f3d2a;--leaf:#8fd8b0;--gunmetal:#2a302f;--gold:#cfa968;--gap:clamp(20px,3.6vw,64px);--black:'Grenze Gotisch',Georgia,serif;position:relative;background:var(--obsidian);color:var(--bone);font-family:DM,Arial,sans-serif;min-height:100svh}
+.fortress *{box-sizing:border-box}
+.fortress a{color:inherit;text-decoration:none}
+.fortress :is(h1,h2,h3){font-family:var(--black);font-weight:560;margin:0;text-wrap:balance;letter-spacing:.004em;word-spacing:.16em}
+.fortress button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.fortress :is(a,button,[tabindex]):focus-visible{outline:2px solid #ffd98f;outline-offset:4px;border-radius:2px}
+.f-kicker{margin:0;font-size:14px;line-height:1.4;color:var(--gold)}
+.f-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0}
+.fortress :is(.f-links,.f-docs,.f-index,dd) a{color:var(--leaf);text-decoration:underline;text-decoration-color:#8fd8b066;text-underline-offset:4px}
+.fortress :is(.f-links,.f-docs,.f-index,dd) a:hover{color:#c9f3da;text-decoration-color:currentColor}
+.fortress dl{margin:16px 0 0}
+.fortress dl>div{padding:12px 0;border-top:1px solid #b9bdb82e}
+.fortress dt{font-size:13px;line-height:1.4;color:var(--gold)}
+.fortress dd{margin:3px 0 0;font-size:15px;line-height:1.55;color:#d9d6ca}
+.f-panel:focus,.f-panel:focus-visible{outline:0!important}
+.fortress ul{margin:10px 0 0;padding:0;list-style:none}
+.fortress li{font-size:15px;line-height:1.5}
+.f-notes>h3,.f-panel-body h3{font-size:27px;line-height:1.1;margin:28px 0 0}
+.f-notes>ul>li,.f-panel-body>div>ul>li{padding:7px 0;border-bottom:1px solid #b9bdb81f;color:#d9d6ca}
+.f-docs span{display:block;font-size:13px;color:#a9aea8}
+.f-notes>p,.f-panel-body p{font-size:15px;line-height:1.58;color:#d2d0c5}
+
+/* The written page: complete without scripts, WebGL or motion. */
+.f-bar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px var(--gap)}
+.f-return{display:inline-flex;gap:10px;align-items:center;min-height:40px;font-size:14px;font-weight:540}
+.f-return span{color:var(--gold);transition:transform .25s}
+.f-return:hover span{transform:translateX(-4px)}
+.f-tools{display:flex;gap:6px}
+.f-tools[hidden]{display:none}
+.f-tools button{min-height:40px;padding:0 13px;font-size:13px;color:#d6d7d0;border:1px solid #b9bdb83d;border-radius:3px;background:#0a0d0c8c}
+.f-tools button:hover,.f-tools button[aria-pressed=true]{color:#f3d9a6;border-color:#cfa968a6}
+.f-status{margin:0;padding:0 var(--gap);font-size:14px;color:#cfd9d1}
+.f-station{max-width:1180px;margin:0 auto;padding:44px var(--gap) 52px;scroll-margin-top:20px}
+.f-station+.f-station{border-top:1px solid #b9bdb824}
+.f-still{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0d1412;margin-bottom:26px}
+.f-station h1{font-size:clamp(82px,13vw,196px);line-height:.82;margin:12px 0 18px;letter-spacing:-.012em}
+.f-station h2{font-size:clamp(46px,6.4vw,92px);line-height:.92;margin:8px 0 14px}
+.f-lead{margin:0;max-width:58ch;font-size:17px;line-height:1.55;color:#e2dfd3}
+.f-notes{max-width:64ch}
+.f-actions{display:none}
+.f-rail{display:none}
+.f-relics{max-width:1180px;margin:0 auto;padding:40px var(--gap) 90px;border-top:1px solid #b9bdb824}
+.f-relics>h2{font-size:clamp(46px,6.4vw,92px);line-height:.95}
+.f-relics article{padding:30px 0;border-bottom:1px solid #b9bdb824;scroll-margin-top:20px;max-width:64ch}
+.f-relics h3{font-size:32px;line-height:1.05;margin:4px 0 10px}
+.f-relics article>p:not(.f-kicker):not(.f-links){margin:0;font-size:16px;line-height:1.55;color:#d9d6ca}
+.f-view,.f-shade,.f-panel[hidden]{display:none}
+
+/* While the workshop is rebuilt behind it, the tunnel stays on screen and takes no space. */
+.fortress-exit .fortress{position:fixed;inset:0;min-height:0;z-index:20;overflow:hidden}
+.fortress-exit .fortress>*{display:none}
+.fortress-exit .f-view{display:block!important;position:absolute;inset:0}
+.fortress-exit .f-view canvas{display:block;width:100%;height:100%}
+/* The live fortress. */
+.fortress[data-loading] .f-view{display:block;position:fixed;inset:0;z-index:4;background:#060908}
+.fortress[data-loading] .f-view::after{content:'';position:absolute;left:50%;bottom:16vh;width:180px;height:1px;margin-left:-90px;background:linear-gradient(90deg,transparent,#8fd8b0,transparent) 0/60% 100% no-repeat;animation:f-wait 1.6s ease-in-out infinite}
+.fortress[data-loading] .f-status{position:fixed;z-index:5;left:0;right:0;bottom:calc(16vh + 18px);text-align:center;padding:0;font-size:15px}
+.fortress[data-loading] .f-bar{position:fixed;inset:0 0 auto;z-index:6}
+.f-skip{position:fixed;z-index:40;left:50%;bottom:7vh;transform:translateX(-50%);min-height:44px;padding:0 20px;font-size:14px!important;border:1px solid #cfa9688c!important;border-radius:3px;background:#0a0d0cd9!important;color:#f1e4c8!important;white-space:nowrap;visibility:visible}
+.f-skip[hidden]{display:none}
+.f-skip:hover{background:#0f3d2a!important;border-color:#cfa968!important}
+@keyframes f-wait{0%{background-position:-160px 0}100%{background-position:260px 0}}
+.workshop-entering .fortress{position:fixed;inset:0;min-height:0;visibility:hidden;overflow:hidden}
+.workshop-entering .fortress :is(.f-view,.f-bar){visibility:hidden}
+.fortress-live,.fortress-live body{overflow:hidden;overscroll-behavior:none;background:#060908}
+.fortress-live .fortress{position:fixed;inset:0;min-height:0;z-index:20}
+.fortress-live .f-view{display:block;position:absolute;inset:0;background:#060908}
+.fortress-live .f-view canvas{display:block;width:100%;height:100%;touch-action:none;outline:0}
+.fortress-live .f-shade{display:block;position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 46% 56% at 10% 78%,#050807d1 0,#050807b8 45%,transparent 100%),linear-gradient(0deg,#050807d9 0,#05080780 20%,transparent 46%),linear-gradient(180deg,#0508078c,transparent 17%),radial-gradient(ellipse at 55% 46%,transparent 52%,#04060599 118%)}
+.fortress-live .f-bar{position:absolute;inset:0 0 auto;padding-block:20px;pointer-events:none}
+.fortress-live .f-bar>*{pointer-events:auto}
+.fortress-live .f-status{position:absolute;z-index:5;left:50%;top:26px;transform:translateX(-50%);padding:9px 15px;background:#0a0d0cd9;border:1px solid #b9bdb82e;border-radius:3px;max-width:min(420px,60vw);text-align:center}
+.fortress-live .f-status:empty{display:none}
+.fortress-live .f-stations{position:absolute;left:var(--gap);bottom:104px;width:min(520px,calc(100vw - 2*var(--gap)));z-index:3;pointer-events:none}
+.fortress-live .f-station{position:absolute;left:0;bottom:0;width:100%;margin:0;padding:0;border:0;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .35s,transform .5s,visibility 0s .4s}
+.fortress-live .f-station[data-current]{opacity:1;visibility:visible;transform:none;transition:opacity .7s .5s,transform .9s .5s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.fortress-live :is(.f-still,.f-notes,.f-relics){display:none}
+.fortress-live .f-station h1{font-size:clamp(84px,10.6vw,176px);margin:6px 0 12px -.03em}
+.fortress-live .f-station h2{font-size:clamp(48px,5vw,82px);margin:4px 0 12px}
+.fortress-live .f-kicker{text-shadow:0 1px 10px #000}
+.fortress-live .f-lead{font-size:16px;max-width:46ch;text-shadow:0 1px 14px #000c}
+.fortress-live .f-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;pointer-events:auto}
+.f-actions button{min-height:44px;padding:0 18px;font-size:14px;font-weight:560;border:1px solid #cfa9688c;border-radius:3px;background:#0a0d0c99;color:#f1e4c8;transition:background .2s,border-color .2s}
+.f-actions button:hover{background:#0f3d2ae0;border-color:#cfa968}
+.f-actions .f-act{background:#0f3d2ad9;border-color:#4f9e78}
+.fortress-live .f-rail{position:absolute;z-index:3;left:var(--gap);right:var(--gap);bottom:24px;display:flex;align-items:center;gap:14px}
+.f-rail ol{flex:1;display:flex;margin:0;padding:0;list-style:none;border-top:1px solid #b9bdb83d}
+.f-rail li{flex:1}
+.f-rail a{display:block;position:relative;padding:13px 10px 8px 0;font-size:13px;line-height:1.25;color:#b8bcb5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-rail a::before{content:'';position:absolute;top:-1px;left:0;width:100%;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.f-rail a:hover{color:#fff}
+.f-rail a[aria-current]{color:#f3dcae}
+.f-rail a[aria-current]::before{transform:none}
+.f-rail button{width:44px;height:44px;flex:none;border:1px solid #b9bdb852;border-radius:3px;background:#0a0d0c8c;font-size:17px}
+.f-rail button:hover{border-color:var(--gold);color:#f3dcae}
+.fortress-live .f-panel:not([hidden]){display:flex;flex-direction:column;position:absolute;z-index:6;right:var(--gap);top:84px;bottom:100px;width:min(400px,calc(100vw - 2*var(--gap)));background:#0b0f0ef0;border:1px solid #b9bdb838;border-top:2px solid #cfa968b3;outline-offset:-2px;animation:f-panel .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes f-panel{from{opacity:0;transform:translateX(26px)}}
+.f-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 24px;border-bottom:1px solid #b9bdb829;font-size:14px;color:#cdd0c9}
+.f-panel-head div{display:flex}
+.f-panel-head button{width:44px;height:44px;font-size:17px}
+.f-panel-head button:hover{color:#f3dcae}
+.f-panel-head button[hidden]{display:none}
+.f-panel-body{overflow:auto;overscroll-behavior:contain;padding:20px 24px 30px;scrollbar-width:thin;scrollbar-color:#4a544f transparent}
+.f-panel-body>div>*:first-child{margin-top:0}
+.f-panel-body>div>h3:nth-child(2){font-size:38px;line-height:1;margin:6px 0 12px}
+.f-panel-body>div>p{margin:10px 0 0}
+.f-panel-body .f-kicker{font-size:14px;color:var(--gold)}
+.f-map{margin:0;padding:0;list-style:none}
+.f-map a{display:grid;padding:11px 0;border-bottom:1px solid #b9bdb824}
+.f-map b{font:560 25px/1.05 var(--black);word-spacing:.14em}
+.f-map span{font-size:13px;color:#a9aea8}
+.f-map a:hover b,.f-map a[aria-current] b{color:#f3dcae}
+.fortress-live [data-panel] .f-stations{opacity:0;visibility:hidden}
+.fortress-live .f-stations{transition:opacity .3s}
+.fortress-live :is([data-arriving],[data-leaving]) :is(.f-stations,.f-rail,.f-bar,.f-shade){opacity:0;pointer-events:none}
+.fortress-live :is(.f-stations,.f-rail,.f-bar,.f-shade){transition:opacity .9s}
+@media(max-width:1100px){.f-rail a{padding-right:6px;font-size:12px}}
+@media(max-width:820px){
+  .fortress-live .f-bar{padding-block:12px}.f-tools button{padding:0 10px;font-size:12px}
+  .fortress-live .f-stations{bottom:84px;width:auto;right:var(--gap)}
+  .fortress-live .f-station h1{font-size:clamp(78px,23vw,120px)}.fortress-live .f-station h2{font-size:clamp(42px,11.5vw,64px)}
+  .fortress-live .f-lead{font-size:15px;line-height:1.5}
+  .fortress-live .f-rail{bottom:max(18px,env(safe-area-inset-bottom));gap:10px}
+  .f-rail a{padding:0;height:44px}.f-rail a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .f-rail ol{border:0;gap:4px}.f-rail a::after{content:'';position:absolute;left:0;right:0;top:21px;height:2px;background:#b9bdb866}.f-rail a::before{top:21px;z-index:1}
+  .fortress-live .f-panel:not([hidden]){left:0;right:0;width:auto;top:auto;bottom:0;height:min(54svh,480px);border-width:2px 0 0;animation-name:f-sheet}
+  .fortress-live [data-panel] .f-rail{visibility:hidden}
+  .fortress-live .f-status{top:66px;max-width:86vw}
+  .fortress-live .f-shade{background:linear-gradient(0deg,#050807f2 6%,#050807a8 34%,transparent 60%),linear-gradient(180deg,#0508078c,transparent 15%)}
+}
+@keyframes f-sheet{from{transform:translateY(40%);opacity:0}}
+@media(max-width:480px){.f-return{font-size:13px}#f-sound{display:none}}
+@media(max-height:560px) and (min-width:600px){.fortress-live .f-stations{bottom:76px;width:min(430px,48vw)}.fortress-live .f-station h1{font-size:72px}.fortress-live .f-station h2{font-size:42px}.fortress-live .f-lead{font-size:14px}.f-actions button{min-height:40px}.fortress-live .f-actions{margin-top:10px}.fortress-live .f-rail{bottom:14px}.fortress-live .f-panel:not([hidden]){top:62px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){.fortress *,.fortress *::before,.fortress *::after{animation:none!important;transition:none!important}}
+[data-still] .fortress *{animation:none!important;transition:none!important}

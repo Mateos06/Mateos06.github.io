@@ -9,6 +9,11 @@ __pycache__/
 
 /node_modules/
 /dist/
+/dist-local/
+
+# Third-party reference models, not licensed for redistribution here.
+/iron_man_helmet.glb
+/dr_doom_avengers_doomsday_armor.glb
 
 /worker/.env
 /worker/.env.local

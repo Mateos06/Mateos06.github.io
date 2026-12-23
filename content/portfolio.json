@@ -36,6 +36,16 @@
     "extended": "I’m Mateos Sharka, an emerging AI and Machine Learning Engineer based in Tirana, Albania. I study Artificial Intelligence at Metropolitan University of Tirana and am completing a nine-month Machine Learning specialization at Holberton School Albania through an AADF National Scholarship. My work spans applied machine learning, statistical research, AI application development and technical mentoring. In White Lies, I contributed statistical analysis, validation, an executable research pipeline and publication tooling to a team investigation of chess outcomes. In Graft, my role focused on the AI experience interface and API integration within a wider team platform. My independent and academic work also explores migration analytics, classification, NLP and software architecture. Alongside engineering, I contribute to AgroSmart Albania as a co-founder and AI developer and to Kantora as an AI engineer. At RoboTech, I progressed from mentoring student projects to coordinating mentors, workshops and technical milestones. I aim to make systems and research understandable, reproducible and useful, while stating clearly what the evidence establishes. I’m interested in AI/ML internships, graduate positions and relevant full-time roles, as well as research and technical collaboration."
   },
   "home": {
+    "galleryOrder": [
+      "agrosmart",
+      "doom",
+      "tei-snn",
+      "white-lies",
+      "vroyt",
+      "graft",
+      "energyshield",
+      "kantora"
+    ],
     "introduction": "I’m Mateos Sharka, an AI undergraduate, AADF scholar and emerging AI and Machine Learning Engineer based in Albania. I combine applied research, software development and technical mentorship to turn data into practical systems.",
     "featuredProjectIds": [
       "energyshield",
@@ -862,6 +872,24 @@
           ]
         }
       ],
+      "benchmark": {
+        "id": "tei-pooled-eur-mae",
+        "label": "Pooled historical EUR/ALL mean absolute error",
+        "unit": "ALL",
+        "scope": "Development folds only. Rankings vary by period and horizon. The independent prospective test remained unscored in v0.4.",
+        "horizons": [
+          {"id": "h5", "label": "Five observations"},
+          {"id": "h20", "label": "Twenty observations"}
+        ],
+        "models": [
+          {"name": "AR(2)", "h5": 0.19481, "h20": 0.46345},
+          {"name": "Binary LIF", "h5": 0.18772, "h20": 0.45104},
+          {"name": "Hybrid LIF", "h5": 0.18710, "h20": 0.47510}
+        ],
+        "sources": [
+          "tei-report"
+        ]
+      },
       "limitations": [
         "Rankings vary with fold, seed and horizon. Drift won against both spiking models on the reported partial 2026 H5 and H20 comparisons. Independent confirmation remained unscored in v0.4."
       ],

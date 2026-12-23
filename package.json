@@ -6,11 +6,15 @@
   "scripts": {
     "build": "node web/build.mjs",
     "preview": "node web/preview.mjs",
-    "test": "node web/qa.mjs",
-    "test:worker": "node --test worker/test.mjs"
+    "test": "node web/qa.mjs && node web/qa-fortress.mjs",
+    "test:fortress": "node web/qa-fortress.mjs",
+    "test:worker": "node --test worker/test.mjs",
+    "audit": "node web/audit-dist.mjs",
+    "check": "python scripts/content.py --check && npm run test:worker && npm run build && npm run audit"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource-variable/grenze-gotisch": "^5.3.1",
     "@fontsource/instrument-serif": "^5.2.0",
     "three": "0.187.0"
   },

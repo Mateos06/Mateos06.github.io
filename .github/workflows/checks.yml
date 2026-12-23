@@ -1,0 +1,27 @@
+name: Quality gates
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Content validation
+        run: python3 scripts/content.py --check
+      - name: JARVIS Worker tests
+        run: npm run test:worker
+      - name: Production build
+        run: npm run build
+        env:
+          JARVIS_ENDPOINT: ${{ vars.JARVIS_ENDPOINT }}
+      - name: Built-site audit (links, credentials, content rules)
+        run: npm run audit

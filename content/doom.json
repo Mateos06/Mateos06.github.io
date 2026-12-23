@@ -1,0 +1,445 @@
+{
+  "title": "D.O.O.M.",
+  "expansion": "Data Orchestration & Optimization Machine",
+  "repository": "https://github.com/Mateos06/D.O.O.M",
+  "reviewed": {
+    "commit": "ab3aab8ffff23875f83da0c714a42f35d679f2b8",
+    "date": "2026-12-22",
+    "note": "Status, ownership and figures on this page were read from the repository at this commit. The Wine and clustering figures were also reproduced by running the engine."
+  },
+  "status": "In development. The MVP is due on 5 January 2027.",
+  "context": "Holberton School Albania, Machine Learning final project, Track C.",
+  "states": {
+    "built": [
+      "CSV loading with delimiter and encoding detection",
+      "Dataset profile: types, missing values, duplicates, warnings",
+      "Preprocessing fitted inside every fold",
+      "Classification, regression and K-Means engines, always against a baseline",
+      "Question to plan, with confirmation before anything runs",
+      "What-if simulator",
+      "HTML and PDF reports",
+      "Nine-page Streamlit app with saved experiments"
+    ],
+    "python": [
+      "Random Forest",
+      "Decision Tree grid search",
+      "Permutation importance",
+      "Hierarchical clustering"
+    ],
+    "open": [
+      "Edge-case test files for unusual CSVs",
+      "Team bug bash",
+      "Release"
+    ],
+    "planned": [
+      "A custom web front end to replace the Streamlit layer"
+    ]
+  },
+  "team": [
+    {
+      "name": "Reina Qose",
+      "area": "Data engine",
+      "work": "Loading, profiling, statistics and preprocessing, the three data pages and the exploratory charts."
+    },
+    {
+      "name": "Mateos Sharka",
+      "area": "Model engine",
+      "me": true,
+      "work": "Experiments against baselines, clustering, model charts, Model Arena, Cluster Explorer, the benchmarks and the methodology."
+    },
+    {
+      "name": "Blevis Allushi",
+      "area": "Assistant and orchestration",
+      "work": "Question to plan, the orchestrator, what-if simulator, explanations, reports, saved experiments, app shell and CI."
+    }
+  ],
+  "shared": "All three agreed the shared contracts. Changing one needs all three of us.",
+  "documents": [
+    [
+      "README",
+      "Status and how to run it",
+      "https://github.com/Mateos06/D.O.O.M/blob/ab3aab8ffff23875f83da0c714a42f35d679f2b8/README.md"
+    ],
+    [
+      "Architecture",
+      "How the parts fit together",
+      "https://github.com/Mateos06/D.O.O.M/blob/ab3aab8ffff23875f83da0c714a42f35d679f2b8/docs/architecture.md"
+    ],
+    [
+      "Methodology",
+      "How models are trained and compared",
+      "https://github.com/Mateos06/D.O.O.M/blob/ab3aab8ffff23875f83da0c714a42f35d679f2b8/docs/methodology.md"
+    ],
+    [
+      "Benchmarks",
+      "Reproduced results",
+      "https://github.com/Mateos06/D.O.O.M/blob/ab3aab8ffff23875f83da0c714a42f35d679f2b8/docs/benchmarks.md"
+    ],
+    [
+      "User guide",
+      "Each page of the app",
+      "https://github.com/Mateos06/D.O.O.M/blob/ab3aab8ffff23875f83da0c714a42f35d679f2b8/docs/user_guide.md"
+    ],
+    [
+      "Sample report",
+      "A report generated from the Wine benchmark",
+      "https://github.com/Mateos06/D.O.O.M/blob/ab3aab8ffff23875f83da0c714a42f35d679f2b8/docs/sample_report.html"
+    ]
+  ],
+  "datasets": [
+    [
+      "Wine",
+      "https://archive.ics.uci.edu/dataset/109/wine"
+    ],
+    [
+      "Wine Quality",
+      "https://archive.ics.uci.edu/dataset/186/wine+quality"
+    ]
+  ],
+  "stations": [
+    {
+      "id": "terminal",
+      "name": "Command terminal",
+      "title": "The Machine",
+      "lead": "Give D.O.O.M. a CSV and a question in plain English. It returns an analysis that is checked, reproducible and explained.",
+      "notes": [
+        [
+          "Problem",
+          "How can an analyst check whether a fitted model really beats a simple baseline on their own table?"
+        ],
+        [
+          "Answer",
+          "Every supervised run carries a Dummy baseline that the plan cannot remove. If the chosen model fails to beat it, the app says so."
+        ],
+        [
+          "Status",
+          "In development. The MVP is due on 5 January 2027."
+        ]
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Data chamber",
+      "title": "Read before run",
+      "lead": "Each tile on the rail is 50 rows of the White Wine benchmark. The gate profiles all 4,898 rows and marks 937 exact duplicates in gold. It flags them. It never deletes them for you.",
+      "notes": [
+        [
+          "Ingestion",
+          "The loader detects the delimiter, encoding and decimal commas, and refuses files over 50 MB."
+        ],
+        [
+          "Validation",
+          "The profile records column types, missing values, duplicates, ID-like columns and constant columns, then writes warnings."
+        ],
+        [
+          "Built by",
+          "Reina Qose"
+        ]
+      ]
+    },
+    {
+      "id": "lab",
+      "name": "Intelligence laboratory",
+      "title": "The shape of a table",
+      "lead": "Thirteen measurements, twelve bins each. Every piston stands at a count taken from the 178-row Wine benchmark.",
+      "notes": [
+        [
+          "Exploration",
+          "Summary statistics, correlations and distribution charts come before any model."
+        ],
+        [
+          "Features",
+          "Numbers are filled with the median and standardized. Categories are filled with the most frequent value and one-hot encoded. This is preparation, not automatic feature engineering."
+        ],
+        [
+          "Why the scanner stops",
+          "Each step is fitted on training folds only, so held-out rows never leak into it."
+        ],
+        [
+          "Built by",
+          "Reina Qose. The model engine calls this preprocessing inside each fold."
+        ]
+      ]
+    },
+    {
+      "id": "core",
+      "name": "Computational core",
+      "title": "Beat the baseline",
+      "lead": "Five columns, five folds. Four train while one validates, and the three pistons rise to each model’s cross-validated macro-F1.",
+      "action": [
+        "vault",
+        "Open the holdout vault",
+        "Close the vault"
+      ],
+      "notes": [
+        [
+          "Baselines",
+          "A model that always predicts the most frequent class scored 0.191. Every candidate uses the same folds."
+        ],
+        [
+          "Selection",
+          "Logistic Regression won at 0.980 ± 0.031, ahead of the Decision Tree at 0.905 ± 0.064."
+        ],
+        [
+          "Evaluation",
+          "The holdout is opened once, after the choice is made: macro-F1 0.971 against 0.187 for the baseline, on 36 wines."
+        ],
+        [
+          "Optimization",
+          "Grid search, Random Forest and permutation importance work from Python. They are not in the app yet."
+        ],
+        [
+          "Built by",
+          "Mateos Sharka"
+        ]
+      ]
+    },
+    {
+      "id": "control",
+      "name": "Control room",
+      "title": "Nothing runs unconfirmed",
+      "lead": "The board shows the whole pipeline. The current stops at the gate until a person confirms the plan. Pull the lever.",
+      "action": [
+        "confirm",
+        "Confirm the plan",
+        "Reset the plan"
+      ],
+      "notes": [
+        [
+          "Planning",
+          "Fixed rules read the question first. An optional language model may fill gaps, but it never runs code or produces a number."
+        ],
+        [
+          "Execution",
+          "The orchestrator maps each task to one engine from a fixed list. No plan can name its own function."
+        ],
+        [
+          "After the run",
+          "The what-if simulator and the report both use the same result object."
+        ],
+        [
+          "Built by",
+          "Blevis Allushi"
+        ]
+      ]
+    },
+    {
+      "id": "throne",
+      "name": "The throne",
+      "title": "What I built",
+      "lead": "I built the model engine. The constellation above the open hand is its output: 178 wines placed by principal components and coloured by K-Means cluster.",
+      "notes": [
+        [
+          "Experiments",
+          "Supervised comparison with a compulsory baseline, shared folds and one holdout."
+        ],
+        [
+          "Clustering",
+          "K-Means from two to eight groups. Three groups scored best on Wine, with a silhouette of 0.285. The two axes hold 55.41% of the variance."
+        ],
+        [
+          "Pages and charts",
+          "Model Arena, Cluster Explorer and the model charts."
+        ],
+        [
+          "Evidence",
+          "The benchmark report and the methodology. Raw White Wine results always carry their duplicate warning."
+        ],
+        [
+          "Built by others",
+          "Reina Qose built the data engine and its pages. Blevis Allushi built the assistant, the orchestrator, reports and the app shell."
+        ]
+      ]
+    },
+    {
+      "id": "archives",
+      "name": "Research archives",
+      "title": "On the record",
+      "lead": "Documents, team and sources, with five research manuscripts open on the desks.",
+      "notes": []
+    },
+    {
+      "id": "reliquary",
+      "name": "Reliquary",
+      "title": "What the work left",
+      "lead": "Projects, awards, certificates and measured results. Choose one to lift it into the light.",
+      "notes": []
+    }
+  ],
+  "relicNote": "The artifacts are symbols made for this room. They are not replicas of the physical awards or certificates.",
+  "relics": {
+    "doom": {
+      "symbol": "The mask of the machine that guards this fortress."
+    },
+    "graft": {
+      "symbol": "A living branch bound to a measured one. Each gold ring carries an evidence tag."
+    },
+    "energyshield": {
+      "symbol": "A shield with a meter set into it, for losses that never reach the bill."
+    },
+    "kantora": {
+      "symbol": "A tower in progress, the way a client sees it between reports."
+    },
+    "agrosmart": {
+      "symbol": "A seedling under glass with one probe in the soil."
+    },
+    "vroyt": {
+      "symbol": "A contour model with a fire line, watched from orbit."
+    },
+    "uniassist": {
+      "symbol": "A card catalogue on three volumes, under a reading lens."
+    },
+    "paradigmcart": {
+      "symbol": "Four different engines on one shaft, each delivering the same block."
+    },
+    "white-lies": {
+      "symbol": "Two kings on a balance that leans slightly towards White."
+    },
+    "brain-drain": {
+      "symbol": "An armillary sphere with travellers leaving one point."
+    },
+    "oncologic": {
+      "symbol": "A microscope with a single stained slide."
+    },
+    "tipping-point": {
+      "symbol": "Coins on a checkered beam, just past level."
+    },
+    "tei-snn": {
+      "symbol": "A neuron, with a spike train beneath it."
+    },
+    "award-graft": {
+      "symbol": "Gold cup, struck with a gear.",
+      "event": "Engineering Albania Student Hackathon",
+      "text": "First place with Graft, as part of Team K, in Tirana."
+    },
+    "award-sprint2pilot": {
+      "symbol": "A flame held in a ring.",
+      "event": "Sprint2Pilot 2026",
+      "title": "Sprint2Pilot — First Place",
+      "date": "2026",
+      "text": "First place with VROYT, as a member of Team OFFSCRIPT.",
+      "project": "vroyt"
+    },
+    "award-agrosmart-startup": {
+      "symbol": "Gold cup with leaf handles.",
+      "event": "Student StartUp Competition",
+      "text": "First place for Best Idea & Implementation with AgroSmart, at Aleksandër Moisiu University in Durrës.",
+      "project": "agrosmart"
+    },
+    "award-kantora-bootcamp": {
+      "symbol": "Gold medal with rising floors.",
+      "event": "Innovation Bootcamp Albania",
+      "text": "First place in the Gener 2 challenge with Kantora, on Team Vanguard."
+    },
+    "award-energyshield": {
+      "symbol": "Hexagonal plate with a struck bolt.",
+      "event": "JunctionX Tirana",
+      "text": "Finalist with EnergyShield AI, built solo."
+    },
+    "award-cit-tech-trek": {
+      "symbol": "A steel peak with a flag near the top.",
+      "event": "CIT Tech Trek",
+      "text": "Second place with a CRM project for KrestonAlbania.",
+      "projectName": "CRM for KrestonAlbania"
+    },
+    "award-aadf": {
+      "symbol": "A sealed scroll under a mortarboard.",
+      "event": "AADF",
+      "text": "National scholarship for the Machine Learning specialization at Holberton School Albania.",
+      "projectName": "Holberton School Albania, Machine Learning specialization"
+    },
+    "award-robotech": {
+      "symbol": "A framed certificate held by a gripper.",
+      "event": "RoboTech",
+      "text": "Certificate of Appreciation as Team Leader and Winner Group Leader.",
+      "projectName": "RoboTech",
+      "contribution": "Team Leader and Winner Group Leader."
+    },
+    "award-kantora-startup": {
+      "symbol": "Bronze medal with a raised three.",
+      "event": "Startup City 8",
+      "text": "Third place with Kantora, at Metropolitan University of Tirana."
+    },
+    "award-agrosmart-growth": {
+      "symbol": "Four rising bars, the last one in leaf.",
+      "event": "Startup City 8",
+      "text": "Highest Growth Potential Award with AgroSmart Albania.",
+      "project": "agrosmart"
+    },
+    "award-match4research": {
+      "symbol": "A sealed letter.",
+      "event": "Match4Research",
+      "text": "An internship opportunity awarded during Startup City 8. It is an opportunity, not a completed internship.",
+      "projectName": "Startup City 8"
+    }
+  },
+  "emblems": [
+    {
+      "id": "emblem-doom-f1",
+      "title": "Ninety-seven on the holdout",
+      "project": "doom",
+      "metric": "doom-wine-f1",
+      "symbol": "The Wine confusion matrix. Block height is the number of wines; the one copper block is the single mistake."
+    },
+    {
+      "id": "emblem-white-games",
+      "title": "836,070 games",
+      "project": "white-lies",
+      "metric": "white-score",
+      "symbol": "Three hundred studs. The ivory share matches White’s expected score, to the nearest stud."
+    },
+    {
+      "id": "emblem-white-replicates",
+      "title": "Ten thousand replicates",
+      "project": "white-lies",
+      "metric": "simulations",
+      "symbol": "A sampling distribution, with its central 95% in gold."
+    },
+    {
+      "id": "emblem-oncologic-recall",
+      "title": "Forty-one of forty-two",
+      "project": "oncologic",
+      "metric": "oncologic-recall",
+      "symbol": "Forty-two beads, one per malignant test case. One is unlit."
+    },
+    {
+      "id": "emblem-tipping-ap",
+      "title": "Above the constant",
+      "project": "tipping-point",
+      "metric": "tipping-ap",
+      "symbol": "Two columns at their measured height: the model in gold, the constant baseline in steel."
+    },
+    {
+      "id": "emblem-tei-mae",
+      "title": "Three forecasters, five steps",
+      "project": "tei-snn",
+      "metric": "tei-h5",
+      "symbol": "Three bars for AR(2), Binary LIF and Hybrid LIF. Shorter is better, and gold marks the shortest."
+    }
+  ],
+  "credits": [
+    [
+      "Source figure",
+      "“Dr doom avengers doomsday armor” by Madhesh03, CC BY 4.0. Re-sculpted mask and gauntlets, new surfaces, rig and pose.",
+      "https://sketchfab.com/3d-models/dr-doom-avengers-doomsday-armor-9a0e2d05229e4d9cb8a090908667c519"
+    ],
+    [
+      "Stone, metal and cloth textures",
+      "Poly Haven, CC0",
+      "https://polyhaven.com/textures"
+    ],
+    [
+      "Data",
+      "UCI Wine and Wine Quality, CC BY 4.0",
+      "https://archive.ics.uci.edu/dataset/109/wine"
+    ]
+  ],
+  "disclaimer": "An unofficial homage. Doctor Doom is a Marvel character; this portfolio is not affiliated with or endorsed by Marvel.",
+  "run": {
+    "wine": {"rows":178,"inputs":13,"train":142,"holdout":36,"columns":["alcohol","malic_acid","ash","alcalinity_of_ash","magnesium","total_phenols","flavanoids","nonflavanoid_phenols","proanthocyanins","color_intensity","hue","od280_od315","proline"],"hist":[[1,9,9,22,23,18,23,22,25,13,11,2],[14,29,57,14,14,11,10,14,6,4,2,3],[1,0,5,10,13,39,46,27,29,5,1,2],[4,2,8,29,30,38,27,19,14,3,1,3],[1,19,43,37,38,16,14,4,3,1,1,1],[3,15,25,16,17,20,28,21,18,10,3,2],[28,16,16,19,22,25,26,17,7,1,0,1],[8,10,26,31,21,13,24,12,10,9,9,5],[7,13,22,41,29,31,13,12,2,6,1,1],[12,33,28,30,29,13,12,8,6,5,1,1],[12,15,18,18,31,34,23,18,6,2,0,1],[11,19,15,10,8,12,24,23,25,18,10,3],[17,32,29,29,16,9,18,8,13,1,5,1]]},
+    "models": [{"name":"Logistic Regression","mean":0.9796,"std":0.0305,"baseline":false},{"name":"Decision Tree","mean":0.9055,"std":0.0636,"baseline":false},{"name":"Dummy baseline","mean":0.1909,"std":0.0039,"baseline":true}],
+    "holdout": {"f1":0.971,"accuracy":0.9722,"baseline":0.1867,"matrix":[[12,0,0],[0,14,0],[0,1,9]]},
+    "white": {"rows":4898,"duplicates":937},
+    "clusters": {"k":3,"silhouette":{"2":0.2593,"3":0.2849,"4":0.2602,"5":0.2016,"6":0.2372,"7":0.2036,"8":0.157},"variance":[36.2,19.21],"labels":"2222222222222222222222222222222222222222222222222222222222200100000000000200000000010000000000020000000000000000000000100200000000111111111111111111111111111111111111111111111111","points":[[3.317,1.443],[2.209,-0.333],[2.517,1.031],[3.757,2.756],[1.009,0.87],[3.05,2.122],[2.449,1.175],[2.059,1.609],[2.511,0.918],[2.754,0.789],[3.48,1.302],[1.755,0.612],[2.113,0.676],[3.458,1.131],[4.313,2.096],[2.305,1.663],[2.172,2.327],[1.899,1.631],[3.542,2.518],[2.085,1.061],[3.124,0.787],[1.087,0.242],[2.535,-0.092],[1.645,-0.516],[1.762,-0.317],[0.99,0.941],[1.775,0.686],[1.235,-0.09],[2.188,0.69],[2.256,0.191],[2.5,1.241],[2.677,1.472],[1.629,0.053],[1.903,1.633],[1.41,0.698],[1.904,0.177],[1.385,0.659],[1.122,0.114],[1.502,-0.769],[2.53,1.803],[2.588,0.78],[0.668,0.17],[3.071,1.156],[0.462,0.331],[2.101,-0.071],[1.136,1.777],[2.727,1.191],[2.821,0.646],[2.01,1.247],[2.707,1.752],[3.215,0.167],[2.859,0.745],[3.506,1.613],[2.225,1.875],[2.147,1.017],[2.469,1.329],[2.742,1.437],[2.174,1.212],[3.139,1.732],[-0.929,-3.073],[-1.542,-1.381],[-1.836,-0.83],[0.031,-1.263],[2.05,-1.925],[-0.61,-1.908],[0.9,-0.764],[2.249,-1.885],[0.183,-2.427],[-0.813,-0.221],[1.976,-1.403],[-1.572,-0.885],[1.658,-0.957],[-0.725,-1.064],[2.562,0.26],[1.833,-1.288],[-0.868,-2.444],[0.37,-2.154],[-1.457,-1.383],[1.263,-0.771],[0.376,-1.027],[0.762,-3.375],[1.035,-1.451],[-0.495,-2.381],[-2.539,-0.087],[0.835,-1.474],[0.788,-2.027],[-0.807,-2.234],[-0.558,-2.373],[-1.115,-1.802],[-0.556,-2.658],[-1.349,-2.118],[-1.564,-1.852],[-1.933,-1.559],[0.747,-2.313],[0.957,-2.224],[2.544,0.169],[-0.544,-0.369],[1.031,-2.566],[2.252,-1.433],[1.41,-2.166],[0.798,-2.377],[-0.55,-2.293],[-0.161,-1.164],[-0.66,-2.68],[0.392,-2.099],[-1.772,-1.717],[-0.366,-2.169],[-1.621,-1.356],[0.083,-2.306],[1.578,-1.462],[1.421,-1.418],[-0.279,-1.931],[-1.303,-0.763],[-0.457,-2.269],[-0.494,-1.939],[0.482,-3.872],[-0.253,-2.821],[-0.107,-1.929],[-2.433,-1.257],[-0.551,-2.222],[0.74,-1.409],[1.336,0.253],[-1.177,-0.664],[-0.462,-0.618],[0.978,-1.446],[-0.097,-2.11],[0.038,-1.267],[-1.597,-1.208],[-0.48,-1.939],[-1.793,-1.15],[-1.327,0.17],[-2.385,0.375],[-2.937,0.264],[-2.147,0.368],[-2.37,-0.46],[-3.064,0.353],[-3.916,0.155],[-3.936,0.66],[-3.094,0.349],[-2.374,0.292],[-2.779,0.287],[-2.287,0.373],[-2.986,0.489],[-2.375,0.482],[-2.21,1.16],[-2.626,0.563],[-4.281,0.65],[-3.583,1.273],[-2.807,1.571],[-2.9,2.041],[-2.321,2.356],[-2.55,2.045],[-1.813,1.528],[-2.76,2.139],[-2.737,0.41],[-3.605,1.802],[-2.89,1.925],[-3.392,1.312],[-1.048,3.515],[-1.61,2.407],[-3.143,0.738],[-2.24,1.175],[-2.848,0.556],[-2.597,0.698],[-2.949,1.555],[-3.53,0.883],[-2.406,2.592],[-2.929,1.274],[-2.181,2.078],[-2.381,2.589],[-3.212,-0.251],[-3.678,0.848],[-2.466,2.194],[-3.371,2.216],[-2.602,1.757],[-2.678,2.761],[-2.387,2.297],[-3.209,2.769]]}
+  }
+}

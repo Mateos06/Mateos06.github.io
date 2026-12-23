@@ -22,6 +22,7 @@ jobs:
       - run: npm run build
         env:
           JARVIS_ENDPOINT: ${{ vars.JARVIS_ENDPOINT }}
+      - run: npm run audit
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

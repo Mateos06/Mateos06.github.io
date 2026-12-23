@@ -510,6 +510,16 @@ Maintainer of the public Mateos06 research repository
 
 - **Pooled historical EUR H5 MAE: 0.18772 ALL** — Binary LIF. The AR(2) comparator measured 0.19481 ALL on the development folds.
 
+### Pooled historical EUR/ALL mean absolute error (ALL)
+
+| Model | Five observations | Twenty observations |
+| --- | --- | --- |
+| AR(2) | 0.19481 | 0.46345 |
+| Binary LIF | 0.18772 | 0.45104 |
+| Hybrid LIF | 0.18710 | 0.47510 |
+
+Development folds only. Rankings vary by period and horizon. The independent prospective test remained unscored in v0.4.
+
 **Technologies:** Python, PyTorch, NumPy
 
 [Repository](https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark)

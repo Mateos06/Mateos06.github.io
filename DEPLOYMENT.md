@@ -1,23 +1,53 @@
 # Deployment
 
-Build with Node 24, `npm ci`, `python scripts/content.py --check` and `npm run build`. Serve `dist/` on an HTTP origin. Its index pages, local fonts, model decoders, approved media, downloadable CV, metadata, sitemap, robots file, 404 page and CNAME are self-contained. Internal links assume the root of mateossharka.me.
+The site and its assistant deploy separately. GitHub Pages serves the static site, and a Cloudflare Worker serves JARVIS. The site reads the Worker address from `/jarvis-config.json`, which the build writes. The deployed Worker's address is the default in `web/build.mjs`; an optional `JARVIS_ENDPOINT` repository variable overrides it. The address is public. The Gemini key stays in the Worker's `LLM_API_KEY` secret.
 
-The local preview runs at http://127.0.0.1:4173. Use `npm test` for the six viewport checks and interaction walkthrough. Direct links such as /projects/white-lies/, /projects/vroyt/, /research/ and /background/ resolve to physical index.html files. No SPA rewrite rule is necessary.
+## Quality gates
 
-For an authorized release, use GitHub Actions as the repository's Pages source and manually dispatch **Publish the workshop** on main. The build job uploads only dist. The deploy job targets the github-pages environment. The workflow has no push trigger. Preserve the existing custom domain and HTTPS settings. The local implementation did not publish a site or change DNS. [GitHub Pages custom workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+| Workflow | Trigger | Steps |
+| --- | --- | --- |
+| **Quality gates** (`.github/workflows/checks.yml`) | Push to `main`, pull requests | Content validation, Worker tests, production build, built-site audit |
+| **Publish the workshop** (`.github/workflows/pages.yml`) | Manual dispatch on `main` | The same gates, then upload `dist/` and deploy to the `github-pages` environment |
 
-For rollback, build the last reviewed revision and redeploy its static artifact. Review the generated public CV, any added project media and the physical mobile/Safari checks before releasing a revision.
+The browser suite (`npm test`) needs desktop Chrome and a GPU, so it is not part of hosted CI. Run it locally against `npm run preview` before dispatching a release. See [QA_REPORT.md](QA_REPORT.md).
 
-## JARVIS Worker (Gemini)
+## Static site
 
-The assistant runs in the Cloudflare Worker in `worker/`. It uses Google Gemini through Google's OpenAI-compatible endpoint (`LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.5-flash-lite`, set in `worker/wrangler.jsonc`). Setting `LLM_PROVIDER=openai` with an OpenAI model and key switches it back to OpenAI. The provider key is a Worker secret only. It never appears in `wrangler.jsonc`, the static build or git.
+1. Locally: `npm ci`, `npm run check`, then `npm run preview` and `npm test`.
+2. Nothing to set in GitHub unless the Worker's address changes. In that case, change the default in `web/build.mjs`, or set **Settings → Secrets and variables → Actions → Variables → `JARVIS_ENDPOINT`**.
+3. Push to `main`, then dispatch **Publish the workshop**. Keep GitHub Actions as the Pages source and keep the existing custom domain and HTTPS settings. `dist/CNAME` carries `mateossharka.me`.
 
-1. Make sure the Google AI Studio project behind the key has billing or prepaid credits. A depleted project returns HTTP 402, which the Worker reports as 503 ("JARVIS is offline").
-2. `cd worker && npx wrangler login`
-3. `npx wrangler secret put LLM_API_KEY`, then paste the Gemini key at the prompt. Do not put the key on the command line, or Wrangler stores it as the secret's name.
-4. `npx wrangler deploy`. mateossharka.me's DNS is at Namecheap, not Cloudflare, so the Worker is served from its workers.dev address: `https://mateos-workshop-jarvis.mateossharka.workers.dev/api/jarvis`. `wrangler.jsonc` enables the `fetch_redirect_error` compatibility flag. Without it the Workers runtime rejects the provider request, which uses `redirect: 'error'`, and every question returns 502.
-5. Set the repository variable `JARVIS_ENDPOINT` to `https://mateos-workshop-jarvis.mateossharka.workers.dev/api/jarvis` (Settings → Secrets and variables → Actions → Variables) and dispatch **Publish the workshop**. The build writes it to `/jarvis-config.json`.
+Direct links such as `/projects/white-lies/` resolve to physical `index.html` files, so no SPA rewrite is needed. For rollback, rebuild the last good revision and dispatch the workflow on it.
 
-Provider failures are logged server-side (`npx wrangler tail`). Visitors see only the status code.
+## JARVIS Worker
 
-For local development, copy `worker/.env.example` to `worker/.dev.vars` (gitignored) and run `npx wrangler dev`. To serve the local preview against it, add `http://127.0.0.1:4173` to `ALLOWED_ORIGINS`. `npm run test:worker` runs the protocol tests with mocked provider responses. CI runs them on every publish.
+`worker/` is a Cloudflare Worker named `mateos-workshop-jarvis`, deployed at `https://mateos-workshop-jarvis.mateossharka.workers.dev`. mateossharka.me's DNS is at Namecheap, not Cloudflare, so the Worker is served from its workers.dev address, not a route on the domain.
+
+| Setting | Where | Value |
+| --- | --- | --- |
+| `LLM_PROVIDER` | `wrangler.jsonc` | `gemini` (or `openai`) |
+| `LLM_MODEL` | `wrangler.jsonc` | `gemini-3.5-flash-lite`. `gemini-2.5-flash` is closed to new Google projects. |
+| `ALLOWED_ORIGINS` | `wrangler.jsonc` | `https://mateossharka.me` |
+| `LLM_API_KEY` | Worker secret | Google AI Studio key. Never commit it. |
+| `JARVIS_LIMIT`, `JARVIS_BUDGET` | Rate-limit bindings | 4 requests/min per IP, 24 requests/min overall |
+| `fetch_redirect_error` | Compatibility flag | Required. Without it, the Workers runtime rejects the provider request and every question returns 502. |
+
+To update the Worker:
+
+```sh
+cd worker
+npx wrangler login
+npx wrangler secret put LLM_API_KEY   # paste the key at the prompt, not on the command line
+npx wrangler deploy
+```
+
+If the key is typed on the command line, Wrangler stores it as the secret's name. Check with `npx wrangler secret list`: the only entry should be `LLM_API_KEY`.
+
+Provider failures are logged server-side (`npx wrangler tail`). Visitors see only a status code and the offline search. A depleted Google project returns HTTP 402, which the Worker reports as 503. For local development, copy `worker/.env.example` to `worker/.dev.vars` (gitignored) and run `npx wrangler dev`.
+
+## Verifying a release
+
+- `https://mateossharka.me/doom/` opens the fortress, `/doom/#core` opens at the computational core, and the browser's Back button returns to the D.O.O.M. chamber after entering from the workshop.
+- `https://mateossharka.me/jarvis-config.json` contains the Worker URL.
+- In the JARVIS dialog the status reads "Answers include portfolio sources", and a question about a project returns a passage with a source link.
+- An `OPTIONS` request to the Worker with `Origin: https://mateossharka.me` returns 204. Any other origin returns 403.

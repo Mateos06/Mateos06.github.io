@@ -1,23 +1,70 @@
 # Performance report
 
-## Integrated website
+## Integrated website — 23 December 2026
 
-The built website contains 67 files totaling 10.72 MB. This is the complete deployment, including optional artwork, models and decoders. The initial app entry is 7,989 bytes. The deferred scene bundle is 684,945 bytes before transport compression. AUREL uses a 41,954-byte mobile poster or a 130,546-byte full-size poster. Essential content and the poster get a paint opportunity before renderer initialization.
+The deployment has 155 files totaling 29.87 MB, including every optional model, poster, decoder and font. The fortress models account for 13.83 MB of that and load only when a visitor enters. The initial entry `app.js` is 16,399 bytes (6,841 gzipped). Live 3D shares one Three.js bundle of 636,769 bytes (160,110 gzipped). The workshop scene adds 94,438 bytes (31,413 gzipped) and the fortress scene adds 69,008 bytes (27,494 gzipped). The entrance poster is 64,068 bytes, so the page has readable content before the renderer exists.
 
-Chromium 159.0.8154.59 ran on the local workstation over loopback. Each viewport used a fresh browser context at DPR 1. Frame intervals use 30 animation-frame samples after the engine became visible. Transfer is the browser resource timeline at the initial hero check. The longest sampled input is from the Event Timing API and is a laboratory observation. Field INP, percentile Core Web Vitals and physical phone frame rates need deployed traffic and device tests.
+Chrome 159 on the local workstation (RTX 3050 laptop GPU, ANGLE/D3D11) over loopback, in a fresh context per viewport. "Ready" runs from navigation to the first live frame. The display was at 60 Hz, which caps the frame rate. Calls and triangles count every pass: shadows, ambient occlusion, reflections and the main view on desktop, the main view alone on phones.
 
-| Viewport | LCP (ms) | CLS | Longest sampled input (ms) | Hero frame interval p95 (ms) | Initial resource transfer (MB) |
+### Workshop
+
+| Viewport | Ready (ms) | LCP (ms) | CLS | Frame rate (fps) | Transfer (MB) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1920 × 1080 | 1508 | 0.0008 | 16 | 7.1 | 3.06 |
-| 1440 × 900 | 468 | 0.0009 | 16 | 7.0 | 3.06 |
-| 1366 × 768 | 428 | 0.0009 | 24 | 7.1 | 3.06 |
-| 768 × 1024 | 588 | 0.0006 | 24 | 7.0 | 2.07 |
-| 390 × 844 | 392 | 0.0000 | 80 | 7.0 | 2.07 |
-| 360 × 800 | 244 | 0.0000 | 32 | 7.1 | 2.03 |
+| Chrome 1440 × 900 | 3242 | 940 | 0 | 60.2 (display-capped) | 9.07 |
+| Chrome 390 × 844 | 3467 | 740 | 0 | 60.4 (display-capped) | 7.49 |
+| Chrome 820 × 1180 * | 5318 | 832 | 0.0011 | 42.8 | 8.89 |
+| WebKit 390 × 844 * | 8367 | 860 | 0 | 50.8 | 7.13 |
 
-A separate Chromium run limited bandwidth to 180,000 bytes/sec downstream and 70,000 upstream with 120 ms latency. Its phone-width LCP was 1.11 s and CLS was 0.0027. Previous measurements included 2.56 s with the full-size poster and 1.13 s after adding the mobile poster. The acquisition budget for the initial scene is one model and one poster, with a target LCP of 2.5 s, CLS under 0.1 and responsive inputs under 200 ms. Other rooms, exhibits and colliders are requested only on their interaction or visibility triggers. Revalidate these budgets on real devices.
+\* Measured while three other 3D browsers shared the GPU, so these rows show function, not speed. In the two earlier runs of the day the 820-pixel view held 60 fps.
 
-[Browser samples](asset-sources/site-qa/results.json) and [Visual and accessibility QA](QA_REPORT.md)
+| Station | Desktop calls / triangles | Phone calls / triangles |
+| --- | ---: | ---: |
+| Entrance | 352 / 199k | 113 / 53k |
+| Helmet | 275 / 284k | 78 / 46k |
+| AUREL | 1290 / 764k | 139 / 60k |
+| KESTREL | 497 / 453k | 93 / 54k |
+| ATRIUM | 385 / 173k | 114 / 69k |
+| Research | 110 / 27k | 29 / 13k |
+| Recognition | 335 / 401k | 74 / 20k |
+| JARVIS | 334 / 111k | 100 / 37k |
+| Contact | 503 / 892k | 72 / 101k |
+
+Visited exhibits stay resident as merged far-distance proxies, so geometry count rises to 565 (desktop) and 441 (phone) by Contact. Texture count stays at or below 58 and 32.
+
+### Fortress
+
+Nothing else was running. The display-capped column is what a visitor sees at 60 Hz. The uncapped column lifts the browser's limit to show the headroom.
+
+| Station | Desktop 1440 × 900, capped / uncapped (fps) | 1920 × 1080 at DPR 1.5, uncapped (fps) | Phone 390 × 844 at DPR 1.6, capped / uncapped (fps) | Desktop calls / triangles | Phone calls / triangles |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Command terminal | 61 / 175 | 166 | 61 / 421 | 295 / 1027k | 67 / 413k |
+| Data chamber | 60 / 284 | 181 | 61 / 507 | 123 / 876k | 50 / 354k |
+| Intelligence laboratory | 61 / 251 | 206 | 61 / 475 | 122 / 819k | 47 / 325k |
+| Computational core | 61 / 236 | 191 | 61 / 468 | 158 / 885k | 63 / 358k |
+| Control room | 60 / 250 | 207 | 61 / 521 | 178 / 837k | 78 / 336k |
+| Throne | 61 / 226 | 162 | 61 / 490 | 120 / 905k | 56 / 398k |
+| Research archives | 61 / 289 | 199 | 61 / 645 | 103 / 479k | 38 / 234k |
+| Reliquary | 61 / 221 | 201 | 60 / 495 | 212 / 612k | 69 / 283k |
+
+"Phone" is a phone-sized window on the workstation. It says nothing about a phone's own processor. With the processor slowed 6×, the phone view held 58–60 fps. With it slowed 4×, the desktop view ran at 41–54 fps until the quality control dropped the floor reflection, then at 59–60 fps.
+
+| Journey | Time (ms) | Transfer (MB) |
+| --- | ---: | ---: |
+| Direct visit to `/doom/`, desktop | 3187 to live, 5353 to the last wing | 13.50 |
+| Direct visit to `/doom/`, phone view | 3268 to live, 5754 to the last wing | 9.05 |
+| Enter from the workshop, first time | 7091, including the transition | |
+| Enter again in the same visit | about 1,400 | |
+| Return to the workshop | 3937, including the transition | |
+
+**Slow network.** At about 1.6 Mbps and 300 ms latency on a phone viewport, the workshop station was readable and its records opened at 2.3 s, and live 3D was ready at 30.7 s. A direct visit to the fortress was live at 28.5 s. Its written records are readable from the start on a direct visit and offered by a button 13.3 s into a crossing.
+
+**Runtime controls**
+- *Adaptive quality.* On desktop, a slow device first loses the post effects (ambient occlusion and bloom), then resolution. Phones never run them. The render scale starts at min(devicePixelRatio, 1.55), or 1.35 on phones and Save-Data. A sample covers 24 drawn frames or 1.5 s, whichever comes first. The scale drops by 0.15 after two samples under 30 fps, to a floor of 0.8 (0.7 on phones), and rises by 0.1 after three samples over 55 fps. Samples are ignored while models stream, within 1.5 s of a load and until 96 frames or 6 s have passed. Under 40× CPU throttling quality dropped within 9.9 s and recovered 1.3 s after the throttle was removed. The fortress samples once a second and gives up the floor reflection first, then resolution, then post effects.
+- *Idle rendering.* After 8 s with no input, and with the camera, AUREL rings, KESTREL cycle and JARVIS at rest, the scene draws at about 20 fps instead of the display rate.
+- *Streaming.* The architectural shell and the current station's neighbors load first, and other rooms stream afterwards. Exhibits preload one station ahead and behind. A failed exhibit retries at most three times, after 1.5 s, 3 s and 6 s.
+- *Hidden tab and Still mode* stop the render loop entirely.
+
+[Workshop results](asset-sources/site-qa/2026-12-22/journey-qa.json) · [Fortress results](asset-sources/site-qa/2026-12-22/fortress-qa.json) · [QA report](QA_REPORT.md)
 
 <!-- End integrated measurements -->
 
@@ -56,4 +103,4 @@ MB is decimal. Calls are actual renderer submissions in the preview, including a
 
 ## Delivery budget
 
-The allowlist contains 151 files totaling 52.13 MB, including optional films and texture sets. It is the full catalog rather than a route preload list. The 42 publishable GLBs include the optional collision-debug model and exclude the two held helmet variants. A starting route target is a single WebP poster, a single low-tier GLB and shared decoder assets after interaction. Stream the workshop entry before its exhibits. Favor the 0.47 MB LUMEN widget and individual mobile kit parts for repeat use. Pre-warm shaders off the critical interaction path when profiling shows a first-draw stall. Set the final frame budget after testing the full website on the physical devices listed in the quality audit.
+The allowlist contains 151 files totaling 52.13 MB, including optional films and texture sets. It is the full catalog rather than a route preload list. The 42 publishable GLBs include the optional collision-debug model and exclude the two held helmet variants. A starting route target is a single WebP poster, a single low-tier GLB and shared decoder assets after interaction. Stream the workshop entry before its exhibits. Favor the 0.47 MB JARVIS widget (asset codename LUMEN) and individual mobile kit parts for repeat use. Pre-warm shaders off the critical interaction path when profiling shows a first-draw stall. Set the final frame budget after testing the full website on the physical devices listed in the quality audit.
