@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s);
 const safePath=/^\/(?:projects\/[a-z0-9-]+\/|background\/|portfolio\/|research\/|#contact)$/;
 const stop=new Set('a an and are as at be by can did do does for from has have he his how i in is it me of on or tell that the this to was what when where which who why with you your about mateos sharka'.split(' '));
-const words=s=>(s.toLowerCase().normalize('NFKD').match(/[\p{L}\p{N}]{2,}/gu)||[]).filter(w=>!stop.has(w));
+const words=s=>(s.toLowerCase().normalize('NFKD').replace(/(?:\p{L}\.){2,}/gu,m=>m.replaceAll('.','')+' ').match(/[\p{L}\p{N}]{2,}/gu)||[]).filter(w=>!stop.has(w));
 
 // Offline knowledge search over /knowledge.json: [title, keywords, path, text] rows generated from approved content.
 // Used when the live assistant is unconfigured, unreachable or rate limited. It quotes records verbatim and never generates text.
@@ -14,7 +14,7 @@ function search(rows,question,context){
     return {r,score};
   }).filter(x=>x.score>1.2).sort((a,b)=>b.score-a.score).slice(0,2).map(x=>x.r);
 }
-function excerpt(text){const sentences=text.match(/[^.!?]+[.!?]+(?:\s|$)/g)||[text];let out='';for(const s of sentences){if((out+s).length>320&&out)break;out+=s;}return out.trim();}
+function excerpt(text){const sentences=text.match(/\S.*?(?:[.!?]+(?:\s|$)|$)/gs)||[text];let out='';for(const s of sentences){if((out+s).length>320&&out)break;out+=s;}return out.trim();}
 
 export function mountJarvis(state){
   const dialog=$('#guide'),launch=$('.guide-launch'),input=$('#question'),status=$('#jarvis-status'),log=$('#transcript'),form=$('#guide-form'),send_=form.querySelector('button');

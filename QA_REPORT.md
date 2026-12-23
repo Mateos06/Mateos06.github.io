@@ -11,7 +11,7 @@ Evidence: [workshop results](asset-sources/site-qa/2026-12-23/workshop.json) · 
 | Gate | Command | Result |
 | --- | --- | --- |
 | Content validation | `python scripts/content.py --check` | 12 projects, 7 research entries, 6 synchronized documents, 14 exhibits in 7 chambers. Asserts the White Lies and TEI-SNN figures. |
-| Worker tests | `npm run test:worker` | 5/5. |
+| Worker tests | `npm run test:worker` | 7/7. |
 | Exhibit tests | `npm run test:demos` | 7/7. Every demonstration can be read in every state. Published figures for OncoLogic, D.O.O.M., White Lies and Brain Drain are reproduced. |
 | Production build | `npm run build` | 19 routes, 85 audited media and model files. |
 | Built-site audit | `npm run audit` | 20 pages, 693 internal links, 178 files, 43 offline JARVIS records. |

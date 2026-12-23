@@ -58,3 +58,22 @@ test('Provider billing or credential failures surface as a configuration outage'
   }
   assert.equal((await worker.fetch(request(),{...env,LLM_PROVIDER:'toString',LLM_API_KEY:'fixture'})).status,503);
 });
+test('Dotted project names are found with and without the dots',async t=>{
+  for(const content of ['What is D.O.O.M.?','What is DOOM?']){
+    t.mock.method(globalThis,'fetch',async(_,opts)=>{const body=JSON.parse(opts.body);assert.match(body.messages[0].content,/Model Arena/);return new Response('data: [DONE]\n\n');});
+    await (await worker.fetch(request([{role:'user',content}]),{...env,LLM_API_KEY:'fixture'})).text();t.mock.restoreAll();
+  }
+});
+test('One check covers every passage, and an incomplete verdict withholds them all',async t=>{
+  const record=records.find(r=>r.title.startsWith('D.O.O.M.'));
+  for(const [verdict,shown] of [['YES NO YES',['First.','Third.']],['YES YES',[]],['',[]]]){
+    let calls=0;
+    t.mock.method(globalThis,'fetch',async(_,opts)=>{calls++;return JSON.parse(opts.body).stream
+      ?new Response('data: '+JSON.stringify({choices:[{delta:{content:['First.','Second.','Third.'].map(text=>JSON.stringify({id:record.id,text})).join('\n')}}]})+'\n\ndata: [DONE]\n\n')
+      :Response.json({choices:[{message:{content:verdict}}]});});
+    const events=(await (await worker.fetch(request(),{...env,LLM_API_KEY:'fixture'})).text()).trim().split('\n').map(JSON.parse);
+    assert.equal(calls,2);assert.deepEqual(events.filter(e=>e.path).map(e=>e.text),shown);
+    if(!shown.length)assert.match(events[0].text,/enough verified/);
+    t.mock.restoreAll();
+  }
+});

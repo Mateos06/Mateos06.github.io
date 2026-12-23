@@ -43,6 +43,8 @@ npx wrangler deploy
 
 If the key is typed on the command line, Wrangler stores it as the secret's name. Check with `npx wrangler secret list`: the only entry should be `LLM_API_KEY`.
 
+Each question costs two Gemini requests: one to answer and one to check the facts. A Google project on the free tier allows 15 requests a minute for this model, so about seven questions a minute across all visitors. Beyond that, the site uses its offline search until the minute passes.
+
 Provider failures are logged server-side (`npx wrangler tail`). Visitors see only a status code and the offline search. A depleted Google project returns HTTP 402, which the Worker reports as 503. For local development, copy `worker/.env.example` to `worker/.dev.vars` (gitignored) and run `npx wrangler dev`.
 
 ## Verifying a release
