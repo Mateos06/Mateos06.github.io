@@ -94,7 +94,7 @@ const approved = (rows) => rows.filter((x) => x.publicationApproval === 'approve
     if (!page.includes(`id="sheet-${r.id}"`)) fail(r.id + ' has no record sheet');
     if (r.doi && !/^10\.\d{4,}\//.test(r.doi)) fail(r.id + ' has a malformed DOI');
   }
-  const known = approved(portfolio.research).map((r) => r.doi).filter(Boolean);
+  const known = approved(portfolio.research).flatMap((r) => [r.doi, ...r.links.map(([, to]) => to.split('https://doi.org/')[1])]).filter(Boolean);
   for (const f of files.filter((f) => /\.(html|json)$/.test(f))) for (const [doi] of (await fs.readFile(f, 'utf8')).matchAll(/\b10\.\d{4,}\/[^\s"'<>)]+/g)) if (!known.includes(doi)) fail(`${rel(f)} shows a DOI that no research record holds: ${doi}`);
 }
 // Each view needs its own still, not a copy of another picture.

@@ -50,7 +50,7 @@ A reproducible study of whether technical events improve spiking-network forecas
 
 **Type:** Time-series forecasting study
 
-**Publication status:** Public research report
+**Publication status:** Public research report. A related dataset of official Bank of Albania rates, events and dated forecasts is published on Mendeley Data.
 
 **Venue:** Research report v0.4, public repository
 
@@ -79,11 +79,11 @@ A benchmark of spiking neural networks for the Albanian lek. Leaky integrate-and
 
 ### Contribution
 
-Author of the public repository: the experiment code, the evaluation protocol and the decision records.
+Research contributor: the spiking model, its event encodings and the comparison with recurrent and statistical baselines. Maintains the public repository.
 
 See [TEI-SNN — Albanian FX Benchmark](PROJECT_CASE_STUDIES.md) for the wider scope and limitations.
 
-**Sources:** [Research report](https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark/blob/0fd5ea347ee0b0cbe02a816649eff945ae6b2033/reports/v04/research_report.md) · [Repository](https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark)
+**Sources:** [Research report](https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark/blob/0fd5ea347ee0b0cbe02a816649eff945ae6b2033/reports/v04/research_report.md) · [Repository](https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark) · [Related dataset on Mendeley Data](https://doi.org/10.17632/3h3v4zty24.1)
 
 ## White Lies — Is the First-Move Advantage Real?
 

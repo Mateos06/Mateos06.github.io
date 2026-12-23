@@ -25,7 +25,7 @@ mateossharka.me is one portfolio with two connected 3D worlds. The Iron Man work
 | The Tipping Point | Average precision of 0.747 against a baseline of 0.585. | Team study. |
 | OncoLogic | 41 of 42 malignant cases found at the frozen threshold. | Course experiment, not clinical validation. |
 
-A "Data in Brief" article and a Mendeley dataset were not found, so they are not mentioned on the site. A conference paper on spiking networks by Lamani, Leka, Barolli and Hoxha is not Mateos's and is not listed.
+A "Data in Brief" article was not found, so it is not mentioned on the site. The [Mendeley dataset](https://doi.org/10.17632/3h3v4zty24.1) exists, which corrects an earlier note here. Its only listed creator is "L, L", so the TEI-SNN record links it as a related dataset and does not claim it as Mateos's. A conference paper on spiking networks by Lamani, Leka, Barolli and Hoxha is not Mateos's and is not listed.
 
 ## Remaining work
 
@@ -35,7 +35,8 @@ A "Data in Brief" article and a Mendeley dataset were not found, so they are not
 3. Rotate the Gemini keys that were shared in chat.
 4. Test on a physical iPhone and an Android phone. A phone-sized window on a laptop is not a substitute.
 5. Confirm the team and individual contribution for Smart Ambulance. Its repository asks for this too.
-6. If the AgroSmart paper receives a DOI, add it as `doi` in `content/portfolio.json`. The site then shows it.
+6. Check the CVs against the evidence: no Springer volume was found for the AgroSmart paper and no "Data in Brief" article for the spiking-network work.
+7. If the AgroSmart paper receives a DOI, add it as `doi` in `content/portfolio.json`. The site then shows it.
 
 **Decided by the owner on 22 December 2026**
 - The fortress figure and the mask derive from the Doctor Doom model the owner supplied (CC BY 4.0). The character belongs to Marvel. See [LICENSES.md](LICENSES.md).

@@ -30,7 +30,7 @@ Generated from `content/portfolio.json`. All listed public records are approved 
 - `uniassist` — Natural Language Processing, Academic Project; Repository implementation contributor
 - `paradigmcart` — Software Engineering, Programming Paradigms; Implementation contributor
 - `doom` — Machine Learning, Software Engineering; Model intelligence developer in a three-person Holberton School Albania team
-- `tei-snn` — Research, Machine Learning; Maintainer of the public Mateos06 research repository
+- `tei-snn` — Research, Machine Learning; Research contributor
 - `smart-ambulance` — Software Engineering, Algorithms; Author of the public repository
 
 ## Maintenance

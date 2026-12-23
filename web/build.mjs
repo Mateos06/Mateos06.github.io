@@ -98,6 +98,26 @@ const bundle = await build({
 });
 for (const filename of Object.keys(bundle.metafile.outputs))
   expected.add(path.relative(output, filename).split(path.sep).join('/'));
+// Each world's scripts are announced in the page head. Otherwise the browser finds them one after another, a round trip each time.
+const outputs = bundle.metafile.outputs;
+function scripts(entry, seen = new Set()) {
+  const visit = (file) => {
+    if (seen.has(file)) return;
+    seen.add(file);
+    for (const i of outputs[file].imports) if (i.kind === 'import-statement') visit(i.path);
+  };
+  visit(Object.keys(outputs).find((f) => outputs[f].entryPoint === entry));
+  return seen;
+}
+const url = (file) => '/' + path.relative(output, file).split(path.sep).join('/');
+function announce(page, world) {
+  const first = scripts(page);
+  return { first: [...first].map(url), world: [...scripts(world)].filter((f) => !first.has(f)).map(url) };
+}
+const preload = {
+  home: announce('web/journey.mjs', 'web/world.mjs'),
+  fortress: announce('web/fortress-ui.mjs', 'web/fortress.mjs'),
+};
 const projects = safeRows(data.projects),
   paths = [];
 async function html(path, title, description, body, schema, home = false, fortressPage = false) {
@@ -111,6 +131,7 @@ async function html(path, title, description, body, schema, home = false, fortre
       body,
       home,
       fortress: fortressPage,
+      preload: home ? preload.home : fortressPage ? preload.fortress : undefined,
       data: { '@context': 'https://schema.org', ...schema },
     }),
   );
@@ -147,7 +168,7 @@ for (const [i, p] of projects.entries())
     },
   );
 const venture = data.entrepreneurship.find((p) => p.id === 'venture-agrosmart'),
-  v = data.collaborations.find((p) => p.id === 'collab-vroyt');
+  collaborations = safeRows(data.collaborations);
 for (const note of [
   {
     slug: 'agrosmart',
@@ -160,16 +181,20 @@ for (const note of [
     source: 'AgroSmart website',
     extra: venture.prototypeUrl,
   },
-  {
-    slug: 'vroyt',
+  ...collaborations.map((v) => ({
+    slug: v.slug,
     title: v.title,
     summary: v.summary,
     role: v.individualRole,
+    heading: v.team ? 'Team' : 'What it does',
     detail: v.team,
+    details: v.details,
+    status: v.status,
+    technologies: v.technologies,
     result: v.recognition,
     url: data.sources[v.sources[0]].url,
     source: 'Team announcement by Mateos',
-  },
+  })),
 ]) {
   const body =
     '<article class="detail"><a class="back" href="/#work">← The workshop</a><div class="label">VENTURES & COLLABORATIONS</div><h1>' +
@@ -180,17 +205,17 @@ for (const note of [
     esc(note.role) +
     '</div><div><div class="label">RECOGNITION</div>' +
     esc(note.result) +
-    '</div></div><section class="detail-row"><h2>' +
-    (note.slug === 'vroyt' ? 'Team' : 'Product direction') +
-    '</h2><p>' +
-    esc(note.detail) +
-    '</p></section><div class="social"><a class="line-link" href="/doom/#' +
-    note.slug +
-    '">Open its exhibit in the Doom Universe</a><a class="line-link" href="' +
-    esc(note.url) +
-    '">' +
-    esc(note.source) +
-    ' ↗</a>' +
+    '</div>' +
+    (note.status ? '<div><div class="label">STATUS</div>' + esc(note.status) + '</div>' : '') +
+    '</div><section class="detail-row"><h2>' +
+    (note.heading || 'Product direction') +
+    '</h2>' +
+    (note.details ? '<ul>' + note.details.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '<p>' + esc(note.detail) + '</p>') +
+    '</section>' +
+    (note.technologies ? '<section class="detail-row"><h2>Built with</h2><p>' + esc(note.technologies.join(', ')) + '</p></section>' : '') +
+    '<div class="social">' +
+    (universe.exhibits[note.slug] ? '<a class="line-link" href="/doom/#' + note.slug + '">Open its exhibit in the Doom Universe</a>' : '') +
+    (note.url ? '<a class="line-link" href="' + esc(note.url) + '">' + esc(note.source) + ' ↗</a>' : '') +
     (note.extra ? '<a href="' + esc(note.extra) + '">Visit prototype ↗</a>' : '') +
     '</div></article>';
   await html('/projects/' + note.slug + '/', note.title + ' — Mateos Sharka', note.summary, body, {
@@ -287,12 +312,12 @@ const knowledge = [
       [x.summary, ...(x.details || [])].filter((t) => typeof t === 'string').join(' '),
     ]),
   ),
-  [
-    'VROYT',
-    'vroyt wildfire offscript sprint2pilot',
-    '/projects/vroyt/',
+  ...collaborations.map((v) => [
+    v.title,
+    [v.title, v.slug === 'vroyt' ? 'wildfire offscript sprint2pilot' : 'crm cit tech trek kreston', ...(v.technologies || [])].join(' '),
+    '/projects/' + v.slug + '/',
     v.summary + ' ' + v.recognition,
-  ],
+  ]),
   ...projects.map((p) => [
     p.title,
     p.title + ' ' + p.categories.join(' ') + ' ' + p.technologies.join(' '),

@@ -40,6 +40,7 @@ export async function createWorld(host,callbacks,{config,still=false,progress=0,
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(48,1,.05,80);scene.background=new T.Color(.02,.02,.03);scene.add(camera);
   const owned=new Set(),own=x=>(owned.add(x),x),look=createLook({compact,plan:layout,base,theme,failed:()=>callbacks.assetError?.(0)}),ink=engraver({own,compact}),holo=createHolograms({time:look.time,own}),figures=createFigures({holo,own}),veil=createVeil();
   const draco=new DRACOLoader().setDecoderPath('/decoders/').setWorkerLimit(compact?1:3),loader=new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder),load=u=>loader.loadAsync(u).then(g=>g.scene?g:Promise.reject(Error(u)));
+  draco.preload();look.warm('hall','wall','floor','metal');
   const minDpr=compact?.8:.7,maxDpr=Math.min(devicePixelRatio||1,compact?1.6:1.5);let dpr=maxDpr,level=0,pinned=false,dead=false,paused=false,frame=0,last=0,elapsed=0,frames=0,dirty=8,W=1,H=1;look.wake.value=0;try{pinned=sessionStorage.getItem('workshop-quality')==='full';}catch{}   // set by the photographer of the still pictures, so quality does not adapt
 
   // ---- light and air

@@ -19,3 +19,5 @@ blender -b --factory-startup -P <script>.py -- [arguments]
 Afterwards, build the site, start the preview and run `node web/art/stills.mjs workshop` from the repository root. It retakes the pictures shown before the 3D is ready.
 
 Textures: Poly Haven, CC0, concrete_wall_007 and brushed_concrete_04. The mask derives from “Dr doom avengers doomsday armor” by Madhesh03, CC BY 4.0.
+
+Blender packs geometry loosely. After an export, run [`../pack.mjs`](../pack.mjs) on the new files. It roughly halves the download without changing any surface, and refuses to write a file whose surfaces, names or clips differ.

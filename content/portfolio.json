@@ -68,14 +68,15 @@
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
-        "mateos-brief"
+        "mateos-brief",
+        "cv-2026-12"
       ],
       "startDate": "2024-10",
       "endDate": "2027-06",
       "status": "In progress",
       "details": [
-        "The supplied curriculum spans AI, data science, probability/statistics, statistical modelling, linear algebra, calculus, OOP, algorithms, databases, computer architecture, numerical methods and web programming.",
-        "Machine learning, deep learning, NLP, computer vision and AI ethics are relevant curriculum areas; completed/current/upcoming status is not individually verified."
+        "Completed: Artificial Intelligence, Data Science, Probability and Statistics, Statistical Modelling, Linear Algebra, Calculus, Object-Oriented Programming, Data Structures and Algorithms, Database Management Systems, Computer Architecture, Numerical Methods and Web Programming.",
+        "Third year: Machine Learning, Deep Learning, Computer Vision, Natural Language Processing, AI Ethics and a capstone project."
       ]
     },
     {
@@ -849,9 +850,11 @@
         "Machine Learning"
       ],
       "status": "Historical evaluation complete. Prospective collection underway.",
-      "individualRole": "Maintainer of the public Mateos06 research repository",
+      "individualRole": "Research contributor",
       "individualContributions": [
-        "Published the project’s experiment code, reproducibility instructions and decision records through the portfolio GitHub account."
+        "Contributed to the TEI-SNN model and its event encodings, using official Bank of Albania exchange rates.",
+        "Compared the spiking models with recurrent and statistical baselines, using walk-forward validation.",
+        "Maintains the public repository with the experiment code, instructions and decision records."
       ],
       "technologies": [
         "Python",
@@ -920,7 +923,8 @@
       "repositoryUrl": "https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark",
       "sources": [
         "tei-report",
-        "tei-decision"
+        "tei-decision",
+        "cv-2026-12"
       ],
       "publicationApproval": "approved",
       "verificationStatus": "Reviewed against the public project repository"
@@ -1045,14 +1049,16 @@
       "summary": "A reproducible study of whether technical events improve spiking-network forecasts of EUR/ALL and USD/ALL exchange rates.",
       "projectId": "tei-snn",
       "type": "Time-series forecasting study",
-      "publicationStatus": "Public research report",
+      "publicationStatus": "Public research report. A related dataset of official Bank of Albania rates, events and dated forecasts is published on Mendeley Data.",
       "questions": [
         "Does an event-based spiking forecaster add predictive information under matched historical conditions?"
       ],
       "url": "https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark/blob/0fd5ea347ee0b0cbe02a816649eff945ae6b2033/reports/v04/research_report.md",
       "sources": [
         "tei-report",
-        "tei-decision"
+        "tei-decision",
+        "tei-dataset",
+        "cv-2026-12"
       ],
       "publicationApproval": "approved",
       "status": "Public research report",
@@ -1075,7 +1081,7 @@
         "The ranking changes with seed, fold and horizon. No general advantage, speed gain or energy saving is claimed.",
         "Adding European Central Bank data made the euro forecasts worse."
       ],
-      "contribution": "Author of the public repository: the experiment code, the evaluation protocol and the decision records.",
+      "contribution": "Research contributor: the spiking model, its event encodings and the comparison with recurrent and statistical baselines. Maintains the public repository.",
       "links": [
         [
           "Research report",
@@ -1084,6 +1090,10 @@
         [
           "Repository",
           "https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark"
+        ],
+        [
+          "Related dataset on Mendeley Data",
+          "https://doi.org/10.17632/3h3v4zty24.1"
         ]
       ]
     },
@@ -1507,13 +1517,15 @@
     {
       "id": "award-cit-tech-trek",
       "title": "CIT Tech Trek 2026 — Second Place",
-      "summary": "CRM project for KrestonAlbania.",
+      "summary": "KrestonFlow, the role-based CRM developed for KrestonAlbania.",
       "date": "2026",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos in the portfolio master brief",
       "sources": [
-        "mateos-workshop-brief"
-      ]
+        "mateos-workshop-brief",
+        "cv-2026-12"
+      ],
+      "collaborationId": "collab-krestonflow"
     }
   ],
   "skills": [
@@ -2354,7 +2366,7 @@
     {
       "id": "timeline-9",
       "title": "Professional learning",
-      "summary": "Completed the supplied LinkedIn Learning certification series.",
+      "summary": "Completed eight LinkedIn Learning courses in machine learning, data and engineering.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -2366,11 +2378,12 @@
     {
       "id": "timeline-10",
       "title": "Migration analysis",
-      "summary": "Repository contribution to Albania’s Brain Drain research write-up.",
+      "summary": "Independent research on migration, employment and population change in Albania.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
-        "mateos-brief"
+        "mateos-brief",
+        "cv-2026-12"
       ],
       "date": "2026-06",
       "projectIds": [
@@ -2999,6 +3012,17 @@
       "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=AL",
       "type": "Official statistics",
       "reviewedAt": "2026-12-23"
+    },
+    "cv-2026-12": {
+      "title": "Curriculum vitae supplied by Mateos, December 2026",
+      "type": "Confirmed directly by Mateos",
+      "reviewedAt": "2026-12-23"
+    },
+    "tei-dataset": {
+      "title": "Official Albanian forex data over three decades for technical analysis and neural-network forecasting (Mendeley Data)",
+      "url": "https://doi.org/10.17632/3h3v4zty24.1",
+      "type": "Public dataset record",
+      "reviewedAt": "2026-12-23"
     }
   },
   "seo": {
@@ -3081,6 +3105,7 @@
   "collaborations": [
     {
       "id": "collab-vroyt",
+      "slug": "vroyt",
       "title": "VROYT",
       "summary": "Team OFFSCRIPT built a prototype for exploring wildfire risk in Albania using weather, satellite and geospatial data.",
       "individualRole": "Member of Team OFFSCRIPT",
@@ -3089,6 +3114,32 @@
       "publicationApproval": "approved",
       "sources": [
         "vroyt-team-post"
+      ]
+    },
+    {
+      "id": "collab-krestonflow",
+      "slug": "krestonflow",
+      "title": "KrestonFlow",
+      "summary": "A role-based CRM for KrestonAlbania with approval workflows, document control and an AI copilot.",
+      "individualRole": "Developer",
+      "details": [
+        "Seven levels of access decide what each role can see and approve.",
+        "Client 360 keeps the history of a client in one place.",
+        "Work moves through approvals and review queues, with an audit trail for every step.",
+        "Business development hands a contract over automatically.",
+        "A Gemini copilot answers within the permissions of the person asking."
+      ],
+      "technologies": [
+        "JavaScript",
+        "Node.js",
+        "Gemini API"
+      ],
+      "status": "Working prototype (MVP)",
+      "recognition": "Second place at CIT Tech Trek 2026, Canadian Institute of Technology, Tirana.",
+      "publicationApproval": "approved",
+      "sources": [
+        "cv-2026-12",
+        "mateos-workshop-brief"
       ]
     }
   ]

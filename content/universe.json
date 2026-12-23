@@ -126,7 +126,7 @@
       "line": "Can a network that thinks in spikes forecast the Albanian lek?",
       "object": "A glass neuron. It charges, fires, and sends each pulse down its axon.",
       "architecture": ["Past prices become events: a rise, a fall, a break in volatility.", "Leaky integrate-and-fire networks read the event stream.", "The same data goes to statistical models and a matched recurrent network.", "Forecasts are archived before their target dates."],
-      "contribution": "I published and maintain the repository: experiment code, evaluation protocol and decision records.",
+      "contribution": "Research contributor. I worked on the spiking model, its event encodings and the comparison with baselines, and I maintain the public repository.",
       "results": [["0.18710", "hybrid spiking error, 5 steps (ALL)"], ["0.19481", "AR(2) error, 5 steps (ALL)"], ["Unscored", "independent test in v0.4"]],
       "demo": { "title": "Drive the neuron", "note": "A live leaky integrate-and-fire neuron. Errors are from research report v0.4." }
     },

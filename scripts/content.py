@@ -16,7 +16,7 @@ def render(data):
     knowledge = f"# Portfolio knowledge base\n\nGenerated from `content/portfolio.json`. Do not edit this view directly.\n\n## Professional identity\n\n{profile['name']} — {profile['headline']}\n\n{profile['summary']}\n\n{profile['availability']}\n\n"
     for size, copy in data['biography'].items():
         knowledge += f"## Biography: {size}\n\n{copy}\n\n"
-    for key in ['education', 'experience', 'entrepreneurship', 'achievements', 'certifications', 'community', 'currentWork']:
+    for key in ['education', 'experience', 'entrepreneurship', 'collaborations', 'achievements', 'certifications', 'community', 'currentWork']:
         knowledge += f"## {key}\n\n"
         for entry in data[key]:
             knowledge += f"### {entry['title']}\n\n{entry.get('summary', '')}\n\n"
@@ -147,6 +147,7 @@ def validate_universe(data):
     demos = json.loads((ROOT / 'content/demos.json').read_text(encoding='utf-8'))
     order = [e for c in universe['chambers'] for e in c['exhibits']]
     slugs = {p['slug'] for p in data['projects']} | {'agrosmart', 'vroyt'}
+    assert not slugs - {'vroyt'} & {c['slug'] for c in data['collaborations']}, 'A collaboration needs its own address'
     assert len(order) == len(set(order)) and set(order) == slugs == set(universe['exhibits']), 'Every project needs exactly one exhibit'
     assert all(1 <= len(c['exhibits']) <= 2 for c in universe['chambers']), 'One or two projects per chamber'
     for slug, x in universe['exhibits'].items():

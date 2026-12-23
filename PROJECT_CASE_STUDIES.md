@@ -492,11 +492,13 @@ Compare binary and hybrid leaky integrate-and-fire networks with statistical and
 
 ### Mateos’s role
 
-Maintainer of the public Mateos06 research repository
+Research contributor
 
 ### Individual contributions
 
-- Published the project’s experiment code, reproducibility instructions and decision records through the portfolio GitHub account.
+- Contributed to the TEI-SNN model and its event encodings, using official Bank of Albania exchange rates.
+- Compared the spiking models with recurrent and statistical baselines, using walk-forward validation.
+- Maintains the public repository with the experiment code, instructions and decision records.
 
 ### Technical architecture
 

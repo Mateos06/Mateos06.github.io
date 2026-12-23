@@ -28,8 +28,8 @@ I’m Mateos Sharka, an emerging AI and Machine Learning Engineer based in Tiran
 
 Faculty of Information Technology; October 2024–June 2027, expected. Third-year undergraduate; GPA 8.9/10.
 
-- The supplied curriculum spans AI, data science, probability/statistics, statistical modelling, linear algebra, calculus, OOP, algorithms, databases, computer architecture, numerical methods and web programming.
-- Machine learning, deep learning, NLP, computer vision and AI ethics are relevant curriculum areas; completed/current/upcoming status is not individually verified.
+- Completed: Artificial Intelligence, Data Science, Probability and Statistics, Statistical Modelling, Linear Algebra, Calculus, Object-Oriented Programming, Data Structures and Algorithms, Database Management Systems, Computer Architecture, Numerical Methods and Web Programming.
+- Third year: Machine Learning, Deep Learning, Computer Vision, Natural Language Processing, AI Ethics and a capstone project.
 
 ### Machine Learning Specialization — Holberton School Albania
 
@@ -75,6 +75,22 @@ AI Engineer on Team Vanguard, connecting construction workflow design, evidence 
 - Current reviewed demonstration: synthetic workflows and prebuilt conceptual models; automatic reconstruction remains a research direction.
 - Recognition: Innovation Bootcamp Albania 2026 First Place, Gener 2 challenge, and Startup City 8 Third Place.
 
+## collaborations
+
+### VROYT
+
+Team OFFSCRIPT built a prototype for exploring wildfire risk in Albania using weather, satellite and geospatial data.
+
+### KrestonFlow
+
+A role-based CRM for KrestonAlbania with approval workflows, document control and an AI copilot.
+
+- Seven levels of access decide what each role can see and approve.
+- Client 360 keeps the history of a client in one place.
+- Work moves through approvals and review queues, with an audit trail for every step.
+- Business development hands a contract over automatically.
+- A Gemini copilot answers within the permissions of the person asking.
+
 ## achievements
 
 ### Engineering Albania Student Hackathon — First Place
@@ -115,7 +131,7 @@ Awarded during Startup City 8; an opportunity, not verified employment or a comp
 
 ### CIT Tech Trek 2026 — Second Place
 
-CRM project for KrestonAlbania.
+KrestonFlow, the role-based CRM developed for KrestonAlbania.
 
 ## certifications
 

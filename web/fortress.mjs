@@ -17,7 +17,7 @@ const base='/assets/models/doom/',damp=T.MathUtils.damp,clamp=T.MathUtils.clamp,
 const wing=p=>area(p[0],p[2]);
 
 // Warm the browser cache while the gate is still opening.
-export function prefetch(){const compact=Math.min(innerWidth,innerHeight)<620;for(const u of ['fortress-nave.glb',compact?'figure-mobile.glb':'figure.glb','exhibits.glb','light/'+(compact?'m/':'')+'nave.webp'])fetch(base+u,{priority:'low'}).catch(()=>{});}
+export function prefetch(){const compact=Math.min(innerWidth,innerHeight)<620||matchMedia('(pointer:coarse)').matches&&innerWidth<1100;for(const u of ['fortress-nave.glb',compact?'figure-mobile.glb':'figure.glb','exhibits.glb','light/'+(compact?'m/':'')+'nave.webp'])fetch(base+u,{priority:'low'}).catch(()=>{});}
 export async function createFortress(host,callbacks,{data,still=false,at='hall'}){
   const compact=Math.min(innerWidth,innerHeight)<620||matchMedia('(pointer:coarse)').matches&&innerWidth<1100;
   const renderer=new T.WebGLRenderer({antialias:compact,powerPreference:'high-performance'}),canvas=renderer.domElement;
@@ -26,6 +26,7 @@ export async function createFortress(host,callbacks,{data,still=false,at='hall'}
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(46,1,.05,70),fogColour=new T.Color().setRGB(.006,.012,.010);scene.background=fogColour;scene.fog=new T.FogExp2(fogColour,.017);scene.add(camera);
   const owned=new Set(),own=x=>(owned.add(x),x),look=createLook({compact,plan,base,failed:()=>callbacks.assetError?.()}),ink=engraver({own,compact});
   const draco=new DRACOLoader().setDecoderPath('/decoders/').setWorkerLimit(compact?1:3),loader=new GLTFLoader().setDRACOLoader(draco),veil=createVeil(),A=plan.anchors,tour=createTour(plan,data.chambers),{stops,U}=tour;
+  draco.preload();look.warm('nave','wall','floor','stone','metal','cloth');
   const minDpr=compact?.8:.7,maxDpr=Math.min(devicePixelRatio||1,compact?1.6:1.5);let dpr=maxDpr,level=0,dead=false,paused=false,frame=0,last=0,elapsed=0,frames=0,dirty=8,W=1,H=1;
 
   // ---- light and air
@@ -56,7 +57,7 @@ export async function createFortress(host,callbacks,{data,still=false,at='hall'}
   const gate=createAperture({radius:1.2,compact,warm:1});gate.root.position.set(A.gate.p[0],A.gate.p[1],A.gate.p[2]-.32);gate.root.rotation.y=Math.PI;scene.add(gate.root);
 
   // ---- assets
-  const rooms={},jobs=new Map(),floors=[],picks=[];let exhibits=null,missing=false;
+  const rooms={},jobs=new Map(),floors=[],picks=[];let exhibits=null,missing=false;const asked=new Map();
   // A dropped connection gets two more chances.
   const get=async n=>{for(let i=1;;i++)try{const g=await loader.loadAsync(base+n+'.glb');if(g.scene)return g;throw Error(n);}catch(e){if(dead||i===3)throw e;await new Promise(r=>setTimeout(r,600*i));}},pick=(at,r,o)=>picks.push({at,r,...o});
   function room(name){if(!jobs.has(name))jobs.set(name,(async()=>{
@@ -77,7 +78,7 @@ export async function createFortress(host,callbacks,{data,still=false,at='hall'}
     chart.group.add(new T.Mesh(own(new T.TubeGeometry(path,420,.0022,5)),own(new T.MeshBasicMaterial({color:new T.Color(.10,.85,.42)}))));
     for(const l of lights){const o=new T.Mesh(own(new T.ConeGeometry(.016,.085,10).rotateX(Math.PI).translate(0,.043,0)),own(new T.MeshBasicMaterial({color:new T.Color(...l.rgb)})));o.position.copy(p(l.p[0],l.p[2]));chart.group.add(o);chart.pins.push(o);}
     chart.you=new T.Mesh(own(new T.SphereGeometry(.013,14,10)),own(new T.MeshBasicMaterial({color:new T.Color(2.4,2.1,1.5)})));chart.group.add(chart.you);scene.add(chart.group);}
-  async function apparatus(){const g=await get('exhibits');if(dead)return;await Promise.all(['400 40px Marcellus','600 30px Manrope'].map(f=>document.fonts?.load(f).catch(()=>{})));exhibits=createExhibits({parts:g.scene,plan,data:{...data.demos,chambers:data.chambers,names:data.names},look,ink,own,compact,still});scene.add(exhibits.root);
+  async function apparatus(){const g=await get('exhibits');if(dead)return;await Promise.all(['400 40px Marcellus','600 30px Manrope'].map(f=>document.fonts?.load(f).catch(()=>{})));exhibits=createExhibits({parts:g.scene,plan,data:{...data.demos,chambers:data.chambers,names:data.names},look,ink,own,compact,still});exhibits.root.visible=!late;scene.add(exhibits.root);for(const [id,s] of asked)exhibits.put(id,s);
     for(const s of stops)if(s.kind==='exhibit'){const p=A['ex_'+s.id].p;pick([p[0],1.02,p[2]],1.0,{go:s.id,body:true});const b=A['sign_'+s.id];if(b)pick(b.p,.8,{go:s.id});}dirty=10;}
   pick([0,2.1,-11.4],1.4,{go:'throne'});pick([0,.95,8],1.2,{go:'hall'});pick(A.gate.p,1.3,{leave:true});
 
@@ -188,15 +189,18 @@ export async function createFortress(host,callbacks,{data,still=false,at='hall'}
   let entered;const inside=new Promise(r=>entered=r);
   async function compile(){const jobs=[];if(compact)jobs.push(renderer.compileAsync(scene,camera));renderer.setRenderTarget(composer?composer.renderTarget1:probe);jobs.push(renderer.compileAsync(scene,camera));renderer.setRenderTarget(null);await Promise.allSettled(jobs);}
   const probe=own(new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType}));
+  // On a slow connection (the site's own scripts took over a second to arrive) the hall opens first and the exhibits follow. Someone going straight to an exhibit waits for it.
+  let late=false;
+  async function follow(ready){await ready;if(dead)return;if(missing||!exhibits){callbacks.assetError?.();return;}await look.ready();await compile();if(dead)return;exhibits.root.visible=true;exhibits.shadows(current().id);renderer.shadowMap.needsUpdate=true;dirty=10;}
   try{
     resize();const first=wing(current().at);zone=first;
-    mark('start');await Promise.all([room('nave'),character(),apparatus().catch(()=>{missing=true;}),first!=='nave'&&room(first)]);if(dead)return null;mark('models');
+    mark('start');const hall=room('nave'),weak=performance.getEntriesByType('resource').some(e=>e.name.includes('/js/')&&e.transferSize>5e4&&e.duration>1200),ready=(weak&&current().kind!=='exhibit'?hall:Promise.resolve()).then(apparatus).catch(()=>{missing=true;});await Promise.all([hall,character(),first!=='nave'&&room(first),current().kind==='exhibit'&&ready]);await Promise.race([ready,new Promise(r=>setTimeout(r,1200))]);if(dead)return null;late=!exhibits&&!missing;mark('models');
     // Compile in parallel first; the captures then reuse every program.
     Object.values(rooms).forEach(r=>r.visible=true);exhibits?.items.forEach(x=>x.hold.visible=true);exhibits?.shadows(current().id);
     await Promise.all([look.ready(),compile(),veil.warmUp(renderer)]);if(dead)return null;mark('compiled');
     capture('nave',centres.nave);if(first!=='nave')capture(first,centres[first]);mark('captured');
     // The other wings arrive while the visitor is looking around.
-    const rest=['west','east','crypt'].filter(n=>n!==first);(async()=>{await inside;for(const n of rest){try{await room(n);await look.ready();if(dead)return;rooms[n].visible=true;await compile();if(dead)return;capture(n,centres[n]);if(n!=='crypt'&&zone!=='crypt')capture('nave',centres.nave);surround(zone);}catch{if(!dead)callbacks.assetError?.();}}if(!dead){canvas.dataset.complete='true';callbacks.complete?.();}})();
+    const rest=['west','east','crypt'].filter(n=>n!==first);(async()=>{await inside;if(late)await follow(ready);for(const n of rest){try{await room(n);await look.ready();if(dead)return;rooms[n].visible=true;await compile();if(dead)return;capture(n,centres[n]);if(n!=='crypt'&&zone!=='crypt')capture('nave',centres.nave);surround(zone);}catch{if(!dead)callbacks.assetError?.();}}if(!dead){canvas.dataset.complete='true';callbacks.complete?.();}})();
   }catch(e){dispose();throw e;}
   return {canvas,dispose,go,scroll,
     // Arrive through the gate: the tunnel opens, the hall is seen whole, then the walk begins.
@@ -204,7 +208,7 @@ export async function createFortress(host,callbacks,{data,still=false,at='hall'}
       look.wake.value=0;if(direct){start();u.outer.value=2;u.inner.value=0;wake();await wipe('inner',0,1.75,1.5);return;}
       Object.assign(pose,{x:0,y:3,z:13.9,yaw:0,pitch:-.035});rail.on=false;u.outer.value=2;u.inner.value=-1;arriving={t:0,hold:2.6,go:start};wake();await wipe('inner',0,1.75,1.7);},
     async leave(){if(still)return;const gateSeen=zone==='nave'&&pose.z>5;arriving=null;inspecting=false;if(gateSeen){trip=null;travel([0,2.35,13.2],[0,2.5,15.6],{speed:1.25});await new Promise(r=>setTimeout(r,900));}u.warm.value=1;u.centre.value.set(0,0);u.inner.value=-1;await wipe('outer',0,1.75,.95);},
-    show(id,state){exhibits?.put(id,state);dirty=70;},inspect(on){inspecting=on;dirty=40;},spin(x){exhibits?.push(current().id,x);dirty=30;},
+    show(id,state){asked.set(id,state);exhibits?.put(id,state);dirty=70;},inspect(on){inspecting=on;dirty=40;},spin(x){exhibits?.push(current().id,x);dirty=30;},
     walk(x,z){if(trip||arriving)return;if((x||z)&&rail.on){rail.on=false;pose.yaw+=sight.yaw;pose.pitch+=sight.pitch;sight.yaw=sight.pitch=0;callbacks.walked?.();}walk.x=x;walk.z=z;if(still&&(x||z)){const s=Math.sin(pose.yaw+sight.yaw),c=Math.cos(pose.yaw+sight.yaw),[a,b]=step(pose.x,pose.z,(x*c+z*s)*.5,(-x*s+z*c)*.5);pose.x=a;pose.z=b;walk.x=walk.z=0;report();dirty=8;}},
     turn(a){if(!trip){sight.yaw+=a;dirty=8;}},
     setStill(on){still=on;exhibits?.freeze(on);if(on){if(trip){const t=trip;trip=null;Object.assign(pose,t.end);t.done?.();}else if(rail.on){const i=index;board(i);}arriving=null;u.inner.value=u.outer.value=-1;sweep=null;}dirty=16;},

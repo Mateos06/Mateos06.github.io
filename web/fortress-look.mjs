@@ -38,6 +38,8 @@ export function createLook({compact,plan,base,failed,theme=fortress}){
   const lampSets=Object.fromEntries(Object.keys(inRoom).map(r=>{const rows=plan.lights.filter(l=>inRoom[r](l)&&!high.has(l[2])).sort((a,b)=>b[3]-a[3]).slice(0,N);const pos=Array.from({length:N},(_,i)=>rows[i]?new T.Vector4(rows[i][0],rows[i][2],-rows[i][1],rows[i][3]):new T.Vector4(0,-50,0,0));return [r,{value:pos}];}));
   const wave={value:new T.Vector4(0,-50,0,0)},reach={value:0},waveColour={value:rgb(...(theme.wave||[0,0,0]))},lightMaps={},mirror={map:{value:null},matrix:{value:new T.Matrix4()},on:{value:0}};
   const bakedLight=room=>lightMaps[room]??=texture(base+'light/'+(compact?'m/':'')+room+'.webp',{repeat:false});
+  // Ask for a room's pictures before its model has arrived and named them.
+  const warm=(room,...names)=>{bakedLight(room);names.forEach(set);};
   function relief(shader,{room,bump=1,sheen=0,rough,reflect,cap=0}){guard(shader);
     shader.uniforms.lamps=lampSets[room];if(theme.wave){shader.uniforms.wave=wave;shader.uniforms.reach=reach;shader.uniforms.waveColour=waveColour;}
     shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <project_vertex>','#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
@@ -87,7 +89,7 @@ export function createLook({compact,plan,base,failed,theme=fortress}){
         .replace('#include <opaque_fragment>','float edge=pow(1.-max(dot(normalize(vViewPosition),normal),0.),3.);outgoingLight+=diffuseColor.rgb*edge*cloth*(reflectedLight.directDiffuse/max(diffuseColor.rgb,vec3(.002))*.35+vec3(.10,.22,.16));\n#include <opaque_fragment>');};
     materials.set('figure',m);return m;
   }
-  return {placeholder(t){blank=t;},time,wake,mirror,wave,reach,surface,figure,texture,rgb,V,ready:()=>Promise.all(jobs),setEnvironment(room,env,k=1){for(const [key,m] of materials)if(key.endsWith('|'+room)&&m.isMeshStandardMaterial){if(!m.envMap)m.needsUpdate=true;m.envMap=env;m.envMapIntensity=k;}},
+  return {warm,placeholder(t){blank=t;},time,wake,mirror,wave,reach,surface,figure,texture,rgb,V,ready:()=>Promise.all(jobs),setEnvironment(room,env,k=1){for(const [key,m] of materials)if(key.endsWith('|'+room)&&m.isMeshStandardMaterial){if(!m.envMap)m.needsUpdate=true;m.envMap=env;m.envMapIntensity=k;}},
     dispose(){materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());}};
 }
 // Text is engraved at run time, so plates stay sharp and always match the content file.

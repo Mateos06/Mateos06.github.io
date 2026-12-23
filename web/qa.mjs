@@ -72,7 +72,7 @@ async function laboratory(){
       if(kind==='BUTTON')await control.click();else if(kind==='SELECT')await control.selectOption({index:1});else{await control.focus();const [v,max]=await control.evaluate(e=>[e.value,e.max]);for(let n=0;n<2;n++)await p.keyboard.press(v===max?'ArrowLeft':'ArrowRight');}
       await p.waitForTimeout(250);assert.notEqual(await head(),before,id+' instrument responds');
       const study=await p.locator(`#${id} [data-action=study]`).getAttribute('data-study'),r=papers.find(r=>r.id===study);await p.locator(`#${id} [data-action=study]`).click();const text=(await p.locator('#notes').innerText()).replace(/\s+/g,' ');
-      for(const need of [r.title,r.publicationStatus,r.abstract,r.contribution,r.findings[0]])assert.ok(text.includes(need.replace(/\s+/g,' ')),`${id} record shows: ${need.slice(0,50)}`);for(const need of ['Abstract','Method','Findings','My contribution'])assert.ok(text.includes(need));assert.equal(/doi\.org|\b10\.\d{4,}\//i.test(text),Boolean(r.doi),id+' claims a DOI only when there is one');
+      for(const need of [r.title,r.publicationStatus,r.abstract,r.contribution,r.findings[0]])assert.ok(text.includes(need.replace(/\s+/g,' ')),`${id} record shows: ${need.slice(0,50)}`);for(const need of ['Abstract','Method','Findings','My contribution'])assert.ok(text.includes(need));assert.equal(/doi\.org|\b10\.\d{4,}\//i.test(text),Boolean(r.doi||r.links.some(l=>l[1].startsWith('https://doi.org/'))),id+' shows a DOI only when the record holds one');
       if(id==='research')await audit(p,'workshop-study');await p.keyboard.press('Escape');}
     report.checks.push('Seven studies: instruments respond, records complete, no invented DOI');
   }finally{await b.close();}

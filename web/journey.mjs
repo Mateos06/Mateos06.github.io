@@ -18,7 +18,7 @@ export function start(chat){
   function show(i,near=1,side=0){
     if(i!==shown){if(shown>=0&&panels[shown].contains(document.activeElement)&&panels[shown]!==panels[i])$('#main').focus({preventScroll:true});
       panels.forEach((p,k)=>{p.hidden=k!==i;p.inert=k!==i;});const g=groupOf(i);links.forEach((a,k)=>{a.toggleAttribute('data-active',k===g);if(k===g)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current');});
-      $('#station-count').textContent=`${g+1} / ${total}`;$('#station-map').setAttribute('aria-label','Station directory, current station '+stations[g].name);document.body.dataset.station=stops[i].id;document.body.toggleAttribute('data-study',Boolean(stops[i].study));post.style.backgroundImage=`url("${panels[i].dataset.poster}")`;shown=i;if(live()&&!notice)report('');}
+      $('#station-count').textContent=`${g+1} / ${total}`;$('#station-map').setAttribute('aria-label','Station directory, current station '+stations[g].name);document.body.dataset.station=stops[i].id;document.body.toggleAttribute('data-study',Boolean(stops[i].study));post.style.backgroundImage=`url("${panels[i].dataset.poster}")`;shown=i;if(live()&&!notice)report('');if(live())loiter(i===home);}
     ui.style.setProperty('--near',near.toFixed(2));ui.style.setProperty('--side',side.toFixed(3));ui.toggleAttribute('data-away',near<.35);document.body.toggleAttribute('data-arrived',near>.8);}
   function settle(){show(walk(progress).stop,1);}
   function sync(){queued=false;progress=Math.max(0,Math.min(1,scrollY/distance()));$('.journey-progress').style.transform='scaleX('+progress+')';world?.position(progress);if(!live())settle();clearTimeout(following);following=setTimeout(follow,400);}
@@ -69,6 +69,11 @@ export function start(chat){
   $('#station-map').onclick=()=>openSheet('directory');$('.sheet-close').onclick=()=>notes.close();notes.addEventListener('click',e=>{if(e.target===notes)notes.close();});
   notes.addEventListener('close',()=>{if(sourceFocus?.isConnected&&!sourceFocus.closest('[hidden]'))sourceFocus.focus({preventScroll:true});});
   // ---- the other universe. Its code and models load only from here.
+  // Someone who points at the door, or stands before it on a computer, probably goes in: fetch the fortress then. Never on a slow or metered connection.
+  const line=navigator.connection,thrifty=()=>line?.saveData||/2g|3g/.test(line?.effectiveType||'');let primed=false,dwell;
+  function prime(){if(primed||fortress||crossing||!live()||thrifty())return;primed=true;fetch('/doom/',{priority:'low'}).catch(()=>{});import('./fortress-ui.mjs').catch(()=>{});import('./fortress.mjs').then(m=>m.prefetch()).catch(()=>{});}
+  function loiter(at){clearTimeout(dwell);if(at&&!primed&&matchMedia('(hover:hover)').matches)dwell=setTimeout(()=>{if(stage.querySelector('canvas')?.dataset.complete)prime();},2500);}
+  for(const t of ['pointerenter','focus'])$('.enter-doom').addEventListener(t,prime);
   async function enterFortress(path='/doom/',push=true){
     if(crossing||fortress)return;crossing=true;const parts=Promise.all([fetch('/doom/').then(r=>{if(!r.ok)throw Error();return r.text();}),import('./fortress-ui.mjs')]);parts.catch(()=>{});
     try{

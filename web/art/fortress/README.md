@@ -17,3 +17,5 @@ blender -b --factory-startup -P <script>.py -- <folder of that script> [argument
 `texpack.mjs` resizes textures to WebP. `figures.mjs` turns one run of the D.O.O.M. engine into the `run` block of `content/doom.json`.
 
 The source figure is “Dr doom avengers doomsday armor” by Madhesh03, CC BY 4.0. It stays outside the repository; download it from its [Sketchfab page](https://sketchfab.com/3d-models/dr-doom-avengers-doomsday-armor-9a0e2d05229e4d9cb8a090908667c519). The textures are Poly Haven, CC0: medieval_blocks_03, grey_plaster_02, granite_tile, metal_plate_02 and velour_velvet.
+
+Blender packs geometry loosely. After an export, run [`../pack.mjs`](../pack.mjs) on the new files. It roughly halves the download without changing any surface, and refuses to write a file whose surfaces, names or clips differ.

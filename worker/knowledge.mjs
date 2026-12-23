@@ -13,4 +13,4 @@ for(const x of ok(data.projects)){
 }
 for(const x of ok(data.research))record(x.title+' / research record','/research/',[x.type?'Type: '+x.type:'',x.venue?'Venue: '+x.venue:'',x.abstract,x.publicationStatus,x.authorList?'Authors: '+x.authorList:'',x.methodology||[],x.findings||[],'Contribution: '+x.contribution]);
 for(const x of ok(data.entrepreneurship))record(x.title,x.projectIds?'/projects/'+data.projects.find(p=>p.id===x.projectIds[0]).slug+'/':'/projects/agrosmart/',[x.summary,x.details||[]]);
-for(const x of ok(data.collaborations))record(x.title,'/projects/vroyt/',[x.summary,x.individualRole,x.recognition,x.team]);
+for(const x of ok(data.collaborations))record(x.title,'/projects/'+x.slug+'/',[x.summary,'Role: '+x.individualRole+'.',x.recognition,x.team||'',x.details||[],x.technologies?'Technologies: '+x.technologies.join(', ')+'.':'',x.status?'Status: '+x.status+'.':'']);
