@@ -2,11 +2,35 @@
 
 ## Integrated website — 23 December 2026
 
-The deployment has 178 files totaling 29.4 MB, including every optional model, picture, decoder and font. A visitor downloads only part of it: about 10.3 MB for the whole workshop on a desktop and 6.2 MB on a phone view. The fortress loads only when a visitor enters it. Text and a still picture are on screen before any 3D exists, and the entry script `app.js` is 6 KB.
+The deployment has 179 files totaling 26.5 MB, including every optional model, picture, decoder and font. A visitor downloads only part of it: 6.4 MB for the whole workshop on a desktop, and about 2.8 MB more if they walk up to the mask and stay there. The fortress starts loading when a visitor points at its button, lingers at the mask or enters. Text and a still picture are on screen before any 3D exists, and the entry script `app.js` is 6 KB.
 
 Measured in Chrome 159 on one laptop (RTX 3050 laptop GPU, ANGLE/D3D11, mains power) over loopback, with nothing else running. The display runs at 60 Hz, which caps the normal frame rate. The uncapped columns lift that limit to show the headroom. Calls and triangles count every pass, including floor reflections and shadows.
 
+### Smaller models
+
+Thirteen models were packed again with [`web/art/pack.mjs`](web/art/pack.mjs). Surfaces stay within 0.07%, only triangles without area were dropped, and side-by-side pictures of eight views show no difference. Sizes are gzipped, as GitHub Pages sends them.
+
+| Models | Before (KB) | After (KB) |
+| --- | ---: | ---: |
+| Fortress rooms (4) | 3,657 | 2,246 |
+| Fortress exhibits | 872 | 565 |
+| Fortress figure, desktop / phone | 897 / 428 | 650 / 286 |
+| Workshop rooms (3) | 936 | 558 |
+| Doctor Doom mask | 625 | 512 |
+| Robotic arm, desktop / phone | 608 / 357 | 352 / 257 |
+
+Slow line, 1.6 Mbps and 300 ms latency, phone view, same method before and after:
+
+| Journey | 3D live before (s) | 3D live after (s) | Downloaded by then (MB) |
+| --- | ---: | ---: | ---: |
+| Workshop | 12.8–13.2 | 11.7 | 1.87 → 1.65 |
+| Direct visit to the fortress | 27.5–28.2 | 20.1 | 4.98 → 3.18 |
+
+At 20 Mbps the opening times did not change (about 4 s and 5.4 s). There the wait is graphics set-up, not download.
+
 ### Loading
+
+This table and the frame rates below were measured on mains power before the models were packed again. The local server did not compress files then, so today's downloads are smaller than the transfer column.
 
 | Journey | 3D live (s) | Everything loaded (s) | Transfer (MB) |
 | --- | ---: | ---: | ---: |
@@ -63,10 +87,10 @@ Nine seconds of scrolling through each world at 1440 × 900 ran at 60 fps. In th
 - *Glass.* Two small smoked-glass lenses, on the reactor and the arm, used a material that makes three.js draw the whole room twice more per frame. They are now ordinary transparent glass and look the same. Draw calls at the entrance fell from 1,636 to 839. With a 4× slower processor, the entrance went from 26 fps to between 42 and 46.
 - *Quality steps.* The last quality step used to draw straight to the screen, which made the browser recompile every shader. On a 4× slower processor the fortress froze for 2.7 s at that moment. The step now keeps the same shaders, and the longest frame of the same walk is 59 ms.
 
-**Slow network.** At about 1.6 Mbps and 300 ms latency on a phone view, the workshop text was readable after 1.4 s and its 3D ready after 23.1 s. A direct visit to the fortress was live after 33.1 s. When entering from the workshop, the written projects are offered after 11.7 s.
+**Slow network, browser suite.** At about 1.6 Mbps and 300 ms latency on a phone view, the workshop text was readable after 1.3 s and its 3D ready after 13.6 s. A direct visit to the fortress was live after 19.2 s. When entering from the workshop, the written projects are offered after 11.1 s. Earlier figures (23.1 s and 33.1 s) came from a local server without compression and are not comparable.
 
 **Runtime controls**
-- *Adaptive quality.* Below 38 fps for two seconds, a device loses the floor reflections first, then some resolution, then the glow and edge smoothing, then more resolution. Reflections return once if the device then keeps up. Phones start without reflections and glow. Under 40× throttling the workshop stepped down after 8.2 s.
+- *Adaptive quality.* Below 38 fps for two seconds, a device loses the floor reflections first, then some resolution, then the glow and edge smoothing, then more resolution. Reflections return once if the device then keeps up. Phones start without reflections and glow. Under 40× throttling the workshop stepped down after 7.0 s.
 - *Streaming.* The room around the visitor loads first and the others follow. A failed fortress download is retried twice.
 - *Still mode and hidden tabs* stop the render loop.
 

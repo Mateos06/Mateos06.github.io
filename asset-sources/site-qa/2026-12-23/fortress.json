@@ -1,49 +1,49 @@
 {
- "date": "2026-12-23T12:39:20.471Z",
+ "date": "2026-12-23T18:29:17.975Z",
  "runs": [
   {
    "tag": "fortress-1440",
-   "readyMs": 2936,
-   "bytes": 12917074,
+   "readyMs": 4377,
+   "bytes": 9423759,
    "fps": [
     [
      "hall",
-     60.1,
+     144,
      "0"
     ],
     [
      "oncologic",
-     60,
+     144,
      "0"
     ],
     [
      "throne",
-     60.2,
+     144.1,
      "0"
     ]
    ]
   },
   {
    "tag": "fortress-390",
-   "readyMs": 6052,
-   "bytes": 8570767,
+   "readyMs": 5165,
+   "bytes": 5199045,
    "engine": "three.js r187",
    "renderer": "fortress",
-   "frames": "4404",
+   "frames": "10200",
    "station": "white-lies",
    "presence": "1.00",
    "rail": "0.3634",
    "zone": "west",
    "camera": "-5.35,1.70,-3.05",
    "calls": "72",
-   "triangles": "372633",
+   "triangles": "370064",
    "geometries": "332",
    "textures": "52",
    "travelling": "false",
    "inspecting": "white-lies",
    "turn": "0.00",
-   "rise": "0.05",
-   "fps": "48",
+   "rise": "0.07",
+   "fps": "114",
    "dpr": "1.6",
    "level": "0",
    "effects": "false",
@@ -52,8 +52,8 @@
   },
   {
    "tag": "crossing",
-   "enterMs": 5947,
-   "leaveMs": 2899
+   "enterMs": 5762,
+   "leaveMs": 2828
   }
  ],
  "accessibility": [
@@ -104,7 +104,7 @@
   "Phone: every stop fits, swipe to walk, demonstration and record sheets",
   "Workshop to universe and back by button, Back, Forward, the return control and a project link, one canvas throughout, then four more round trips",
   "Direct entry returns to the mask; older addresses still work",
-  "Slow network: written projects offered 11731 ms after the crossing starts; live universe on a direct visit in 33129 ms",
+  "Slow network: written projects offered 11142 ms after the crossing starts; live universe on a direct visit in 19192 ms",
   "Reduced motion: still views, no continuous drawing, instant crossing",
   "WebGL unavailable: every project is a readable page with working demonstrations",
   "Readable without JavaScript",

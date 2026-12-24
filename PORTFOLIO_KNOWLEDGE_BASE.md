@@ -115,7 +115,7 @@ AgroSmart; Best Idea & Implementation, Aleksandër Moisiu University, Durrës; A
 
 ### Startup City 8 — Highest Growth Potential Award
 
-AgroSmart Albania; distinct from Kantora’s Third Place.
+AgroSmart Albania’s award at Startup City 8.
 
 ### AADF National Scholarship
 
@@ -127,7 +127,7 @@ Team Leader & Winner Group Leader recognition.
 
 ### Match4Research internship opportunity
 
-Awarded during Startup City 8; an opportunity, not verified employment or a completed internship.
+An internship opportunity awarded during Startup City 8.
 
 ### CIT Tech Trek 2026 — Second Place
 

@@ -1,28 +1,28 @@
 {
- "date": "2026-12-23T12:37:58.695Z",
+ "date": "2026-12-23T18:27:56.340Z",
  "runs": [
   {
    "tag": "workshop-1440",
-   "positions": 47,
-   "largestStep": 3.74,
-   "readyMs": 3276,
-   "lcp": 788,
+   "positions": 84,
+   "largestStep": 2.69,
+   "readyMs": 4916,
+   "lcp": 724,
    "cls": 0,
-   "bytes": 11929755,
+   "bytes": 12193470,
    "fps": [
     [
      "entrance",
-     60.2,
+     139.5,
      "0"
     ],
     [
      "heart",
-     60.3,
+     144.1,
      "0"
     ],
     [
      "tei-snn-study",
-     60.3,
+     144.1,
      "0"
     ]
    ],
@@ -32,130 +32,130 @@
      "0.00,1.70,15.70",
      "hall",
      "839",
-     "733030"
+     "728200"
     ],
     [
      "about",
      "-1.35,1.60,10.45",
      "hall",
      "172",
-     "288262"
+     "284706"
     ],
     [
      "heart",
      "-0.00,1.90,-5.70",
      "hall",
      "270",
-     "246826"
+     "244096"
     ],
     [
      "arm",
      "-1.15,1.52,-6.10",
      "hall",
      "147",
-     "245326"
+     "241770"
     ],
     [
      "work",
      "11.15,1.60,-8.38",
      "vault",
      "77",
-     "788050"
+     "785627"
     ],
     [
      "research",
      "14.21,1.64,-3.63",
      "lab",
      "97",
-     "691632"
+     "689939"
     ],
     [
      "tei-snn-study",
      "11.99,1.64,-1.98",
      "lab",
      "161",
-     "748400"
+     "745222"
     ],
     [
      "white-lies-study",
      "14.21,1.64,-0.13",
      "lab",
      "93",
-     "705112"
+     "702866"
     ],
     [
      "brain-drain-study",
      "11.99,1.64,1.62",
      "lab",
      "161",
-     "741002"
+     "737884"
     ],
     [
      "tipping-point-study",
      "14.21,1.64,3.37",
      "lab",
      "85",
-     "705052"
+     "702806"
     ],
     [
      "oncologic-study",
      "11.99,1.64,4.92",
      "lab",
      "188",
-     "754650"
+     "751664"
     ],
     [
      "agrosmart-journal",
      "14.21,1.64,6.82",
      "lab",
      "80",
-     "673874"
+     "672371"
     ],
     [
      "recognition",
      "5.30,1.52,11.12",
      "hall",
      "145",
-     "721588"
+     "719426"
     ],
     [
      "jarvis",
      "1.95,1.66,5.15",
      "hall",
      "489",
-     "451284"
+     "446638"
     ],
     [
      "contact",
      "-9.50,1.72,0.75",
      "hall",
      "43",
-     "141576"
+     "138846"
     ]
    ]
   },
   {
    "tag": "workshop-390",
-   "readyMs": 5591,
-   "bytes": 7759848,
+   "readyMs": 4883,
+   "bytes": 4883697,
    "engine": "three.js r187",
    "renderer": "workshop",
-   "frames": "2712",
+   "frames": "6372",
    "station": "about",
    "rail": "0.0537",
    "zone": "hall",
    "camera": "-1.35,1.60,10.45",
    "calls": "59",
-   "triangles": "99064",
+   "triangles": "97699",
    "geometries": "383",
    "textures": "38",
    "travelling": "false",
-   "visor": "0.95",
+   "visor": "0.92",
    "apart": "0.00",
    "power": "0.00",
    "task": "",
    "portal": "0.00",
-   "fps": "55",
+   "fps": "144",
    "dpr": "1.6",
    "level": "0",
    "effects": "false",
@@ -202,9 +202,9 @@
   "JARVIS offline record search without an endpoint",
   "A missing machine is isolated from the live walk",
   "WebGL context loss rebuilds the workshop at the same stop",
-  "Slow network: readable in 1429 ms, live 3D in 23145 ms",
+  "Slow network: readable in 1340 ms, live 3D in 13626 ms",
   "Still mode toggled while the 3D is starting",
-  "Adaptive quality stepped down in 8196 ms under 40x CPU throttling"
+  "Adaptive quality stepped down in 7013 ms under 40x CPU throttling"
  ],
  "errors": []
 }

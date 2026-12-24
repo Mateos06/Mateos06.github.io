@@ -31,7 +31,7 @@ A "Data in Brief" article was not found, so it is not mentioned on the site. The
 
 **Owner actions**
 1. Commit, push, then run **Publish the workshop** from the repository's Actions tab.
-2. Deploy the Worker again (`npx wrangler deploy` in `worker/`), so JARVIS knows the new research records. Until then it answers from the older ones.
+2. Deploy the Worker again (`npx wrangler deploy` in `worker/`), so JARVIS knows the new research records and KrestonFlow. Asked about KrestonFlow on 23 December, the deployed version had no record of it.
 3. Rotate the Gemini keys that were shared in chat.
 4. Test on a physical iPhone and an Android phone. A phone-sized window on a laptop is not a substitute.
 5. Confirm the team and individual contribution for Smart Ambulance. Its repository asks for this too.

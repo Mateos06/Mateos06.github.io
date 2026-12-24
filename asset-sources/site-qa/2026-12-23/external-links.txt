@@ -31,3 +31,4 @@
 200 https://polyhaven.com/textures
 200 https://sketchfab.com/3d-models/dr-doom-avengers-doomsday-armor-9a0e2d05229e4d9cb8a090908667c519
 200 https://sketchfab.com/3d-models/iron-man-helmet-4cb973027cfb430d8d815531dfad65fd
+200 https://doi.org/10.17632/3h3v4zty24.1
