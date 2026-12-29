@@ -199,7 +199,7 @@ The current demo separates proposed internal progress, reviewed evidence and pub
 
 ### Mateos’s role
 
-AI Engineer, Team Vanguard
+Tech Lead Developer, Team Vanguard
 
 ### Individual contributions
 

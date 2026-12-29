@@ -22,8 +22,8 @@ export function mount({from=null,onCovered,onExit,sound:shared}={}){
   function map(){const f=document.createElement('div'),ul=document.createElement('ul');ul.className='f-index';for(const c of data.chambers){const li=document.createElement('li'),b=document.createElement('b');b.textContent=c.name;li.append(b,...c.exhibits.map(id=>{const a=document.createElement('a');a.href='#'+id;a.textContent=data.names[id];if(id===current)a.setAttribute('aria-current','step');return a;}));ul.append(li);}const more=copy($('#notes-hall'));more.firstElementChild?.remove();f.append(ul,...more.childNodes);openPanel('Map of the universe',f,'map');}
   // ---- leaving
   async function leave({history:push=true}={}){if(leaving)return;leaving=true;closePanel(false);say('');root.dataset.leaving='';sound?.set?.(false);if(world&&!still)await Promise.race([world.leave(),new Promise(r=>setTimeout(r,4200))]);
-    if(!from){try{sessionStorage.setItem('fortress-exit','1');}catch{}location.href='/#work';return;}
-    if(push)history.pushState(null,'','/#work');await onExit?.(()=>dispose());}
+    if(!from){try{sessionStorage.setItem('fortress-exit','1');}catch{}location.href='/workshop/#work';return;}
+    if(push)history.pushState(null,'','/workshop/#work');await onExit?.(()=>dispose());}
   function dispose(){if(gone)return;gone=true;epoch++;undo.forEach(f=>f());world?.dispose();world=null;sound?.dispose?.();document.documentElement.classList.remove('fortress-live');root.remove();}
   // ---- the world itself; every project stays readable, and every demonstration usable, without it
   function plainPage(message){ready=false;clearTimeout(slow);skip.hidden=true;delete root.dataset.loading;document.documentElement.classList.remove('fortress-live');root.dataset.mode='page';$$('.f-stop').forEach(s=>s.inert=false);$('.f-tools').hidden=true;panel.hidden=box.hidden=true;$$('.f-demo').forEach(n=>{const id=n.dataset.demo,demo=data.titles[id];mountConsole(n,{id,data:data.demos[id],state:states[id],title:demo.title,note:demo.note,change(s){states[id]=s;}});});say(message);onCovered?.();if(location.hash)document.getElementById(parse())?.scrollIntoView();}

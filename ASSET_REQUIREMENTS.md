@@ -8,8 +8,8 @@ Professional portrait supplied by Mateos
 
 - Related: profile
 - Type: Photograph
-- Availability: Not supplied
-- Usage approval: Required
+- Availability: Supplied 27 December 2026
+- Usage approval: Approved by Mateos for the front page
 - Caption: Mateos Sharka
 - Alt text: Professional portrait of Mateos Sharka
 - Source: Owner-supplied original required
@@ -88,12 +88,12 @@ Approved public logos, team/product photographs and presentation media
 
 ## resume-pdf
 
-Sanitized public resume PDF
+Resume PDF supplied by Mateos on 27 December 2026. It includes a personal phone number.
 
 - Related: profile
 - Type: PDF
-- Availability: Not supplied
-- Usage approval: Owner review required
+- Availability: Supplied 27 December 2026
+- Usage approval: Approved by Mateos, phone number included
 - Caption: Mateos Sharka — professional resume
 - Alt text: Download professional resume
 - Source: Build from approved resume content; omit personal phone and private identifiers

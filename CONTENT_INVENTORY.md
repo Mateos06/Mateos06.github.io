@@ -23,7 +23,7 @@ Generated from `content/portfolio.json`. All listed public records are approved 
 - `white-lies` — Data Science, Research, Statistical Research, Probability, Big Data Analytics; Research engineering contributor — statistical analysis, reproducibility and research publication tooling
 - `graft` — Applied AI, Enterprise AI, Human-in-the-Loop Systems; AI Experience UI Developer / AI Developer, Team K
 - `energyshield` — Applied AI, Machine Learning, Energy Analytics, Anomaly Detection; Solo Developer
-- `kantora` — Applied AI, Construction Technology, Enterprise Engineering; AI Engineer, Team Vanguard
+- `kantora` — Applied AI, Construction Technology, Enterprise Engineering; Tech Lead Developer, Team Vanguard
 - `brain-drain` — Data Science, Research, Econometrics; Independent Researcher
 - `oncologic` — Machine Learning, Data Science, Academic Research; Repository contributor; reviewed contribution includes notebook, poster generation and data artifacts
 - `tipping-point` — Machine Learning, Data Science, Research; Repository contributor — research communication and reproducibility artifacts

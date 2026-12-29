@@ -6,6 +6,21 @@ Environment: Windows 11, Chrome 159.0.8154.59 (ANGLE/D3D11, RTX 3050 laptop GPU)
 
 Evidence: [workshop results](asset-sources/site-qa/2026-12-23/workshop.json) · [fortress results](asset-sources/site-qa/2026-12-23/fortress.json) · [external links](asset-sources/site-qa/2026-12-23/external-links.txt) · screenshots: [entrance](asset-sources/site-qa/2026-12-23/workshop-entrance.jpg), [reactor charged](asset-sources/site-qa/2026-12-23/workshop-charge.jpg), [the mask](asset-sources/site-qa/2026-12-23/workshop-work.jpg), [laboratory](asset-sources/site-qa/2026-12-23/workshop-tei-snn-study.jpg), [phone laboratory](asset-sources/site-qa/2026-12-23/workshop-phone-tei-snn-study.jpg), [crossing](asset-sources/site-qa/2026-12-23/crossing-1.jpg), [fortress hall](asset-sources/site-qa/2026-12-23/fortress-hall.jpg), [D.O.O.M. exhibit](asset-sources/site-qa/2026-12-23/fortress-doom.jpg), [throne](asset-sources/site-qa/2026-12-23/fortress-throne.jpg), [phone exhibit](asset-sources/site-qa/2026-12-23/fortress-phone-graft.jpg)
 
+## Front page and new addresses — 27 December 2026
+
+The front page is new, and the workshop moved from `/` to `/workshop/`. `npm run check` passes, and so do all 16 earlier browser slices at the new address and the five slices of `web/qa-profile.mjs`.
+
+| Area | Result |
+| --- | --- |
+| Pen | In 150 px steps the nib stays between 30% and 85% of the window height at 1440 × 900, 1024 × 768, 390 × 844 and 360 × 740. All 215 to 239 pieces are written, rewound and written again, nothing stays hidden, and the arrows end just above their buttons. |
+| Content | The education, experience, awards, papers and skills follow the CV of 27 December 2026. The CV on the page downloads as the same file, under a readable name. |
+| Transition | The ink fills the screen in 613 ms and the workshop starts under the same ink. The way back is shorter (382 to 490 ms on a busy computer). When the 3D never arrives, the loading sign appears after 1.0 s and the cover goes after 6.0 s. |
+| Round trip | Front page, workshop, Doom Universe and back, browser Back and Forward, direct visits and ten old and new `/#…` links, in Chrome 159, Firefox 162 and WebKit 27.2 at 1440 px and 360 px. |
+| Access | Keyboard only, no JavaScript, reduced motion, and Ctrl, Shift and middle clicks. No axe findings (WCAG 2.1 A and AA) at the four sizes or with reduced motion. |
+| Not tested | Physical phones, Safari itself, and screen readers. |
+
+Headless Firefox crashed once at 360 px while two other browsers were running. It did not happen again in four later runs. Opening the workshop in Firefox blocks the page for about seven seconds on this computer while the 3D starts, on a direct visit too, so the Firefox round trip ran with `QA_PATIENCE=2`. The results below are from 23 December, before the move.
+
 ## Gates
 
 | Gate | Command | Result |

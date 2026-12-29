@@ -2,8 +2,12 @@
 
 ## Shipping portfolio frontend
 
-The website includes Three.js, glTF Draco decoders and the Meshopt decoder. The built /licenses/ directory contains their notices and the font licenses for DM Sans, Instrument Serif, Grenze Gotisch, Marcellus and Manrope. AUREL photography derives from the original portfolio Blender scene. The White Lies chess scene is original editorial artwork. It illustrates the research topic and does not depict its application UI. The portfolio CV is generated from approved public professional fields.
+The website includes Three.js, glTF Draco decoders and the Meshopt decoder. The built /licenses/ directory contains their notices and the font licenses for DM Sans, Instrument Serif, Grenze Gotisch, Marcellus, Manrope and Caveat. AUREL photography derives from the original portfolio Blender scene. The White Lies chess scene is original editorial artwork. It illustrates the research topic and does not depict its application UI. The CV is Mateos Sharka’s own document, supplied on 27 December 2026.
 
+
+## Front page
+
+The fountain pen, ink bottles and wax seal in `web/profile/props/` are original renders made by `web/art/profile/props.py`. The drawings in `web/profile/work/` are original illustrations, not screenshots; `white-lies.jpg` and `agrosmart.jpg` are screenshots of Mateos’s own live sites, and `cv.webp` is the first page of the CV. `night.webp` is a photograph supplied by Mateos, cropped. `portrait.webp` and `face.webp` are cut from two photographs supplied by Mateos: the background and the other people were removed, and nothing about Mateos was changed. Satoshi (Indian Type Foundry, Fontshare licence) is loaded from Fontshare’s own service. Its files must not be added to this public repository.
 
 ## Original portfolio work
 

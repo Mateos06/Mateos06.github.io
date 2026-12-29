@@ -503,7 +503,8 @@
       "sources": [
         "mateos-brief",
         "kantora-readme",
-        "kantora-contribution"
+        "kantora-contribution",
+        "cv-2026-12"
       ],
       "slug": "kantora",
       "categories": [
@@ -511,7 +512,7 @@
         "Construction Technology",
         "Enterprise Engineering"
       ],
-      "individualRole": "AI Engineer, Team Vanguard",
+      "individualRole": "Tech Lead Developer, Team Vanguard",
       "individualContributions": [
         "Contributed AI-assisted visualization concepts, construction workflows, dashboard development and technical presentations.",
         "Committed the interactive Next.js demo update; the demonstration implements synthetic evidence review and publication flows."
@@ -1302,37 +1303,38 @@
     },
     {
       "id": "research-agrosmart-journal",
-      "title": "AgroSmart: Extended AI Research and System Architecture",
-      "shortTitle": "AgroSmart journal manuscript",
-      "summary": "An extended manuscript that builds on the conference paper.",
+      "title": "From AI-Assisted Plant Analysis to Digital Governance: Design and Implementation of an Intelligent Decision-Support Platform for Digital Agriculture in Albania",
+      "shortTitle": "AgroSmart journal paper",
+      "summary": "A journal paper on the AgroSmart platform, accepted for publication in IJACSA in 2026.",
       "publicationApproval": "approved",
-      "verificationStatus": "Stated by Mateos; no submission or publication record is claimed",
+      "verificationStatus": "Stated in the CV supplied by Mateos in December 2026; the published version is not available yet",
       "sources": [
-        "upgrade-brief"
+        "upgrade-brief",
+        "cv-2026-12"
       ],
       "ventureId": "venture-agrosmart",
-      "type": "Journal manuscript",
-      "status": "In preparation",
-      "publicationStatus": "Manuscript in preparation. It has not been submitted, reviewed or published.",
+      "type": "Journal paper",
+      "status": "Accepted for publication",
+      "publicationStatus": "Accepted for publication in the International Journal of Advanced Computer Science and Applications (IJACSA), 2026. It has not appeared yet, so no DOI is given.",
       "questions": [
         "How should diagnosis, supplier ranking and assistance be designed so that each part can be evaluated on its own?"
       ],
       "authors": null,
       "authorList": null,
-      "venue": null,
-      "date": null,
+      "venue": "International Journal of Advanced Computer Science and Applications (IJACSA)",
+      "date": "2026",
       "doi": null,
-      "journal": null,
-      "abstract": "The manuscript extends the conference paper with a fuller account of the system architecture and the AI components. Its evaluation is still being prepared, so it reports no results yet.",
+      "journal": "International Journal of Advanced Computer Science and Applications (IJACSA)",
+      "abstract": "The paper presents a platform that combines computer-vision plant diagnostics, weighted multi-criteria supplier ranking, role-based access control, fiscalization workflows, expense tracking and agricultural subsidy-readiness scoring.",
       "methodology": [
-        "Image-based plant diagnosis with structured outputs.",
-        "Supplier recommendation using great-circle distance.",
-        "A streaming assistant and the fiscal workflow."
+        "Computer-vision plant diagnostics.",
+        "Weighted multi-criteria supplier ranking.",
+        "Role-based access control, fiscalization workflows, expense tracking and subsidy-readiness scoring."
       ],
       "findings": [
-        "No findings are reported. Methods named here are proposed and have not been validated."
+        "Findings will be added here once the paper has appeared."
       ],
-      "contribution": "Research contributor: architecture, AI components and draft writing.",
+      "contribution": "Co-author.",
       "url": "https://agrosmartalbania.com",
       "links": [
         [
@@ -2571,8 +2573,8 @@
         "profile"
       ],
       "type": "Photograph",
-      "availability": "Not supplied",
-      "usageApproval": "Required",
+      "availability": "Supplied 27 December 2026",
+      "usageApproval": "Approved by Mateos for the front page",
       "caption": "Mateos Sharka",
       "alt": "Professional portrait of Mateos Sharka",
       "source": "Owner-supplied original required",
@@ -2707,8 +2709,8 @@
     },
     {
       "id": "resume-pdf",
-      "title": "Sanitized public resume PDF",
-      "summary": "Sanitized public resume PDF",
+      "title": "Resume PDF supplied by Mateos",
+      "summary": "Resume PDF supplied by Mateos on 27 December 2026. It includes a personal phone number.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -2718,8 +2720,8 @@
         "profile"
       ],
       "type": "PDF",
-      "availability": "Not supplied",
-      "usageApproval": "Owner review required",
+      "availability": "Supplied 27 December 2026",
+      "usageApproval": "Approved by Mateos, phone number included",
       "caption": "Mateos Sharka — professional resume",
       "alt": "Download professional resume",
       "source": "Build from approved resume content; omit personal phone and private identifiers",
@@ -3108,12 +3110,13 @@
       "slug": "vroyt",
       "title": "VROYT",
       "summary": "Team OFFSCRIPT built a prototype for exploring wildfire risk in Albania using weather, satellite and geospatial data.",
-      "individualRole": "Member of Team OFFSCRIPT",
+      "individualRole": "AI and Geospatial Developer, Team OFFSCRIPT",
       "team": "Mateos Sharka, Blevis Allushi, David Mocka, Klajdi Sulce, Renato Zotaj, Arsen Hamzaj and Vigen Myrtolli.",
       "recognition": "Team OFFSCRIPT placed first at Sprint2Pilot 2026.",
       "publicationApproval": "approved",
       "sources": [
-        "vroyt-team-post"
+        "vroyt-team-post",
+        "cv-2026-12"
       ]
     },
     {

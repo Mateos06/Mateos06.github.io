@@ -18,7 +18,7 @@ mateossharka.me is one portfolio with two connected 3D worlds. The Iron Man work
 | Study | What was verified | What the site says |
 | --- | --- | --- |
 | AgroSmart conference paper | Listed in the [6th ICITTBT agenda](https://cit.edu.al/wp-content/uploads/2026/06/agenda-6th-conference.pdf) and printed in the [Book of Abstracts](https://cit.edu.al/wp-content/uploads/2026/06/2026-Book-of-Abstract-isbn.pdf), page 26, ISBN 9789928468017. Authors: Luis Lamani, Elva Leka, Arsen Hamzaj, Bajram Haxhiu, Mateos Sharka. | Conference paper, abstract published. No DOI was found, so none is claimed. |
-| AgroSmart journal work | No submission or publication record exists. | Manuscript in preparation. No results. |
+| AgroSmart journal work | Accepted by IJACSA in 2026, according to the CV of 27 December 2026. It has not appeared yet. | Accepted journal paper. No results until it is published. |
 | TEI-SNN | Figures match the public report, version 0.4. | Public research report. No claim of superiority, speed or energy savings. |
 | White Lies | Figures match the public report. | Public report, not peer reviewed. Team result and individual contribution are separate. |
 | Albania's Brain Drain | The decline of 23.0% from 2000 to 2024 matches World Bank data. | Repository analysis. The destination totals in the repository are left out because they count some people more than once. |

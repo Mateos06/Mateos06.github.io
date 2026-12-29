@@ -72,7 +72,7 @@
       "line": "A prototype for exploring wildfire risk in Albania with weather, satellite and terrain data.",
       "object": "A mountain relief under a passing satellite. Dry slopes facing the wind begin to glow.",
       "architecture": ["Weather, satellite and geospatial sources are brought together.", "A map lets a user explore risk by area.", "The code is private, so only its public description is given here."],
-      "contribution": "Member of Team OFFSCRIPT, a team of seven. The public record does not split the work between members.",
+      "contribution": "AI and Geospatial Developer in Team OFFSCRIPT, a team of seven. The public record does not split the work between members.",
       "results": [["First place", "Sprint2Pilot 2026"], ["Seven", "team members"], ["Prototype", "built during the competition"]],
       "demo": { "title": "Change the weather", "note": "An illustration made for this gallery. It is not the team’s model or real terrain." }
     },

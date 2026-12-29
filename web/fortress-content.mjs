@@ -31,7 +31,7 @@ export function fortress(d,doom,u,saved){
   const ticks=[['hall','hall'],...u.chambers.map(c=>[c.id,c.exhibits[0]]),['throne','throne']];
   const json={chambers:u.chambers.map(({id,name,exhibits})=>({id,name,exhibits})),names,marks,stops:tour.stops.map(s=>({id:s.id,chamber:s.chamber||s.id})),titles:Object.fromEntries(Object.values(list).map(x=>[x.id,x.demo])),controls:u.controls,demos:data};
   return `<div id="fortress" class="fortress"><div class="f-view" id="f-view"></div><div class="f-shade" aria-hidden="true"></div>
-  <div class="f-bar"><a class="f-return" href="/#work"><span aria-hidden="true">←</span> Return to the workshop</a><div class="f-tools" hidden><button id="f-sound" aria-pressed="false">Sound off</button><button id="f-still" aria-pressed="false">Still mode</button><button id="f-map" aria-haspopup="dialog">Map</button></div></div>
+  <div class="f-bar"><a class="f-return" href="/workshop/#work"><span aria-hidden="true">←</span> Return to the workshop</a><div class="f-tools" hidden><button id="f-sound" aria-pressed="false">Sound off</button><button id="f-still" aria-pressed="false">Still mode</button><button id="f-map" aria-haspopup="dialog">Map</button></div></div>
   <p class="f-status" role="status" aria-live="polite"></p><button class="f-skip" hidden>Read the projects instead</button>
   <div class="f-stops">${stops}</div>
   <aside class="f-console" id="f-console" aria-label="Interactive demonstration" hidden></aside>

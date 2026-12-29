@@ -49,7 +49,10 @@ Provider failures are logged server-side (`npx wrangler tail`). Visitors see onl
 
 ## Verifying a release
 
-- `https://mateossharka.me/` opens the workshop. Scrolling to the mask shows **Enter Doom Universe**, and the browser's Back button returns to the mask.
+- The public CV (`web/media/mateos-sharka-portfolio-cv.pdf`) and the picture of its first page include Mateos’s phone number. Mateos confirmed on 27 December 2026 that it may be public.
+- `https://mateossharka.me/` opens the handwritten front page. **Enter the 3D workshop** covers the screen in ink and opens `/workshop/`, and **Profile** leads back.
+- `https://mateossharka.me/#research` forwards to `/workshop/#research`.
+- `https://mateossharka.me/workshop/` opens the workshop. Scrolling to the mask shows **Enter Doom Universe**, and the browser's Back button returns to the mask.
 - `https://mateossharka.me/doom/` opens the fortress, and `/doom/#graft` opens at that project's exhibit.
 - `https://mateossharka.me/jarvis-config.json` contains the Worker URL.
 - In the JARVIS dialog the status reads "Answers include portfolio sources", and a question about a project returns a passage with a source link.

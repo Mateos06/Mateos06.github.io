@@ -54,7 +54,7 @@ for (const row of knowledge) {
 
 // The helmet model's licence requires visible credit wherever it ships.
 if (files.some((f) => /mechanical-helmet/.test(rel(f)))) {
-  const home = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+  const home = await fs.readFile(path.join(dist, 'workshop/index.html'), 'utf8');
   for (const need of ['Ashwani-Tyagi', 'modified', 'creativecommons.org/licenses/by-nc/4.0', 'sketchfab.com/3d-models/iron-man-helmet']) if (!home.includes(need)) fail('Helmet attribution missing: ' + need);
 }
 
@@ -82,12 +82,12 @@ const approved = (rows) => rows.filter((x) => x.publicationApproval === 'approve
 }
 // The mask in the workshop comes from the same source figure, so its credit belongs there too.
 {
-  const home = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+  const home = await fs.readFile(path.join(dist, 'workshop/index.html'), 'utf8');
   for (const need of ['Madhesh03', 'creativecommons.org/licenses/by/4.0', 'sketchfab.com/3d-models/dr-doom-avengers-doomsday-armor']) if (!home.includes(need)) fail('Mask attribution missing: ' + need);
 }
 // The laboratory: one instrument and one complete record for every approved research entry, and a DOI only where the content has one.
 {
-  const page = await fs.readFile(path.join(dist, 'index.html'), 'utf8'), studies = embedded(page, 'journey-config').studies || {};
+  const page = await fs.readFile(path.join(dist, 'workshop/index.html'), 'utf8'), studies = embedded(page, 'journey-config').studies || {};
   for (const r of approved(portfolio.research)) {
     if (!studies[r.id]) fail(r.id + ' has no instrument in the laboratory');
     for (const k of ['abstract', 'methodology', 'findings', 'contribution', 'publicationStatus']) if (!r[k]?.length) fail(`${r.id} lacks ${k}`);
@@ -97,6 +97,17 @@ const approved = (rows) => rows.filter((x) => x.publicationApproval === 'approve
   const known = approved(portfolio.research).flatMap((r) => [r.doi, ...r.links.map(([, to]) => to.split('https://doi.org/')[1])]).filter(Boolean);
   for (const f of files.filter((f) => /\.(html|json)$/.test(f))) for (const [doi] of (await fs.readFile(f, 'utf8')).matchAll(/\b10\.\d{4,}\/[^\s"'<>)]+/g)) if (!known.includes(doi)) fail(`${rel(f)} shows a DOI that no research record holds: ${doi}`);
 }
+// The front page: real links to the workshop, no 3D of any kind, and a card with a picture for every project it names.
+{
+  const page = await fs.readFile(path.join(dist, 'index.html'), 'utf8'), links = [...page.matchAll(/<a [^>]*href="\/workshop\/"/g)].length;
+  if (links < 2) fail('The front page needs its two links to the workshop');
+  if (/\.glb|modulepreload|\/js\/|\/app\.js|three/i.test(page.replace(/<title>[\s\S]*?<\/title>/, ''))) fail('The front page must not load the 3D code or models');
+  if (/lorem|yourname|<your/i.test(page)) fail('The front page still holds a placeholder');
+  if (page.length > 200000) fail('The front page grew to ' + page.length + ' characters');
+  if (!(await fs.readFile(path.join(dist, 'workshop/index.html'), 'utf8')).includes('class="catalog-link profile-link" href="/"')) fail('The workshop has no way back to the profile');
+}
+// Links inside the site use the workshop's own address, not the front page's.
+for (const f of pages.filter((f) => rel(f) !== '/index.html')) for (const [, h] of (await fs.readFile(f, 'utf8')).matchAll(/href="\/#([^"]+)"/g)) if (!['about', 'journey', 'process', 'work', 'awards', 'papers', 'toolbox', 'cv', 'contact'].includes(h)) fail(`${rel(f)} links to /#${h}, which moved to /workshop/`);
 // Each view needs its own still, not a copy of another picture.
 for (const [name, n] of [['fortress', exhibits.length + 2], ['workshop', 15]]) {
   const stills = files.filter((f) => rel(f).startsWith(`/media/${name}-`) && f.endsWith('.webp')), sizes = new Set(await Promise.all(stills.map(async (f) => (await fs.stat(f)).size)));

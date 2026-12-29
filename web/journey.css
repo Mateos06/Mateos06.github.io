@@ -5,6 +5,7 @@ body.workshop-home{--paper:#f4f1e8;--ink:#f4f1e8;--edge:clamp(22px,4.7vw,86px);b
 .world-brand{display:inline-flex;align-items:center;gap:13px;font-weight:560;font-size:15px;letter-spacing:-.035em}
 .world-brand>b{font-family:Georgia,serif;font-size:32px;font-weight:400;letter-spacing:-.16em;line-height:1;text-shadow:0 1px 12px #141414}
 .world-brand>b span{color:#e1bf87;font-size:26px;vertical-align:3px}
+.world-links{display:flex;gap:22px}.profile-link{border-bottom-color:transparent!important}.profile-link:is(:hover,:focus-visible){border-bottom-color:currentColor!important}
 .catalog-link{font-size:13px;border-bottom:1px solid #eee4ce90;padding:7px 0}
 /* ---- the walk */
 #journey{isolation:isolate;position:relative;background:#15161a}

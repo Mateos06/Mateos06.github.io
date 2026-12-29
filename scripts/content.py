@@ -64,7 +64,7 @@ def render(data):
             research += f"See [{p['title']}](PROJECT_CASE_STUDIES.md) for the wider scope and limitations.\n\n"
         if r['links']:
             research += '**Sources:** ' + ' · '.join(f"[{title}]({url})" for title, url in r['links']) + '\n\n'
-    research += '## Publication policy\n\nOne conference paper is listed. Its title, authors and session were checked in the official Book of Abstracts and agenda; no DOI was found, so none is given. Everything else here is a report, a public research website, a repository or an unpublished manuscript, and is labelled that way. Add a DOI, publisher or journal only after it has been verified at its source.\n'
+    research += '## Publication policy\n\nOne conference paper and one accepted journal paper are listed. The title, authors and session of the conference paper were checked in the official Book of Abstracts and agenda; no DOI was found, so none is given. The journal paper follows the CV of December 2026 and has not appeared yet. Everything else here is a report, a public research website or a repository, and is labelled that way. Add a DOI, publisher or journal only after it has been verified at its source.\n'
 
     inventory = '# Content inventory\n\nGenerated from `content/portfolio.json`. All listed public records are approved for content integration; this does not imply deployment.\n\n| Collection | Records | Integration |\n| --- | ---: | --- |\n'
     for key in ['projects', 'research', 'education', 'experience', 'entrepreneurship', 'achievements', 'skills', 'certifications', 'community', 'timeline', 'currentWork', 'articles', 'assets']:

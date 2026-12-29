@@ -247,17 +247,21 @@ See [OncoLogic — Beat the Baseline](PROJECT_CASE_STUDIES.md) for the wider sco
 
 **Sources:** [Repository](https://github.com/Mateos06/OncoLogic)
 
-## AgroSmart: Extended AI Research and System Architecture
+## From AI-Assisted Plant Analysis to Digital Governance: Design and Implementation of an Intelligent Decision-Support Platform for Digital Agriculture in Albania
 
-An extended manuscript that builds on the conference paper.
+A journal paper on the AgroSmart platform, accepted for publication in IJACSA in 2026.
 
-**Type:** Journal manuscript
+**Type:** Journal paper
 
-**Publication status:** Manuscript in preparation. It has not been submitted, reviewed or published.
+**Publication status:** Accepted for publication in the International Journal of Advanced Computer Science and Applications (IJACSA), 2026. It has not appeared yet, so no DOI is given.
+
+**Venue:** International Journal of Advanced Computer Science and Applications (IJACSA)
+
+**Date:** 2026
 
 ### Abstract
 
-The manuscript extends the conference paper with a fuller account of the system architecture and the AI components. Its evaluation is still being prepared, so it reports no results yet.
+The paper presents a platform that combines computer-vision plant diagnostics, weighted multi-criteria supplier ranking, role-based access control, fiscalization workflows, expense tracking and agricultural subsidy-readiness scoring.
 
 ### Research questions
 
@@ -265,20 +269,20 @@ The manuscript extends the conference paper with a fuller account of the system 
 
 ### Methodology
 
-- Image-based plant diagnosis with structured outputs.
-- Supplier recommendation using great-circle distance.
-- A streaming assistant and the fiscal workflow.
+- Computer-vision plant diagnostics.
+- Weighted multi-criteria supplier ranking.
+- Role-based access control, fiscalization workflows, expense tracking and subsidy-readiness scoring.
 
 ### Findings
 
-- No findings are reported. Methods named here are proposed and have not been validated.
+- Findings will be added here once the paper has appeared.
 
 ### Contribution
 
-Research contributor: architecture, AI components and draft writing.
+Co-author.
 
 **Sources:** [AgroSmart website](https://agrosmartalbania.com)
 
 ## Publication policy
 
-One conference paper is listed. Its title, authors and session were checked in the official Book of Abstracts and agenda; no DOI was found, so none is given. Everything else here is a report, a public research website, a repository or an unpublished manuscript, and is labelled that way. Add a DOI, publisher or journal only after it has been verified at its source.
+One conference paper and one accepted journal paper are listed. The title, authors and session of the conference paper were checked in the official Book of Abstracts and agenda; no DOI was found, so none is given. The journal paper follows the CV of December 2026 and has not appeared yet. Everything else here is a report, a public research website or a repository, and is labelled that way. Add a DOI, publisher or journal only after it has been verified at its source.

@@ -1,10 +1,12 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { build } from 'esbuild';
+import { build, transform } from 'esbuild';
 import { page, route, safeRows, esc } from './layout.mjs';
 import { journey, indexPage, studies, stations } from './journey-content.mjs';
 import { project, background, research } from './details.mjs';
 import { fortress } from './fortress-content.mjs';
+import { profile } from './profile/page.mjs';
+import { WORK } from './profile/content.mjs';
 import {
   exhibits,
   assistant,
@@ -63,6 +65,8 @@ for (const [dir, f, out] of [
   ['@fontsource-variable/dm-sans', 'dm-sans-latin-wght-normal', 'dm'],
   ['@fontsource/instrument-serif', 'instrument-serif-latin-400-italic', 'instrument'],
   ['@fontsource-variable/grenze-gotisch', 'grenze-gotisch-latin-wght-normal', 'grenze'],
+  ['@fontsource/instrument-serif', 'instrument-serif-latin-400-normal', 'instrument-roman'],
+  ['@fontsource-variable/caveat', 'caveat-latin-wght-normal', 'caveat'],
   ['@fontsource/marcellus', 'marcellus-latin-400-normal', 'marcellus'],
   ['@fontsource-variable/manrope', 'manrope-latin-wght-normal', 'manrope'],
 ]) {
@@ -136,17 +140,22 @@ async function html(path, title, description, body, schema, home = false, fortre
     }),
   );
 }
+// The front page. Its styles and script travel inside the HTML; only pictures and fonts are separate files.
+{
+  const points = JSON.parse(await fs.readFile('web/profile/props/points.json', 'utf8')),
+    script = await build({ entryPoints: ['web/profile/ink.mjs'], bundle: true, minify: true, write: false, format: 'esm', target: 'es2022' }),
+    style = await transform(await fs.readFile('web/profile/profile.css', 'utf8'), { loader: 'css', minify: true });
+  for (const f of ['pen', 'seal', 'face', 'portrait', 'bottle-blueblack', 'bottle-cobalt', 'bottle-tomato', 'bottle-emerald']) await copy('web/profile/props/' + f + '.webp', '/profile/props/' + f + '.webp');
+  for (const f of [...WORK.map((w) => w.image), 'cv.webp', 'night.webp']) await copy('web/profile/work/' + f, '/profile/work/' + f);
+  paths.push('/');
+  await write('/index.html', profile({ data, points, css: style.code, js: script.outputFiles[0].text }));
+}
 await html(
-  '/',
+  '/workshop/',
   'Mateos Sharka — The Workshop',
   data.biography.short,
   journey(data, universe, demoData),
-  {
-    '@type': 'Person',
-    name: 'Mateos Sharka',
-    url: data.contact.website,
-    sameAs: [data.contact.github, data.contact.linkedin],
-  },
+  { '@type': 'WebPage', name: 'The Workshop', about: { '@type': 'Person', name: 'Mateos Sharka', url: data.contact.website } },
   true,
 );
 await html('/doom/','Doom Universe: projects — Mateos Sharka',universe.lead,fortress(data,doom,universe,demoData),{'@type':'CollectionPage',name:'Doom Universe: the projects of Mateos Sharka',description:universe.lead,hasPart:universe.chambers.flatMap(c=>c.exhibits).map(id=>({'@type':'CreativeWork',name:universe.exhibits[id].name}))},false,true);
@@ -197,7 +206,7 @@ for (const note of [
   })),
 ]) {
   const body =
-    '<article class="detail"><a class="back" href="/#work">← The workshop</a><div class="label">VENTURES & COLLABORATIONS</div><h1>' +
+    '<article class="detail"><a class="back" href="/workshop/#work">← The workshop</a><div class="label">VENTURES & COLLABORATIONS</div><h1>' +
     esc(note.title) +
     '</h1><p class="lead">' +
     esc(note.summary) +
@@ -241,11 +250,11 @@ await html(
 await write(
   '/404.html',
   page({
-    title: 'Page not found — The Workshop',
-    description: 'Return to the workshop.',
+    title: 'Page not found — Mateos Sharka',
+    description: 'Return to the front page.',
     path: '/',
     data: {},
-    body: '<section class="detail"><h1>Page not found.</h1><a href="/" class="primary">Return to the workshop →</a></section>',
+    body: '<section class="detail"><h1>Page not found.</h1><a href="/" class="primary">Return to the front page →</a></section>',
   }),
 );
 await write(

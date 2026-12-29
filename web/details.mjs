@@ -26,14 +26,14 @@ export function project(p, next, media) {
         `<article class="metric"><span class="label">${esc(m.label)}</span><strong>${esc(m.display)}</strong><p>${esc(m.context)}</p></article>`,
     )
     .join('');
-  return `<article class="detail"><a class="back" href="/#work">← The workshop</a>${mono(esc(p.categories.join(' / ')))}<h1>${esc(p.title)}</h1><p class="lead">${esc(p.summary)}</p><div class="facts"><div>${mono('ROLE')}${esc(p.individualRole)}</div><div>${mono('STATUS')}${esc(p.status)}</div></div><div class="social">${p.repositoryUrl ? link(p.repositoryUrl, 'GitHub repository ↗', 'primary') : ''}${p.demoUrl ? link(p.demoUrl, 'Visit project ↗', 'line-link') : ''}${link('/doom/#' + p.slug, 'Open its exhibit in the Doom Universe', 'line-link')}</div>${screenshot}${sections.map(([title, value]) => block(title, Array.isArray(value) ? list(value) : value ? '<p>' + esc(value) + '</p>' : '')).join('')}${block('Technologies', p.technologies.map((t) => '<span class="tag">' + esc(t) + '</span>').join(''))}${block('Reported results', results)}<a class="next-case" href="${route(next)}">Next case study <strong>${esc(next.title.split(' — ')[0])} ↗</strong></a></article>`;
+  return `<article class="detail"><a class="back" href="/workshop/#work">← The workshop</a>${mono(esc(p.categories.join(' / ')))}<h1>${esc(p.title)}</h1><p class="lead">${esc(p.summary)}</p><div class="facts"><div>${mono('ROLE')}${esc(p.individualRole)}</div><div>${mono('STATUS')}${esc(p.status)}</div></div><div class="social">${p.repositoryUrl ? link(p.repositoryUrl, 'GitHub repository ↗', 'primary') : ''}${p.demoUrl ? link(p.demoUrl, 'Visit project ↗', 'line-link') : ''}${link('/doom/#' + p.slug, 'Open its exhibit in the Doom Universe', 'line-link')}</div>${screenshot}${sections.map(([title, value]) => block(title, Array.isArray(value) ? list(value) : value ? '<p>' + esc(value) + '</p>' : '')).join('')}${block('Technologies', p.technologies.map((t) => '<span class="tag">' + esc(t) + '</span>').join(''))}${block('Reported results', results)}<a class="next-case" href="${route(next)}">Next case study <strong>${esc(next.title.split(' — ')[0])} ↗</strong></a></article>`;
 }
 export function background(d) {
   const entries = (rows) =>
     safeRows(rows)
       .map((x) => `<article><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p></article>`)
       .join('');
-  return `<div class="detail cv"><a class="back" href="/#about">← The workshop</a>${mono('PROFESSIONAL BACKGROUND')}<h1>Mateos <em>Sharka.</em></h1><p class="lead">${esc(d.resume.summary)}</p><div class="social"><a class="primary" href="/media/mateos-sharka-portfolio-cv.pdf" download>Download portfolio CV ↓</a>${link('mailto:' + d.contact.email, 'Email Mateos ↗')}</div>${block('Education', entries(d.education))}${block('Experience', entries(d.experience))}${block(
+  return `<div class="detail cv"><a class="back" href="/workshop/#about">← The workshop</a>${mono('PROFESSIONAL BACKGROUND')}<h1>Mateos <em>Sharka.</em></h1><p class="lead">${esc(d.resume.summary)}</p><div class="social"><a class="primary" href="/media/mateos-sharka-portfolio-cv.pdf" download>Download portfolio CV ↓</a>${link('mailto:' + d.contact.email, 'Email Mateos ↗')}</div>${block('Education', entries(d.education))}${block('Experience', entries(d.experience))}${block(
     'Technical practice',
     safeRows(d.skills)
       .map(
@@ -53,7 +53,7 @@ export function when(date) {
 }
 export function research(d, stops) {
   const project_ = (r) => d.projects.find((p) => p.id === r.projectId);
-  return `<article class="detail research-page"><a class="back" href="/#research">← The laboratory</a><h1>Research</h1><p class="lead">Each entry states what it is, where it can be read, what it found and what I did. Nothing here is called published unless its publisher lists it.</p>${safeRows(
+  return `<article class="detail research-page"><a class="back" href="/workshop/#research">← The laboratory</a><h1>Research</h1><p class="lead">Each entry states what it is, where it can be read, what it found and what I did. Nothing here is called published unless its publisher lists it.</p>${safeRows(
     d.research,
   )
     .map((r) => {
@@ -71,7 +71,7 @@ export function research(d, stops) {
         .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`)
         .join('')}</dl><div class="paper-body"><h3>Abstract</h3><p>${esc(r.abstract)}</p><h3>Method</h3>${list(r.methodology)}<h3>Findings</h3>${list(r.findings)}<h3>My contribution</h3><p>${esc(r.contribution)}</p><p class="paper-links">${[
         ...(r.links || []).map(([t, h]) => link(h, t + ' ↗')),
-        link('/#' + stops[r.id], 'Open its instrument in the laboratory'),
+        link('/workshop/#' + stops[r.id], 'Open its instrument in the laboratory'),
         ...(p ? [link(route(p), 'Case study →')] : [link('/projects/agrosmart/', 'Venture profile →')]),
       ].join('')}</p></div></section>`;
     })
