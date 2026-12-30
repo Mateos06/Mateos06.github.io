@@ -64,8 +64,8 @@ h2.hand{font-size:clamp(46px,6.2vw,82px);text-wrap:balance}
 .facts{display:grid;gap:9px;margin-top:28px;font-size:16.5px}
 .facts div{display:grid;grid-template-columns:112px 1fr;gap:14px;padding-top:9px;border-top:1.3px solid #16161a24}
 .facts dt{color:var(--muted)}.facts dd{margin:0;font-weight:500}
-.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:112px}
-.big.hand{display:block;font-size:104px;line-height:.9;margin-bottom:12px}
+.numbers{display:grid;grid-template-columns:1fr 1.35fr 1fr 1fr;gap:34px;margin-top:112px}
+.big.hand{display:block;font-size:96px;line-height:.9;margin-bottom:12px}
 .numbers .later{display:block;max-width:15em;color:var(--muted);font-size:16px;line-height:1.45}
 .road{margin-top:92px}
 .stop{position:relative;display:grid;grid-template-columns:120px 34px minmax(0,1fr) 190px;column-gap:26px;padding-bottom:78px}
@@ -164,7 +164,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
  .hero>.bottle{width:68px;bottom:26px}.hero>.dip-note{right:26px;bottom:98px}
  .about{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "me" "text" "numbers";grid-template-rows:none;gap:0;padding-top:110px}.about-text{padding-top:44px;font-size:17px}
  .me{padding-top:78px}.me img{width:min(250px,72%);margin-inline:auto}.note{left:8px;top:34px;font-size:32px}
- .numbers{margin-top:96px;gap:54px 22px}.big.hand{font-size:84px}.facts div{grid-template-columns:96px 1fr}
+ .numbers{margin-top:96px;gap:54px 22px}.big.hand{font-size:72px}.facts div{grid-template-columns:96px 1fr}
  .road{margin-top:70px}.stop{display:flex;flex-direction:column;align-items:flex-start;padding:0 0 74px 14px}.stop-text{order:3}.year{padding:0;font-size:40px;margin-bottom:4px}.dot{position:absolute;left:-20px;top:13px;margin:0}.when{padding:0;margin-bottom:8px}.stop h3{font-size:41px}
  .prizes{margin-top:60px}.prize{grid-template-columns:104px minmax(0,1fr);gap:2px 12px;padding:15px 0 17px}.medal{grid-row:1/3;font-size:38px;padding-left:4px}.event{font-size:16.5px}.what{text-align:left;font-size:15px}
  .shelf{margin-top:70px;gap:52px;padding-left:8px}.drawers{grid-template-columns:minmax(0,1fr);gap:56px;margin-top:74px}

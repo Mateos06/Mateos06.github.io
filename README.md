@@ -23,7 +23,7 @@ npm test           # the browser suites, in a second terminal; needs desktop Chr
 
 | Suite | Slices |
 | --- | --- |
-| `node web/qa-profile.mjs` (front page and the ink transition) | `pen`, `play`, `cover`, `modes`, `routes` (`QA_ENGINE` and `QA_SIZE` narrow it; needs Playwright's Firefox and WebKit) |
+| `node web/qa-profile.mjs` (front page and the ink transition) | `pen`, `play`, `cover`, `modes`, `pages` (the project and record pages), `routes` (`QA_ENGINE` and `QA_SIZE` narrow it; needs Playwright's Firefox and WebKit) |
 | `node web/qa.mjs` (workshop) | `walk`, `exhibits`, `laboratory`, `phone`, `engines`, `faults`, `conditions`, `throttle` (run alone) |
 | `node web/qa-fortress.mjs` (Doom Universe and the crossing) | `walk`, `exhibits`, `phone`, `crossing`, `direct`, `slow`, `faults`, `engines` |
 
@@ -38,6 +38,7 @@ npm test           # the browser suites, in a second terminal; needs desktop Chr
 | `content/demos.json`, `content/doom.json` | Measured data behind the demonstrations, and the D.O.O.M. project's team, status and engine results. |
 | `web/build.mjs` | Builds the static routes and bundles. It checks media against `ASSET_REGISTRY.json` and writes `jarvis-config.json` and the offline `knowledge.json`. |
 | `web/profile/content.mjs`, `web/profile/page.mjs`, `web/profile/profile.css` | The front page: its words, its HTML and its styles. The facts follow the CV of December 2026. To change a project card, put a picture in `web/profile/work/` and edit its line in `WORK`. The portrait is `web/profile/props/portrait.webp` (a cut-out with a transparent background) and `face.webp` (square); the print beside the contact section is `web/profile/work/night.webp`. |
+| `web/details.mjs`, `web/pages/` | The project pages, `/portfolio/`, `/research/` and `/background/`: their HTML, `charts.mjs` (one drawing for each project), `play.mjs` (the controls that redraw it) and `pages.css`. The drawings use the same calculations as the Doom Universe, from `web/fortress-demos.mjs`. |
 | `web/profile/ink.mjs`, `web/profile/word.mjs` | The pen: the introduction, writing by scroll, ink colours, drawing, and the shape of the handwritten word. |
 | `web/cover.mjs` | The ink that covers the screen between the front page and the workshop. |
 | `web/journey-content.mjs`, `web/journey.mjs`, `web/journey.css` | The workshop page: stops, captions, record sheets, scrolling, Still mode, failure notices and the crossing. |

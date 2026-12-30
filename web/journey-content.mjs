@@ -1,4 +1,4 @@
-import { esc, link, safeRows, archive, work } from './layout.mjs';
+import { esc, link, safeRows } from './layout.mjs';
 import { exhibits, drawerModel } from './design.mjs';
 import { instruments, labData } from './lab-instruments.mjs';
 import { when } from './details.mjs';
@@ -55,4 +55,3 @@ export function journey(d,u,x){
   ${studies.map(([id])=>{const r=paper(d,id);return sheet(id,title(esc(r.title))+record(r)+link('/research/','All research'));}).join('')}
   <script type="application/json" id="journey-config">${JSON.stringify(config).replaceAll('<','\\u003c')}</script>`;
 }
-export function indexPage(d){return work(d)+archive(d);}

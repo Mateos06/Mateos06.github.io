@@ -72,8 +72,8 @@ A benchmark of spiking neural networks for the Albanian lek. Leaky integrate-and
 
 ### Findings
 
-- Five steps ahead, the hybrid spiking model had an error of 0.18710 ALL, against 0.19481 for AR(2).
-- Twenty steps ahead, the binary spiking model had 0.45104, against 0.46345 for AR(2).
+- 5 steps ahead, the hybrid spiking model had an error of 0.18710 ALL, against 0.19481 for AR(2).
+- 20 steps ahead, the binary spiking model had 0.45104, against 0.46345 for AR(2).
 - The ranking changes with seed, fold and horizon. No general advantage, speed gain or energy saving is claimed.
 - Adding European Central Bank data made the euro forecasts worse.
 
@@ -115,7 +115,7 @@ A study of whether White’s first move brings a measurable advantage. It draws 
 ### Findings
 
 - White’s weighted expected score was 51.776% (95% interval 51.653 to 51.899%).
-- Score differed across Black’s replies in 14 of 35 eligible cells.
+- Score differed across Black’s replies in 14/35 eligible cells.
 - The study is observational. It does not show that moving first causes the difference.
 
 ### Contribution
@@ -235,8 +235,8 @@ A comparison between a one-measurement rule and multivariate models for finding 
 
 ### Findings
 
-- Logistic regression found 41 of 42 malignant cases, with 5 false alarms.
-- The perimeter rule found 30 of 42, with 2 false alarms.
+- Logistic regression found 41/42 malignant cases, with 5 false alarms.
+- The perimeter rule found 30/42, with 2 false alarms.
 - There is no clinical validation. The result is educational.
 
 ### Contribution

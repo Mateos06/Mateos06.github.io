@@ -95,8 +95,8 @@ Research engineering contributor — statistical analysis, reproducibility and r
 - **Weighted White outright-win share: 49.533%** — Excludes draw half-points from the numerator; distinct from expected score.
 - **Replicates per final simulation procedure: 10,000** — Recorded random seed 202503; Monte Carlo floor 1/10001.
 - **Final scientific figures: 11** — Final analysis set, exported in PNG/PDF; legacy figures are separate.
-- **H2 score-spread rejections: 14 of 35 eligible cells** — Separate BH correction; observational reply associations.
-- **H2 W/D/B distribution rejections: 15 of 35 eligible cells** — Separate BH family from score-spread tests.
+- **H2 score-spread rejections: 14/35 eligible cells** — Separate BH correction; observational reply associations.
+- **H2 W/D/B distribution rejections: 15/35 eligible cells** — Separate BH family from score-spread tests.
 
 **Technologies:** Python, NumPy, pandas, SciPy, Patsy, Matplotlib, Seaborn, PyArrow, Parquet, Jupyter Notebook, Requests, Zstandard, lxml, python-dotenv, pytest, nbclient, tabulate, MkDocs, Material for MkDocs, Markdown, pymdown-extensions, GitHub Pages, JavaScript
 
@@ -372,7 +372,7 @@ Prepare attributable educational text and investigate preprocessing behavior bef
 
 ### Approach and implementation
 
-Twenty English documents preserve source metadata and time-sensitivity notes; three notebooks compare NLP methods and explain errors.
+20 English documents preserve source metadata and time-sensitivity notes; 3 notebooks compare NLP methods and explain errors.
 
 ### Mateos’s role
 
@@ -399,15 +399,15 @@ Repository implementation contributor
 
 **ID:** `paradigmcart` · **Categories:** Software Engineering, Programming Paradigms · **Status:** Portfolio prototype / research implementation
 
-Four independent JavaScript shopping-cart engines with a shared contract for comparing programming paradigms and output consistency.
+4 independent JavaScript shopping-cart engines with a shared contract for comparing programming paradigms and output consistency.
 
 ### Problem and objective
 
-Solve one cart/discount specification with four programming styles and compare their behavior.
+Solve one cart/discount specification with 4 programming styles and compare their behavior.
 
 ### Approach and implementation
 
-A selected engine updates state; all four engines summarize the same cart so shared requirements and consistency can be inspected.
+A selected engine updates state; all 4 engines summarize the same cart so shared requirements and consistency can be inspected.
 
 ### Mateos’s role
 
@@ -518,7 +518,7 @@ Research contributor
 
 ### Pooled historical EUR/ALL mean absolute error (ALL)
 
-| Model | Five observations | Twenty observations |
+| Model | 5 observations | 20 observations |
 | --- | --- | --- |
 | AR(2) | 0.19481 | 0.46345 |
 | Binary LIF | 0.18772 | 0.45104 |

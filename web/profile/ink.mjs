@@ -142,7 +142,7 @@ function build() {
   const heading = (id, opts) => { const s = $('#' + id), h = $('h2', s), on = toggle(s, 'on'); thread('thread-' + id, left(lines(h)[0]), { lane, ...opts }); return write('write-' + id, h, (t) => on(t >= .35)); };
   // Who: the heading, a note with an arrow to the photo, a line down past the photo to the ground it stands on, four numbers.
   heading('about');
-  const me = place($('.me img')), note = write('note', $('.note'))[0], nose = phone ? [me.x + me.w * .27, me.y + me.w * .3] : [me.x + me.w * .3, me.y + me.w * .3];
+  const me = place($('.me img')), note = write('note', $('.note'))[0], nose = phone ? [me.x + me.w * .33, me.y + me.w * .26] : [me.x + me.w * .35, me.y + me.w * .26];
   move('nod-to', [note.end + 6, note.mid + 4]); line('nod', curve([[note.end + 6, note.mid + 4], [note.end + 34, note.mid + 10], [nose[0] - 14, nose[1] - 40], nose], 3)); move('nod-head-to', [nose[0] - 15, nose[1] - 7]); line('nod-head', [[nose[0] - 15, nose[1] - 7], nose, [nose[0] + 5, nose[1] - 17]]);
   const side = Math.min(W - 8, me.r + (phone ? 16 : 22)), floor = me.b + 7; move('past-to', [me.x + me.w * .8, me.y + 6]);
   line('past', curve([[me.x + me.w * .8, me.y + 6], [me.r - 4, me.y + me.w * .2], [side, me.y + me.h * .34], [side - 7, me.y + me.h * .62], [side + 3, me.b - 60], [me.r + 3, floor - 4]], 4), { falls: true });
@@ -197,14 +197,15 @@ function build() {
   const sheet = place($('.sheet')); leave('toolbox-end', '.drawers', phone ? 46 : 380); heading('cv');
   const get = place($('.cv-links .pill')), words = place($('.cv-text')), aim = [get.x + get.w * .5, get.y - 14], away = [at[0] + 10, at[1] + 6]; move('get-to', away); line('get', curve([away, [mix(away[0], aim[0], .3) + 40, mix(away[1], aim[1], .35)], [aim[0] + 26, mix(away[1], aim[1], .66)], aim], 3)); move('get-head-to', [aim[0] - 9, aim[1] - 14]); line('get-head', [[aim[0] - 9, aim[1] - 14], aim, [aim[0] + 14, aim[1] - 10]]);
   const night = $('.night'), base = phone ? place(night).b + 14 : Math.max(sheet.b, words.b), bye = $('#contact h2'), hello = lines(bye)[0]; move('cv-end', phone ? [W - 9, get.cy] : [words.x + 150, words.b + 18]);
-  thread('thread-contact', left(hello), phone ? { via: [[W - 7, mix(get.cy, base, .5)], [W - 11, base + 10], [W * .5, base + 62]] } : {}); const seen = toggle(night, 'on'); pieces.at(-1).during = (t) => seen(t > .3);
+  thread('thread-contact', left(hello), phone ? { via: [[W - 7, mix(get.cy, base, .5)], [W - 11, base + 10], [W * .5, base + 36]] } : {}); const seen = toggle(night, 'on'); pieces.at(-1).during = (t) => seen(t > .3);
   const on = toggle($('#contact'), 'on'); write('write-contact', bye, (t) => on(t >= .35));
   const b = place($('.hello .pill')), tip = [b.cx + b.w * .22, b.y - 27], s = [at[0] + 10, at[1] + 2], swing = clamp(Math.max(s[0], tip[0]) + 54, 0, W - 14);
   move('arrow-to', s); line('arrow', curve([s, [mix(s[0], swing, .8), mix(s[1], tip[1], .22)], [mix(tip[0], swing, .55), mix(s[1], tip[1], .68)], tip], 3)); move('arrow-head-to', [tip[0] - 7, tip[1] - 15]); line('arrow-head', [[tip[0] - 7, tip[1] - 15], tip, [tip[0] + 16, tip[1] - 8]]);
   const loop = ring(b.cx, b.cy, b.w / 2 + (phone ? 13 : 24), b.h / 2 + 15, -1.1, 2); move('hello-to', loop[0]); line('hello', loop);
-  const beside = b.r + 190 < W, hx = beside ? b.r + 74 : W / 2 - 42, hy = beside ? b.cy : b.b + 74, q = 1.15;
-  const heart = Array.from({ length: 90 }, (_, i) => { const a = i / 89 * 2.04 * Math.PI; return [hx + 16 * q * Math.sin(a) ** 3, hy - q * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a))]; });
-  const home = place($('#contact')), press = toggle(seal, 'on'); seal.style.left = hx + 78 - 38 - home.x + 'px'; seal.style.top = hy - 40 - home.y + 'px'; move('heart-to', heart[0]); line('heart', heart, { during: (t) => press(t >= .98) });
+  const beside = b.r + 190 < W, hx = beside ? b.r + 74 : W / 2 + 62, hy = beside ? b.cy : b.b + 74, q = 1.15;
+  // A paper plane, folded in one stroke: the message is on its way. On phones it lands right of the seal, so the resting pen leaves the button free.
+  const folds = [[-6, 5], [27, -19], [-25, -5], [-6, 5], [3, 22], [27, -19]], plane = folds.slice(1).flatMap((b, i) => Array.from({ length: 14 }, (_, j) => [hx + q * mix(folds[i][0], b[0], (j + (i ? 1 : 0)) / (i ? 14 : 13)), hy + q * mix(folds[i][1], b[1], (j + (i ? 1 : 0)) / (i ? 14 : 13))]));
+  const home = place($('#contact')), press = toggle(seal, 'on'); seal.style.left = hx + (beside ? 78 : -84) - 38 - home.x + 'px'; seal.style.top = hy - 40 - home.y + 'px'; move('plane-to', plane[0]); line('plane', plane, { during: (t) => press(t >= .98) });
   // Lay the pieces end to end along the scroll.
   // Headings, circles and icons cost more scroll than they are tall, so the pen falls behind there. Each long line down then ends
   // exactly level with its place on the page: faster than the scroll when the pen is late, slower when it is early.
@@ -244,7 +245,7 @@ function startIntro() {
   const row = lines(hi)[0], a = tilted(loops(row, 0)), z = tilted(loops(row, 1)), edge = (k, i) => inWord(samples[k].p.at(i)), from = [W + 130, a[1] - 90];
   const up = (p) => ({ p, down: false }), draw = (k, t) => ({ p: inWord(strokeTo(k, t)), down: true }), hop = (s, p, q, arc) => [s, (t) => up(travel(p, q, t, arc))];
   at = from; set(from);
-  intro = sequence([hop(.7, from, a, 40), [1.1, (t) => { letters(row, t); return { p: tilted(loops(row, t)), down: true }; }], hop(.45, z, edge('main', 0)), [3.3, (t) => draw('main', t)], hop(.22, edge('main', -1), edge('cross', 0)), [.35, (t) => draw('cross', t)], hop(.22, edge('cross', -1), edge('dot', 0)), [.12, (t) => draw('dot', t)], hop(.22, edge('dot', -1), edge('swoosh', 0)), [1, (t) => draw('swoosh', t)]]);
+  intro = sequence([hop(.7, from, a, 40), [1.1, (t) => { letters(row, t); return { p: tilted(loops(row, t)), down: true }; }], hop(.45, z, edge('cap', 0)), [.7, (t) => draw('cap', t)], hop(.2, edge('cap', -1), edge('main', 0)), [3, (t) => draw('main', t)], hop(.22, edge('main', -1), edge('cross', 0)), [.35, (t) => draw('cross', t)], hop(.22, edge('cross', -1), edge('dot', 0)), [.12, (t) => draw('dot', t)], hop(.22, edge('dot', -1), edge('swoosh', 0)), [1, (t) => draw('swoosh', t)]]);
 }
 const image = (name) => { const i = new Image(); i.src = `/profile/props/bottle-${name}.webp`; return i; };
 function dressBottle() { $('img', bottle).src = image(INKS[ink][0]).src; const m = points.bottle, r = $('.ring', bottle); r.style.top = m.ink.c[1] / m.height * 100 + '%'; r.style.left = m.ink.c[0] / m.width * 100 + '%'; r.style.width = m.ink.rx / m.width * 150 + '%'; r.style.height = m.ink.ry / m.height * 150 + '%'; }

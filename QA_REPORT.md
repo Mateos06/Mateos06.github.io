@@ -6,6 +6,18 @@ Environment: Windows 11, Chrome 159.0.8154.59 (ANGLE/D3D11, RTX 3050 laptop GPU)
 
 Evidence: [workshop results](asset-sources/site-qa/2026-12-23/workshop.json) · [fortress results](asset-sources/site-qa/2026-12-23/fortress.json) · [external links](asset-sources/site-qa/2026-12-23/external-links.txt) · screenshots: [entrance](asset-sources/site-qa/2026-12-23/workshop-entrance.jpg), [reactor charged](asset-sources/site-qa/2026-12-23/workshop-charge.jpg), [the mask](asset-sources/site-qa/2026-12-23/workshop-work.jpg), [laboratory](asset-sources/site-qa/2026-12-23/workshop-tei-snn-study.jpg), [phone laboratory](asset-sources/site-qa/2026-12-23/workshop-phone-tei-snn-study.jpg), [crossing](asset-sources/site-qa/2026-12-23/crossing-1.jpg), [fortress hall](asset-sources/site-qa/2026-12-23/fortress-hall.jpg), [D.O.O.M. exhibit](asset-sources/site-qa/2026-12-23/fortress-doom.jpg), [throne](asset-sources/site-qa/2026-12-23/fortress-throne.jpg), [phone exhibit](asset-sources/site-qa/2026-12-23/fortress-phone-graft.jpg)
 
+## Redesigned project pages — 29 December 2026
+
+The project, research and background pages now share the front page's paper and ink. Every link opens in the same window.
+
+| Area | Result |
+| --- | --- |
+| Project and record pages | 18 pages at 1440 and 360 px: no axe findings (WCAG 2.1 A and AA), no sideways scroll, no link that opens a new window. |
+| Drawings | 132 slider and button moves each changed the page, with no invalid values. The drawing is also there without JavaScript. |
+| Links | A project card opens in the same window, and Back returns to the same place on the front page. |
+| External links | 30 of 33 answered with HTTP 200. LinkedIn (999) and the World Bank (403) refuse automated requests. **Graft's live demo (`graft-560i.onrender.com`) did not answer within 100 seconds.** |
+| Not tested | Physical phones, Safari itself, and screen readers. |
+
 ## Front page and new addresses — 27 December 2026
 
 The front page is new, and the workshop moved from `/` to `/workshop/`. `npm run check` passes, and so do all 16 earlier browser slices at the new address and the five slices of `web/qa-profile.mjs`.

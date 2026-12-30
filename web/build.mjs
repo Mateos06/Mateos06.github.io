@@ -2,8 +2,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { build, transform } from 'esbuild';
 import { page, route, safeRows, esc } from './layout.mjs';
-import { journey, indexPage, studies, stations } from './journey-content.mjs';
-import { project, background, research } from './details.mjs';
+import { journey, studies, stations } from './journey-content.mjs';
+import { project, background, research, index } from './details.mjs';
 import { fortress } from './fortress-content.mjs';
 import { profile } from './profile/page.mjs';
 import { WORK } from './profile/content.mjs';
@@ -82,6 +82,7 @@ for (const f of ['draco_wasm_wrapper.js', 'draco_decoder.wasm', 'draco_decoder.j
 await copy('CNAME', '/CNAME');
 await copy('web/site.css', '/site.css');
 await copy('web/journey.css','/journey.css');
+await copy('web/pages/pages.css','/pages.css');
 await copy('web/fortress.css','/fortress.css');
 // The Worker address is public, not a secret; the provider key lives only in the Worker. JARVIS_ENDPOINT can override it.
 const endpoint=process.env.JARVIS_ENDPOINT?.trim()||'https://mateos-workshop-jarvis.mateossharka.workers.dev/api/jarvis';
@@ -159,80 +160,33 @@ await html(
   true,
 );
 await html('/doom/','Doom Universe: projects — Mateos Sharka',universe.lead,fortress(data,doom,universe,demoData),{'@type':'CollectionPage',name:'Doom Universe: the projects of Mateos Sharka',description:universe.lead,hasPart:universe.chambers.flatMap(c=>c.exhibits).map(id=>({'@type':'CreativeWork',name:universe.exhibits[id].name}))},false,true);
-await html('/portfolio/', 'Portfolio index — Mateos Sharka', data.biography.short,indexPage(data),{'@type':'CollectionPage',name:'Portfolio index'});
-for (const [i, p] of projects.entries())
-  await html(
-    route(p),
-    p.title + ' — Mateos Sharka',
-    p.summary,
-    project(p, projects[(i + 1) % projects.length], safeRows(data.assets).filter(
-      (asset) => asset.type === 'Application screenshot' && asset.path && p.mediaReferences?.includes(asset.id),
-    )),
-    {
-      '@type': 'CreativeWork',
-      name: p.title,
-      description: p.summary,
-      contributor: { '@type': 'Person', name: 'Mateos Sharka' },
-      url: data.contact.website + route(p),
-    },
-  );
+// One short page for every project: the case studies, the venture and the collaborations.
 const venture = data.entrepreneurship.find((p) => p.id === 'venture-agrosmart'),
-  collaborations = safeRows(data.collaborations);
-for (const note of [
-  {
-    slug: 'agrosmart',
-    title: venture.title,
-    summary: venture.summary,
-    role: 'Co-founder & AI Developer',
-    detail: venture.details[0],
-    result: venture.details.at(-1).replace('Supplied recognition: ', ''),
-    url: venture.websiteUrl,
-    source: 'AgroSmart website',
-    extra: venture.prototypeUrl,
-  },
-  ...collaborations.map((v) => ({
-    slug: v.slug,
-    title: v.title,
-    summary: v.summary,
-    role: v.individualRole,
-    heading: v.team ? 'Team' : 'What it does',
-    detail: v.team,
-    details: v.details,
-    status: v.status,
-    technologies: v.technologies,
-    result: v.recognition,
-    url: data.sources[v.sources[0]].url,
-    source: 'Team announcement by Mateos',
-  })),
-]) {
-  const body =
-    '<article class="detail"><a class="back" href="/workshop/#work">← The workshop</a><div class="label">VENTURES & COLLABORATIONS</div><h1>' +
-    esc(note.title) +
-    '</h1><p class="lead">' +
-    esc(note.summary) +
-    '</p><div class="facts"><div><div class="label">ROLE</div>' +
-    esc(note.role) +
-    '</div><div><div class="label">RECOGNITION</div>' +
-    esc(note.result) +
-    '</div>' +
-    (note.status ? '<div><div class="label">STATUS</div>' + esc(note.status) + '</div>' : '') +
-    '</div><section class="detail-row"><h2>' +
-    (note.heading || 'Product direction') +
-    '</h2>' +
-    (note.details ? '<ul>' + note.details.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul>' : '<p>' + esc(note.detail) + '</p>') +
-    '</section>' +
-    (note.technologies ? '<section class="detail-row"><h2>Built with</h2><p>' + esc(note.technologies.join(', ')) + '</p></section>' : '') +
-    '<div class="social">' +
-    (universe.exhibits[note.slug] ? '<a class="line-link" href="/doom/#' + note.slug + '">Open its exhibit in the Doom Universe</a>' : '') +
-    (note.url ? '<a class="line-link" href="' + esc(note.url) + '">' + esc(note.source) + ' ↗</a>' : '') +
-    (note.extra ? '<a href="' + esc(note.extra) + '">Visit prototype ↗</a>' : '') +
-    '</div></article>';
-  await html('/projects/' + note.slug + '/', note.title + ' — Mateos Sharka', note.summary, body, {
-    '@type': 'CreativeWork',
-    name: note.title,
-    contributor: { '@type': 'Person', name: 'Mateos Sharka' },
-  });
-}
+  collaborations = safeRows(data.collaborations),
+  drawings = { ...demoData, doom: doom.run },
+  live = { 'white-lies': 'Research website ↗' };
+const everything = [
+  ...projects.map((p) => ({ slug: p.slug, name: universe.exhibits[p.slug].name, kicker: p.categories.slice(0, 3).join(' / '), p, tech: p.technologies.slice(0, 10), description: p.summary, links: [[p.repositoryUrl, 'GitHub repository ↗'], [p.demoUrl, live[p.slug] || 'Live project ↗']] })),
+  { slug: 'agrosmart', name: venture.title, kicker: 'Venture', tech: ['Vision-language model', 'Supplier ranking', 'AI assistant'], description: venture.summary, links: [[venture.websiteUrl, 'Visit AgroSmart ↗'], [venture.prototypeUrl, 'Prototype ↗'], ['/research/#research-agrosmart-journal', 'Papers']] },
+  ...collaborations.map((v) => ({ slug: v.slug, name: v.title, kicker: 'Team project', tech: v.technologies || ['Weather data', 'Satellite data', 'Geospatial data'], description: v.summary, x: universe.exhibits[v.slug] || { line: v.summary, role: v.individualRole, award: '2nd place', architecture: v.details.slice(1), contribution: `${v.individualRole}. ${v.details[0]}`, results: [['2nd place', v.recognition.replace('Second place at ', '')], ['7', 'levels of access'], ['MVP', 'a working prototype']] }, links: [[data.sources[v.sources[0]].url, 'Team announcement ↗']] })),
+].map((q) => ({ x: universe.exhibits[q.slug], data: drawings[q.slug], ...q }));
+const order = (q) => { const i = WORK.findIndex((w) => w.id === q.slug); return i < 0 ? 99 : i; };
+everything.sort((a, b) => order(a) - order(b));
+await html('/portfolio/', 'All projects — Mateos Sharka', data.biography.short, index(data, everything), { '@type': 'CollectionPage', name: 'All projects' });
+for (const [i, q] of everything.entries())
+  await html(
+    '/projects/' + q.slug + '/',
+    (q.p?.title || q.name) + ' — Mateos Sharka',
+    q.description,
+    project({
+      ...q,
+      next: everything[(i + 1) % everything.length],
+      demos: drawings,
+      links: [...q.links.filter(([h]) => h), ...(universe.exhibits[q.slug] ? [['/doom/#' + q.slug, 'See it in 3D']] : [])].map(([h, t]) => [t, h]),
+      media: safeRows(data.assets).filter((a) => a.type === 'Application screenshot' && a.path && q.p?.mediaReferences?.includes(a.id)),
+    }),
+    { '@type': 'CreativeWork', name: q.name, description: q.description, contributor: { '@type': 'Person', name: 'Mateos Sharka' }, url: data.contact.website + '/projects/' + q.slug + '/' },
+  );
 await html(
   '/background/',
   'Professional background — Mateos Sharka',
@@ -244,7 +198,7 @@ await html(
   '/research/',
   'Research — Mateos Sharka',
   'Papers, reports and studies by Mateos Sharka, each with its status, method, findings and individual contribution.',
-  research(data, Object.fromEntries(studies)),
+  research(data, Object.fromEntries(studies), universe, drawings),
   { '@type': 'CollectionPage', name: 'Research' },
 );
 await write(
@@ -254,7 +208,7 @@ await write(
     description: 'Return to the front page.',
     path: '/',
     data: {},
-    body: '<section class="detail"><h1>Page not found.</h1><a href="/" class="primary">Return to the front page →</a></section>',
+    body: '<section class="case"><h1 class="hand">Page not found</h1><p class="lead">That page isn’t here. The rest of my work is.</p><div class="actions"><a href="/" class="pill">Go to the front page</a><a href="/portfolio/" class="pill ghost">See all projects</a></div></section>',
   }),
 );
 await write(

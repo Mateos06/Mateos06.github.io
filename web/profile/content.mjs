@@ -1,7 +1,7 @@
 // Everything the front page says about Mateos, taken from the CV of December 2026. Contact details come from content/portfolio.json.
 // To change a project card: put a 960 × 600 picture in web/profile/work/ and edit its line in WORK.
 export const ME={
-  name:'mateos',
+  name:'Mateos',
   role:'AI & Machine Learning Engineer',
   headline:'I turn data into <em>practical</em> systems.',
   subline:'Third-year AI student and AADF National Scholar in Tirana. I build machine learning and LLM applications, and I’m open to internships and junior roles.',
@@ -13,18 +13,18 @@ export const ME={
   facts:[['Based in','Tirana, Albania'],['Languages','Albanian (native), English B2, reading C1'],['Looking for','Internships and junior roles in AI and machine learning']],
 };
 export const NUMBERS=[
-  ['4','first places in hackathons and startup competitions'],
-  ['8.9','GPA out of 10, in the top 1% of my cohort'],
-  ['2','co-authored papers on AI in agriculture'],
-  ['14','projects to walk through in the 3D workshop'],
+  ['4','First places in hackathons and startup competitions'],
+  ['8.9/10','GPA, in the top 1% of my cohort'],
+  ['2','Co-authored papers on AI in agriculture'],
+  ['14','Projects to walk through in the 3D workshop'],
 ];
 // The road, oldest first.
 export const ROAD=[
-  {from:'2021',when:'Sep 2021 – Jun 2024',kind:'Education',title:'High school diploma',place:'“Zyber Sharka” High School, Lushnje',lines:['Graduated top of my class with a GPA of 10 out of 10.','The Municipality of Lushnje awarded me a Certificate of Appreciation for academic results.']},
-  {from:'2024',when:'Oct 2024 – Jun 2027, expected',kind:'Education',title:'BSc in Artificial Intelligence',place:'Metropolitan University of Tirana',lines:['GPA 8.9 out of 10, top 1% of the cohort.','Statistics, linear algebra, data structures and databases, applied in AI projects and research.']},
+  {from:'2021',when:'Sep 2021 – Jun 2024',kind:'Education',title:'High school diploma',place:'“Zyber Sharka” High School, Lushnje',lines:['Graduated top of my class with a GPA of 10/10.','The Municipality of Lushnje awarded me a Certificate of Appreciation for academic results.']},
+  {from:'2024',when:'Oct 2024 – Jun 2027, expected',kind:'Education',title:'BSc in Artificial Intelligence',place:'Metropolitan University of Tirana',lines:['GPA 8.9/10, top 1% of the cohort.','Statistics, linear algebra, data structures and databases, applied in AI projects and research.']},
   {from:'2025',when:'Jan 2025 – Sep 2025',kind:'Experience',title:'Robotics mentor',place:'RoboTech',lines:['Mentored student teams building sensor-driven and AI-enabled robots, with hands-on hardware and software debugging.']},
   {from:'2025',when:'Oct 2025 – present',kind:'Experience',title:'Robotics team leader',place:'RoboTech, Metropolitan University of Tirana',lines:['Lead a team of mentors: weekly planning, task allocation and technical milestones.','Teach workshops in programming, electronics and microcontrollers, and coach teams for demos and juries.']},
-  {from:'2026',when:'Oct 2026 – Jun 2027, expected',kind:'Education',title:'Machine learning specialization',place:'Holberton School Albania, AADF National Scholarship',lines:['Nine months of projects in machine learning, deep learning, retrieval-augmented generation, agentic AI and production workflows.']},
+  {from:'2026',when:'Oct 2026 – Jun 2027, expected',kind:'Education',title:'Machine learning specialization',place:'Holberton School Albania, AADF National Scholarship',lines:['9 months of projects in machine learning, deep learning, retrieval-augmented generation, agentic AI and production workflows.']},
 ];
 export const AWARDS=[
   ['1st','Engineering Albania Student Hackathon 2026','Graft'],
@@ -50,7 +50,7 @@ export const TOOLBOX=[
   ['Courses, 2026',['OpenAI API and MCP Development','Neural Networks','Machine Learning','DevSecOps','SQL for Data Analysis','Git']],
   ['Beyond code',['First aid volunteer, Albanian Red Cross, since June 2024','Cambridge English: First (FCE)']],
 ];
-export const CV={file:'/media/mateos-sharka-portfolio-cv.pdf',name:'Mateos-Sharka-CV.pdf',heading:'The same story, on two pages.',line:'For printing, forwarding or reading later. PDF, 69 KB.'};
+export const CV={file:'/media/mateos-sharka-portfolio-cv.pdf',name:'Mateos-Sharka-CV.pdf',heading:'The same story, on 2 pages.',line:'For printing, forwarding or reading later. PDF, 69 KB.'};
 export const STEPS=[
   {title:'Talk',icon:'talk',line:'What decision should this support, and what would count as being wrong?'},
   {title:'Sketch',icon:'sketch',line:'A simple baseline first, then the smallest experiment that could beat it.'},
@@ -61,7 +61,7 @@ export const STEPS=[
 export const WORK=[
   {id:'graft',name:'Graft',won:'1st place',role:'AI Developer, Team K',line:'AI-assisted onboarding. I built the agent panel and the chat, whose citations are checked against the source text.',image:'graft.svg',kind:'drawing',demo:false},
   {id:'kantora',name:'Kantora',won:'1st place',role:'Tech Lead Developer, Team Vanguard',line:'A construction platform with role-based workflows and dashboards for time, cost and quality. I led its 3D building concept.',image:'kantora.svg',kind:'drawing',demo:false},
-  {id:'vroyt',name:'VROYT',won:'1st place',role:'AI and Geospatial Developer, Team Offscript',line:'A prototype that maps Albania’s daily wildfire risk from weather, terrain and vegetation.',image:'vroyt.svg',kind:'drawing',demo:false},
+  {id:'vroyt',name:'VROYT',won:'1st place',role:'AI and Geospatial Developer, Team OFFSCRIPT',line:'A prototype that maps Albania’s daily wildfire risk from weather, terrain and vegetation.',image:'vroyt.svg',kind:'drawing',demo:false},
   {id:'agrosmart',name:'AgroSmart',won:'1st place',role:'Co-founder and AI Developer',line:'A platform in development for Albanian farmers: crop-disease diagnosis, treatment guidance and market prices.',image:'agrosmart.jpg',kind:'photo',demo:false},
   {id:'energyshield',name:'EnergyShield AI',won:'Finalist',role:'Solo developer',line:'Ranks electricity customers for inspection. In a benchmark sample, 70% of its top tenth were real cases, against 32% overall.',image:'energyshield.svg',kind:'drawing',demo:false},
   {id:'white-lies',name:'White Lies',role:'Statistics and research pipeline',line:'Does moving first really matter in chess? A reproducible study of 836,070 games.',image:'white-lies.jpg',kind:'photo',demo:false},

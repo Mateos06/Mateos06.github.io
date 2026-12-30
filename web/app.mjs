@@ -8,5 +8,6 @@ if(menu){
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!list.hidden){close();menu.focus();}});
 }
 const chat=$('#guide')&&mountJarvis(state=>window.dispatchEvent(new CustomEvent('jarvis-state',{detail:state})));
+if($('[data-play]'))import('./pages/play.mjs');
 if($('#journey'))import('./journey.mjs').then(m=>m.start(chat));
 if($('#fortress')&&!$('#journey'))import('./fortress-ui.mjs').then(m=>m.mount());

@@ -82,7 +82,7 @@
     {
       "id": "education-holberton",
       "title": "Machine Learning Specialization — Holberton School Albania",
-      "summary": "October 2026–June 2027, expected. Nine-month project-based specialization; AADF National Scholarship recipient.",
+      "summary": "October 2026–June 2027, expected. 9-month project-based specialization; AADF National Scholarship recipient.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -344,7 +344,7 @@
           "label": "H2 score-spread rejections",
           "value": 14,
           "unit": "cells",
-          "display": "14 of 35 eligible cells",
+          "display": "14/35 eligible cells",
           "context": "Separate BH correction; observational reply associations.",
           "sources": [
             "wl-report",
@@ -357,7 +357,7 @@
           "label": "H2 W/D/B distribution rejections",
           "value": 15,
           "unit": "cells",
-          "display": "15 of 35 eligible cells",
+          "display": "15/35 eligible cells",
           "context": "Separate BH family from score-spread tests.",
           "sources": [
             "wl-report",
@@ -740,7 +740,7 @@
       "status": "Portfolio prototype / research implementation",
       "featured": false,
       "problem": "Prepare attributable educational text and investigate preprocessing behavior before building search or a chatbot.",
-      "description": "Twenty English documents preserve source metadata and time-sensitivity notes; three notebooks compare NLP methods and explain errors.",
+      "description": "20 English documents preserve source metadata and time-sensitivity notes; 3 notebooks compare NLP methods and explain errors.",
       "limitations": [
         "The project is not an official university information service.",
         "TF-IDF/BM25 search, autocomplete and a grounded chatbot are future work in the reviewed README.",
@@ -750,7 +750,7 @@
     {
       "id": "paradigmcart",
       "title": "ParadigmCart",
-      "summary": "Four independent JavaScript shopping-cart engines with a shared contract for comparing programming paradigms and output consistency.",
+      "summary": "4 independent JavaScript shopping-cart engines with a shared contract for comparing programming paradigms and output consistency.",
       "publicationApproval": "approved",
       "verificationStatus": "Mateos-supplied role and reviewed repository evidence; individual scope stated in contributions",
       "sources": [
@@ -777,8 +777,8 @@
       "repositoryUrl": "https://github.com/Mateos06/ParadigmCart",
       "status": "Portfolio prototype / research implementation",
       "featured": false,
-      "problem": "Solve one cart/discount specification with four programming styles and compare their behavior.",
-      "description": "A selected engine updates state; all four engines summarize the same cart so shared requirements and consistency can be inspected.",
+      "problem": "Solve one cart/discount specification with 4 programming styles and compare their behavior.",
+      "description": "A selected engine updates state; all 4 engines summarize the same cart so shared requirements and consistency can be inspected.",
       "limitations": [
         "A supporting engineering project, rather than an AI/ML project."
       ],
@@ -890,11 +890,11 @@
         "horizons": [
           {
             "id": "h5",
-            "label": "Five observations"
+            "label": "5 observations"
           },
           {
             "id": "h20",
-            "label": "Twenty observations"
+            "label": "20 observations"
           }
         ],
         "models": [
@@ -1077,8 +1077,8 @@
         "A prospective test was locked before the target dates and had not been scored in v0.4."
       ],
       "findings": [
-        "Five steps ahead, the hybrid spiking model had an error of 0.18710 ALL, against 0.19481 for AR(2).",
-        "Twenty steps ahead, the binary spiking model had 0.45104, against 0.46345 for AR(2).",
+        "5 steps ahead, the hybrid spiking model had an error of 0.18710 ALL, against 0.19481 for AR(2).",
+        "20 steps ahead, the binary spiking model had 0.45104, against 0.46345 for AR(2).",
         "The ranking changes with seed, fold and horizon. No general advantage, speed gain or energy saving is claimed.",
         "Adding European Central Bank data made the euro forecasts worse."
       ],
@@ -1145,7 +1145,7 @@
       ],
       "findings": [
         "White’s weighted expected score was 51.776% (95% interval 51.653 to 51.899%).",
-        "Score differed across Black’s replies in 14 of 35 eligible cells.",
+        "Score differed across Black’s replies in 14/35 eligible cells.",
         "The study is observational. It does not show that moving first causes the difference."
       ],
       "contribution": "Statistical analysis, the reproducible pipeline and its tests, the notebook, the final figures and the research website tooling. The study is shared work with Blevis Allushi, Shpëtim Shabanaj and Sarita Koci.",
@@ -1289,8 +1289,8 @@
         "One comparison on 114 held-out cases."
       ],
       "findings": [
-        "Logistic regression found 41 of 42 malignant cases, with 5 false alarms.",
-        "The perimeter rule found 30 of 42, with 2 false alarms.",
+        "Logistic regression found 41/42 malignant cases, with 5 false alarms.",
+        "The perimeter rule found 30/42, with 2 false alarms.",
         "There is no clinical validation. The result is educational."
       ],
       "contribution": "The notebook, the reproducible poster script and the data files. Results are reported for the team.",
@@ -1372,7 +1372,7 @@
         "upgrade-brief"
       ],
       "details": [
-        "Seven tools are in development: observation notes, AI-assisted symptom review, questions for a specialist, product comparison, supplier discovery, farm documents and an assistant.",
+        "7 tools are in development: observation notes, AI-assisted symptom review, questions for a specialist, product comparison, supplier discovery, farm documents and an assistant.",
         "Built for farmers and agricultural supply centres. The platform is still being developed.",
         "Recognition: first place, Best Idea & Implementation, at the Student StartUp Competition 2026, and the Highest Growth Potential Award at Startup City 8.",
         "A conference paper on the system was in the programme of the 6th ICITTBT in June 2026."
@@ -2098,7 +2098,7 @@
     {
       "id": "cert-linkedin-1",
       "title": "DevOps Foundations: DevSecOps",
-      "summary": "LinkedIn Learning, 2026-06.",
+      "summary": "LinkedIn Learning, June 2026.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -2111,7 +2111,7 @@
     {
       "id": "cert-linkedin-2",
       "title": "OpenAI API and MCP Development",
-      "summary": "LinkedIn Learning, 2026-06.",
+      "summary": "LinkedIn Learning, June 2026.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -2124,7 +2124,7 @@
     {
       "id": "cert-linkedin-3",
       "title": "Power BI for Finance",
-      "summary": "LinkedIn Learning, 2026-06.",
+      "summary": "LinkedIn Learning, June 2026.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -2137,7 +2137,7 @@
     {
       "id": "cert-linkedin-4",
       "title": "SQL for Data Analysis",
-      "summary": "LinkedIn Learning, 2026-06.",
+      "summary": "LinkedIn Learning, June 2026.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -2150,7 +2150,7 @@
     {
       "id": "cert-linkedin-5",
       "title": "Learning Data Analytics: 1 Foundations",
-      "summary": "LinkedIn Learning, 2026-06.",
+      "summary": "LinkedIn Learning, June 2026.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -2163,7 +2163,7 @@
     {
       "id": "cert-linkedin-6",
       "title": "Git Essential Training",
-      "summary": "LinkedIn Learning, 2026-06.",
+      "summary": "LinkedIn Learning, June 2026.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -2176,7 +2176,7 @@
     {
       "id": "cert-linkedin-7",
       "title": "Artificial Intelligence Foundations: Neural Networks",
-      "summary": "LinkedIn Learning, 2026-05.",
+      "summary": "LinkedIn Learning, May 2026.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -2189,7 +2189,7 @@
     {
       "id": "cert-linkedin-8",
       "title": "Artificial Intelligence Foundations: Machine Learning",
-      "summary": "LinkedIn Learning, 2026-05.",
+      "summary": "LinkedIn Learning, May 2026.",
       "publicationApproval": "approved",
       "verificationStatus": "Confirmed directly by Mateos",
       "sources": [
@@ -2573,7 +2573,7 @@
         "profile"
       ],
       "type": "Photograph",
-      "availability": "Supplied 27 December 2026",
+      "availability": "Supplied 29 December 2026",
       "usageApproval": "Approved by Mateos for the front page",
       "caption": "Mateos Sharka",
       "alt": "Professional portrait of Mateos Sharka",
@@ -3126,7 +3126,7 @@
       "summary": "A role-based CRM for KrestonAlbania with approval workflows, document control and an AI copilot.",
       "individualRole": "Developer",
       "details": [
-        "Seven levels of access decide what each role can see and approve.",
+        "7 levels of access decide what each role can see and approve.",
         "Client 360 keeps the history of a client in one place.",
         "Work moves through approvals and review queues, with an audit trail for every step.",
         "Business development hands a contract over automatically.",

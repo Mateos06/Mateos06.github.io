@@ -8,7 +8,7 @@ Professional portrait supplied by Mateos
 
 - Related: profile
 - Type: Photograph
-- Availability: Supplied 27 December 2026
+- Availability: Supplied 29 December 2026
 - Usage approval: Approved by Mateos for the front page
 - Caption: Mateos Sharka
 - Alt text: Professional portrait of Mateos Sharka

@@ -33,7 +33,7 @@ Faculty of Information Technology; October 2024–June 2027, expected. Third-yea
 
 ### Machine Learning Specialization — Holberton School Albania
 
-October 2026–June 2027, expected. Nine-month project-based specialization; AADF National Scholarship recipient.
+October 2026–June 2027, expected. 9-month project-based specialization; AADF National Scholarship recipient.
 
 - Study areas include supervised/unsupervised learning, neural networks, preprocessing, evaluation, RAG, agentic AI, LLM applications and data pipelines.
 - This specialization is ongoing; course coverage does not imply completed credentials or production expertise.
@@ -62,7 +62,7 @@ January–September 2025. Supported student engineering teams with robotics/AI p
 
 Co-founder & AI Developer. An agricultural technology initiative exploring AI-assisted decision-making and connections between farmers and agricultural services.
 
-- Seven tools are in development: observation notes, AI-assisted symptom review, questions for a specialist, product comparison, supplier discovery, farm documents and an assistant.
+- 7 tools are in development: observation notes, AI-assisted symptom review, questions for a specialist, product comparison, supplier discovery, farm documents and an assistant.
 - Built for farmers and agricultural supply centres. The platform is still being developed.
 - Recognition: first place, Best Idea & Implementation, at the Student StartUp Competition 2026, and the Highest Growth Potential Award at Startup City 8.
 - A conference paper on the system was in the programme of the 6th ICITTBT in June 2026.
@@ -85,7 +85,7 @@ Team OFFSCRIPT built a prototype for exploring wildfire risk in Albania using we
 
 A role-based CRM for KrestonAlbania with approval workflows, document control and an AI copilot.
 
-- Seven levels of access decide what each role can see and approve.
+- 7 levels of access decide what each role can see and approve.
 - Client 360 keeps the history of a client in one place.
 - Work moves through approvals and review queues, with an audit trail for every step.
 - Business development hands a contract over automatically.
@@ -137,35 +137,35 @@ KrestonFlow, the role-based CRM developed for KrestonAlbania.
 
 ### DevOps Foundations: DevSecOps
 
-LinkedIn Learning, 2026-06.
+LinkedIn Learning, June 2026.
 
 ### OpenAI API and MCP Development
 
-LinkedIn Learning, 2026-06.
+LinkedIn Learning, June 2026.
 
 ### Power BI for Finance
 
-LinkedIn Learning, 2026-06.
+LinkedIn Learning, June 2026.
 
 ### SQL for Data Analysis
 
-LinkedIn Learning, 2026-06.
+LinkedIn Learning, June 2026.
 
 ### Learning Data Analytics: 1 Foundations
 
-LinkedIn Learning, 2026-06.
+LinkedIn Learning, June 2026.
 
 ### Git Essential Training
 
-LinkedIn Learning, 2026-06.
+LinkedIn Learning, June 2026.
 
 ### Artificial Intelligence Foundations: Neural Networks
 
-LinkedIn Learning, 2026-05.
+LinkedIn Learning, May 2026.
 
 ### Artificial Intelligence Foundations: Machine Learning
 
-LinkedIn Learning, 2026-05.
+LinkedIn Learning, May 2026.
 
 ### Cambridge English: First — FCE
 
@@ -307,7 +307,7 @@ Interested in reproducible experiments, intelligent applications, data pipelines
 - [OncoLogic — Beat the Baseline](https://github.com/Mateos06/OncoLogic) — Team C / Group 3 educational comparison of multivariate breast-cancer classification against a perimeter-only baseline.
 - [The Tipping Point — NYC Taxi Tip Lab](https://github.com/Mateos06/my-ml-project) — Team D study predicting whether an eligible card-paid taxi trip has a recorded tip of at least 25% of meter fare.
 - [UniAssist](https://github.com/Mateos06/UniAssist-Intelligent-University-Information-Chatbot-and-Search-Engine) — Source-attributed English university-information corpus and Week 1–3 NLP experiments for a proposed information retrieval service.
-- [ParadigmCart](https://github.com/Mateos06/ParadigmCart) — Four independent JavaScript shopping-cart engines with a shared contract for comparing programming paradigms and output consistency.
+- [ParadigmCart](https://github.com/Mateos06/ParadigmCart) — 4 independent JavaScript shopping-cart engines with a shared contract for comparing programming paradigms and output consistency.
 - [D.O.O.M. — Data Orchestration & Optimization Machine](https://github.com/Mateos06/D.O.O.M) — A team-built analysis workbench that takes a CSV from a question to a reproducible model comparison and report.
 - [TEI-SNN — Albanian FX Benchmark](https://github.com/Mateos06/TEI-SNN-Albanian-FX-Benchmark) — A reproducible study of whether technical events improve spiking-network forecasts of EUR/ALL and USD/ALL exchange rates.
 - [Smart Ambulance Route Optimizer](https://github.com/Mateos06/smart-ambulance-route-optimizer) — A 3D emergency-dispatch simulator in Java that routes ambulances through a weighted city graph and compares Dijkstra with A*.
